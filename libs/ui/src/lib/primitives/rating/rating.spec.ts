@@ -156,6 +156,7 @@ describe('JpRating', () => {
 
     clear()?.focus();
     clear()?.click();
+    expect(new FormData(form).has(options[0].name)).toBe(false);
     fixture.detectChanges();
     expect(changes.mock.calls).toEqual([[1], [5], [1], [5], [1], [5], [null]]);
     expect(options.filter((radio) => radio.checked)).toHaveLength(0);

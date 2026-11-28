@@ -97,6 +97,10 @@ export class JpRating implements ControlValueAccessor {
 
   writeValue(value: number | null): void {
     this.modelValue.set(value);
+    const selected = this.value();
+    for (const { nativeElement } of this.radios()) {
+      nativeElement.checked = Number(nativeElement.value) === selected;
+    }
   }
 
   registerOnChange(fn: (value: number | null) => void): void {
@@ -171,8 +175,8 @@ export class JpRating implements ControlValueAccessor {
 
   protected clear(): void {
     if (!this.canClear()) return;
+    this.writeValue(null);
     this.radios()[0].nativeElement.focus();
-    this.modelValue.set(null);
     this.onChange(null);
   }
 
