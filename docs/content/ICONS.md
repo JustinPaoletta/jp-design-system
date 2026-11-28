@@ -1,19 +1,29 @@
 # Icons
 
-`JpIcon` is a preview component containing original JP outline glyphs on a
-16-unit grid. It ships in `@jp-design-system/ui`, adds no icon font or
-third-party icon dependency, and is covered by the repository MIT license.
-Existing projection slots also accept consumer-authored inline SVG.
+`JpIcon` is a preview component in `@jp-design-system/ui`.
+It contains 44 original JP outline glyphs on a 16-unit grid.
+The repository MIT license applies to these glyphs.
+Projection slots also accept inline SVG from the application.
 
 ## Built-in glyphs
 
-Names: `check`, `close`, `search`, `chevron-down`, `chevron-right`, `plus`,
-`minus`, `info`, `warning`, `user`, `copy`, `external-link`, `play`, `pause`. The typed
-`JpIconName` and `JP_ICON_PATHS` exports define the inventory. See
-[the icon API](../COMPONENT_EXPANSION.md) and
-[original source](../../libs/ui/src/lib/primitives/icon/icon.ts).
+| Use                     | Names                                                                                                                                                                        |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actions                 | `check`, `close`, `search`, `plus`, `minus`, `copy`, `edit`, `trash`, `download`, `upload`, `filter`, `settings`, `more-horizontal`, `refresh`, `sort`                       |
+| Navigation              | `chevron-down`, `chevron-right`, `chevron-up`, `chevron-start`, `arrow-start`, `arrow-end`, `arrow-up`, `arrow-down`, `home`, `menu`, `panel-start`, `external-link`, `link` |
+| Status and help         | `info`, `warning`, `check-circle`, `error`, `bell`, `star`, `help`                                                                                                           |
+| Playback and visibility | `play`, `pause`, `eye`, `eye-off`                                                                                                                                            |
+| People and work         | `user`, `calendar`, `clock`, `folder`, `file`                                                                                                                                |
 
-Sizes use semantic tokens: `sm`, `md` and `lg`. The default is `lg`.
+Use `JpIconName` for a glyph name and `JP_ICON_PATHS` for the path data.
+If application code handles every `JpIconName`, add cases or entries for new names.
+See [the icon API](../COMPONENT_EXPANSION.md#foundations-and-navigation) and
+[the source](../../libs/ui/src/lib/primitives/icon/icon.ts).
+
+In Storybook, open **Primitives / Foundations / Icon / Catalog**.
+Use the `size` control to examine the glyphs at each size.
+
+Sizes `sm`, `md` and `lg` use semantic tokens. The default is `lg`.
 The sizes are 16px, 20px and 24px in both densities.
 The SVG viewBox remains a 16-unit grid.
 
@@ -57,6 +67,10 @@ consumer or historical Showcase artwork.
 
 ## Direction
 
-The built-in `chevron-right` mirrors automatically under an RTL ancestor. Other glyphs do not automatically mirror. Mirror additional projected directional arrows for previous/next/back through consumer styles, for example a wrapper with `:dir(rtl) { transform: scaleX(-1); }`. Avoid double-mirroring the built-in chevron.
+`arrow-start`, `arrow-end`, `chevron-start`, `panel-start` and `chevron-right` mirror under an ancestor with `dir="rtl"`.
+Other glyphs keep their orientation. The `sort` arrows stay vertical.
+In Storybook, open **Primitives / Foundations / Icon / Directions** to compare the layouts.
 
-Do not mirror close, plus, minus, check, search, status symbols or brand marks. Keep sort arrows vertical. A direction change must update any directional styling along with document `dir`.
+For a projected arrow that points to the start or end, set the direction with application styles.
+For example, use `:dir(rtl) { transform: scaleX(-1); }` on the projected SVG.
+Let the built-in glyphs apply their own transforms.

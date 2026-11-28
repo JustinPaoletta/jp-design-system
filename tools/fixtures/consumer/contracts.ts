@@ -85,6 +85,7 @@ import {
   type JpDateRangeValue,
   type JpRadioOption,
   type JpComboboxOption,
+  type JpIconName,
   type JpSortableTableColumn,
   type JpTableCellValue,
   type JpTableRowKey,
@@ -180,6 +181,7 @@ import {
       >
       <a jpLink href="#settings">Settings</a
       ><jp-icon name="check" label="Complete" />
+      <jp-icon [name]="previousIconName" /><jp-icon name="calendar" />
       <jp-divider decorative /><jp-keyboard-hint [keys]="['Control', 'K']" />
       <jp-avatar name="Package Consumer" /><jp-avatar-group
         label="Reviewers"
@@ -456,6 +458,7 @@ export class ConsumerContracts {
   segment = 'justin';
   query = '';
   password = '';
+  readonly previousIconName: JpIconName = 'arrow-start';
   accent: JpAccentFamily = JP_DEFAULT_ACCENT;
   name = 'Package consumer';
   accepted = false;
