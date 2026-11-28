@@ -55,8 +55,13 @@ export const BattedBalls: Story = {
         'true',
       ),
     );
-    chart.getByText('View chart data', { selector: 'summary' }).focus();
-    await userEvent.keyboard('{Enter}');
+    await userEvent.click(
+      chart.getByText('View chart data', { selector: 'summary' }),
+    );
+    await expect(canvasElement.querySelector('details')).toHaveAttribute(
+      'open',
+      '',
+    );
     const table = chart.getByRole('table', {
       name: 'Batting practice · Batted balls',
     });

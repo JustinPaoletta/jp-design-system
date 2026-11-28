@@ -36,8 +36,13 @@ export const PitchMix: Story = {
         'true',
       ),
     );
-    chart.getByText('View chart data', { selector: 'summary' }).focus();
-    await userEvent.keyboard('{Enter}');
+    await userEvent.click(
+      chart.getByText('View chart data', { selector: 'summary' }),
+    );
+    await expect(canvasElement.querySelector('details')).toHaveAttribute(
+      'open',
+      '',
+    );
     const table = chart.getByRole('table', { name: 'Bullpen pitch mix' });
     await expect(within(table).getAllByRole('row')).toHaveLength(9);
     await expect(
