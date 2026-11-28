@@ -88,7 +88,9 @@ describe('JpScatterChart', () => {
     expect(
       element.querySelector('canvas')?.getAttribute('aria-describedby'),
     ).toBe('batted-balls-description');
-    expect(element.querySelector('caption')?.textContent).toBe('Batted balls');
+    expect(element.querySelector('caption')?.textContent?.trim()).toBe(
+      'Batted balls',
+    );
     expect(
       Array.from(element.querySelectorAll('thead th'), (heading) =>
         heading.textContent?.trim(),

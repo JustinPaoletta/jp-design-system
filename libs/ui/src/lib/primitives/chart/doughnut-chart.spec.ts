@@ -108,15 +108,17 @@ describe('JpDoughnutChart', () => {
     expect(
       element.querySelector('canvas')?.getAttribute('aria-describedby'),
     ).toBe('pitch-mix-description');
-    expect(element.querySelector('caption')?.textContent).toBe('Pitch mix');
+    expect(element.querySelector('caption')?.textContent?.trim()).toBe(
+      'Pitch mix',
+    );
     expect(element.querySelector('thead')?.textContent).toContain(
       'Pitches (count)',
     );
     expect(element.querySelector('thead')?.textContent).toContain('Pitch type');
     expect(element.querySelectorAll('tbody tr')).toHaveLength(8);
-    expect(element.querySelector('tbody tr:last-child td')?.textContent).toBe(
-      '1.798E308',
-    );
+    expect(
+      element.querySelector('tbody tr:last-child td')?.textContent?.trim(),
+    ).toBe('1.798E308');
   });
 
   it('keeps the localized all-zero table without creating a plot', async () => {

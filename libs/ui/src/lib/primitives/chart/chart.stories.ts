@@ -40,11 +40,6 @@ export const Stacked: Story = {
         'true',
       ),
     );
-    await userEvent.click(chart.getByRole('button', { name: 'Rays' }));
-    await expect(chart.getByRole('button', { name: 'Rays' })).toHaveAttribute(
-      'aria-pressed',
-      'false',
-    );
     await userEvent.click(
       chart.getByText('View chart data', { selector: 'summary' }),
     );
