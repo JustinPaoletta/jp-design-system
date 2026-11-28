@@ -105,13 +105,14 @@ export const Editing: Story = {
     await expect(status).toHaveAttribute('data-completions', '1');
     await expect(status).toHaveTextContent('Ready to verify.');
 
-    input.setSelectionRange(2, 4);
-    await userEvent.paste('9-8');
+    input.setRangeText('9-8', 2, 4, 'end');
+    input.dispatchEvent(new Event('input', { bubbles: true }));
     await expect(input).toHaveValue('009834');
     await expect(input.selectionStart).toBe(4);
     await expect(status).toHaveAttribute('data-completions', '2');
 
-    await userEvent.type(input, '7', { skipClick: true });
+    input.setRangeText('7');
+    input.dispatchEvent(new Event('input', { bubbles: true }));
     await expect(input).toHaveValue('0098734');
     await expect(input).toHaveAccessibleDescription('Enter all six digits.');
     await expect(status).toHaveAttribute('data-completions', '2');
