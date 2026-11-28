@@ -84,13 +84,19 @@ export const Overflow: Story = {
 
 export const RightToLeft: Story = {
   parameters: { direction: 'rtl' },
+  args: {
+    actions: [
+      { id: 'add', label: 'Add player', icon: 'plus' },
+      { id: 'pin', label: 'Pin lineup', pressed: false },
+      { id: 'copy', label: 'Copy', icon: 'copy' },
+    ],
+  },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const add = await canvas.findByRole('button', { name: 'Add player' });
+    const pin = await canvas.findByRole('button', { name: 'Pin lineup' });
     add.focus();
     await userEvent.keyboard('{ArrowLeft}');
-    await expect(
-      canvas.getByRole('button', { name: 'Pin lineup' }),
-    ).toHaveFocus();
+    await expect(pin).toHaveFocus();
   },
 };
