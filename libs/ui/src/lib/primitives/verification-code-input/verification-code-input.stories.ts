@@ -113,16 +113,17 @@ export const Editing: Story = {
       expect(status).toHaveAttribute('data-completions', '2'),
     );
 
-    input.setRangeText('7');
+    const end = input.value.length;
+    input.setRangeText('7', end, end, 'end');
     input.dispatchEvent(new Event('input', { bubbles: true }));
-    await expect(input).toHaveValue('0098734');
+    await expect(input).toHaveValue('0098347');
     await waitFor(() =>
       expect(input).toHaveAccessibleDescription('Enter all six digits.'),
     );
     await expect(status).toHaveAttribute('data-completions', '2');
 
     await userEvent.click(canvas.getByRole('button', { name: 'Clear code' }));
-    await expect(input).toHaveValue('');
+    await waitFor(() => expect(input).toHaveValue(''));
     await expect(status).toHaveAttribute('data-completions', '2');
   },
 };
