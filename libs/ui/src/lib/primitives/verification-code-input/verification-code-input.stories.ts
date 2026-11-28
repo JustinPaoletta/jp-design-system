@@ -1,6 +1,7 @@
+import { signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
-import { expect, fn, userEvent } from 'storybook/test';
+import { expect, userEvent } from 'storybook/test';
 import { JpButton } from '../button/button';
 import { JpVerificationCodeInput } from './verification-code-input';
 
@@ -50,14 +51,19 @@ export const Disabled: Story = {
 };
 
 export const Editing: Story = {
-  args: { completed: fn() },
-  render: (args) => ({
-    props: {
-      ...args,
-      onCodeCompleted: args.completed,
-      code: new FormControl(''),
-    },
-    template: `
+  render: (args) => {
+    const code = new FormControl('');
+    const completions = signal(0);
+    return {
+      props: {
+        ...args,
+        code,
+        completions,
+        complete: (value: string) => {
+          if (value === code.value) completions.update((count) => count + 1);
+        },
+      },
+      template: `
       <jp-verification-code-input
         [label]="label"
         [hint]="hint"
@@ -65,21 +71,26 @@ export const Editing: Story = {
         [required]="required"
         [formControl]="code"
         [error]="code.touched && code.invalid ? 'Enter all six digits.' : ''"
-        (completed)="onCodeCompleted($event)"
+        (completed)="complete($event)"
       />
       <jp-button type="button" variant="secondary" (click)="code.reset()">
         Clear code
       </jp-button>
+      <p role="status" [attr.data-completions]="completions()">
+        {{ code.valid && completions() ? 'Ready to verify.' : '' }}
+      </p>
     `,
-  }),
-  play: async ({ canvas, args }) => {
+    };
+  },
+  play: async ({ canvas }) => {
     const input = canvas.getByRole('textbox', {
       name: 'Verification code',
     }) as HTMLInputElement;
+    const status = canvas.getByRole('status');
     await expect(canvas.getAllByRole('textbox')).toHaveLength(1);
     await expect(input).toHaveAttribute('autocomplete', 'one-time-code');
     await userEvent.type(input, '01234');
-    await expect(args.completed).not.toHaveBeenCalled();
+    await expect(status).toHaveAttribute('data-completions', '0');
 
     await userEvent.tab();
     await expect(
@@ -91,22 +102,22 @@ export const Editing: Story = {
     await userEvent.paste('00-12 34');
     await expect(input).toHaveValue('001234');
     await expect(input).toHaveFocus();
-    await expect(args.completed).toHaveBeenCalledTimes(1);
-    await expect(args.completed).toHaveBeenCalledWith('001234');
+    await expect(status).toHaveAttribute('data-completions', '1');
+    await expect(status).toHaveTextContent('Ready to verify.');
 
     input.setSelectionRange(2, 4);
     await userEvent.paste('9-8');
     await expect(input).toHaveValue('009834');
     await expect(input.selectionStart).toBe(4);
-    await expect(args.completed).toHaveBeenNthCalledWith(2, '009834');
+    await expect(status).toHaveAttribute('data-completions', '2');
 
     await userEvent.type(input, '7', { skipClick: true });
     await expect(input).toHaveValue('0098734');
     await expect(input).toHaveAccessibleDescription('Enter all six digits.');
-    await expect(args.completed).toHaveBeenCalledTimes(2);
+    await expect(status).toHaveAttribute('data-completions', '2');
 
     await userEvent.click(canvas.getByRole('button', { name: 'Clear code' }));
     await expect(input).toHaveValue('');
-    await expect(args.completed).toHaveBeenCalledTimes(2);
+    await expect(status).toHaveAttribute('data-completions', '2');
   },
 };
