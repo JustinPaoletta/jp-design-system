@@ -11,6 +11,9 @@ export async function check(page) {
   });
   const next = fixture.getByRole('textbox', { name: 'Next roster search' });
   await more.waitFor();
+  await expect(
+    toolbar.getByRole('button', { name: 'Add player' }),
+  ).toBeVisible();
   await more.focus();
   await page.keyboard.press('Enter');
   await menu.waitFor();
@@ -23,6 +26,9 @@ export async function check(page) {
   await fixture
     .getByRole('button', { name: 'Use short action label' })
     .evaluate((button) => button.click());
+  await expect(
+    toolbar.getByRole('button', { name: 'Add', exact: true }),
+  ).toBeVisible();
   await expect
     .poll(async () => (await menu.boundingBox())?.x)
     .toBeLessThan(menuLeft - 5);

@@ -6,7 +6,7 @@ import { JpToolbar, type JpToolbarAction } from '@jp-design-system/ui';
   imports: [JpToolbar],
   template: `
     <label>Previous roster search <input /></label>
-    <div style="inline-size: 16rem; max-inline-size: 100%">
+    <div style="inline-size: 19rem; max-inline-size: 100%">
       <jp-toolbar
         label="Lineup editing"
         [actions]="actions()"
@@ -29,7 +29,11 @@ export class Fixture {
       label: this.shortLabel() ? 'Add' : 'Add player',
       icon: 'plus',
     },
-    { id: 'publish', label: 'Publish lineup', disabled: true },
+    {
+      id: 'publish',
+      label: 'Publish the complete postseason lineup and eligibility report',
+      disabled: true,
+    },
     { id: 'pin', label: 'Pin lineup', pressed: true },
     { id: 'copy', label: 'Copy lineup', icon: 'copy' },
   ]);

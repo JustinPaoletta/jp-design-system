@@ -55,7 +55,8 @@ describe('JpToolbar', () => {
     globalThis.ResizeObserver = class {
       constructor(private readonly callback: () => void) {}
       observe(element: HTMLElement) {
-        if (element.classList.contains('jp-toolbar')) onResize = this.callback;
+        if (element.classList.contains('jp-toolbar__size-row'))
+          onResize = this.callback;
       }
       disconnect = disconnect;
     } as unknown as typeof ResizeObserver;
@@ -223,5 +224,82 @@ describe('JpToolbar', () => {
     } finally {
       outside.remove();
     }
+  });
+
+  it('retains the toolbar focus when its last enabled action is removed', () => {
+    resize(300);
+    visible()[0].focus();
+    fixture.componentRef.setInput('actions', []);
+    fixture.detectChanges();
+    expect(visible()).toHaveLength(0);
+    expect(trigger()).toBeNull();
+    expect(document.activeElement).toBe(frame());
+
+    fixture.componentRef.setInput('actions', actions);
+    fixture.detectChanges();
+    expect(visible().map((button) => button.tabIndex)).toEqual([0, -1, -1, -1]);
+  });
+
+  it('returns focus to More for native Tab navigation when leaving the menu', () => {
+    resize(160);
+    const more = required(trigger(), 'More button');
+    more.focus();
+    key(more, 'Tab');
+    expect(menu().hidden).toBe(true);
+    more.click();
+    fixture.detectChanges();
+    const pin = menuItems()[1];
+    expect(document.activeElement).toBe(pin);
+    key(pin, 'Tab');
+    expect(menu().hidden).toBe(true);
+    expect(document.activeElement).toBe(more);
+  });
+
+  it('moves focus to a newly visible enabled action when More is removed', () => {
+    resize(160);
+    required(trigger(), 'More button').focus();
+    resize(300);
+    expect(trigger()).toBeNull();
+    expect(document.activeElement).toBe(visible()[2]);
+    expect(visible()[2].tabIndex).toBe(0);
+  });
+
+  it('keeps modified arrow shortcuts available to the application', () => {
+    resize(300);
+    const [first] = visible();
+    first.focus();
+    const shortcut = new KeyboardEvent('keydown', {
+      key: 'ArrowRight',
+      ctrlKey: true,
+      bubbles: true,
+      cancelable: true,
+    });
+    first.dispatchEvent(shortcut);
+    expect(shortcut.defaultPrevented).toBe(false);
+    expect(document.activeElement).toBe(first);
+  });
+
+  it('remeasures on window resize when ResizeObserver is unavailable', () => {
+    fixture.destroy();
+    Object.defineProperty(globalThis, 'ResizeObserver', {
+      configurable: true,
+      writable: true,
+      value: undefined,
+    });
+    const removeListener = jest.spyOn(window, 'removeEventListener');
+    available = 300;
+    fixture = TestBed.createComponent(JpToolbar);
+    root = fixture.nativeElement;
+    fixture.componentRef.setInput('label', 'Roster actions');
+    fixture.componentRef.setInput('actions', actions);
+    fixture.detectChanges();
+    fixture.detectChanges();
+    expect(visible()).toHaveLength(4);
+    available = 160;
+    window.dispatchEvent(new Event('resize'));
+    fixture.detectChanges();
+    expect(ids(menuItems())).toEqual(['publish', 'pin', 'copy']);
+    fixture.destroy();
+    expect(removeListener).toHaveBeenCalledWith('resize', expect.any(Function));
   });
 });

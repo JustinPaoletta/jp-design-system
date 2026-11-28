@@ -62,10 +62,10 @@ Public **classes** (components, directives, services) from `libs/ui/src/index.ts
 | Maturity     | Classes |
 | ------------ | ------: |
 | stable       |      36 |
-| preview      |      76 |
+| preview      |      77 |
 | experimental |       0 |
 | deprecated   |       1 |
-| **Total**    | **113** |
+| **Total**    | **114** |
 
 Token package design entries (`libs/tokens/package.distribution.json`):
 
