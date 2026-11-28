@@ -1,12 +1,13 @@
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 import { expect, fn, userEvent } from 'storybook/test';
+import { JpButton } from '../button/button';
 import { JpVerificationCodeInput } from './verification-code-input';
 
 const meta: Meta<JpVerificationCodeInput> = {
   title: 'Primitives/Controls/Verification Code Input',
   component: JpVerificationCodeInput,
-  decorators: [moduleMetadata({ imports: [ReactiveFormsModule] })],
+  decorators: [moduleMetadata({ imports: [ReactiveFormsModule, JpButton] })],
   parameters: { layout: 'padded' },
   args: {
     label: 'Verification code',
@@ -51,7 +52,11 @@ export const Disabled: Story = {
 export const Editing: Story = {
   args: { completed: fn() },
   render: (args) => ({
-    props: { ...args, code: new FormControl('') },
+    props: {
+      ...args,
+      onCodeCompleted: args.completed,
+      code: new FormControl(''),
+    },
     template: `
       <jp-verification-code-input
         [label]="label"
@@ -60,9 +65,11 @@ export const Editing: Story = {
         [required]="required"
         [formControl]="code"
         [error]="code.touched && code.invalid ? 'Enter all six digits.' : ''"
-        (completed)="completed($event)"
+        (completed)="onCodeCompleted($event)"
       />
-      <button type="button" (click)="code.reset()">Clear code</button>
+      <jp-button type="button" variant="secondary" (click)="code.reset()">
+        Clear code
+      </jp-button>
     `,
   }),
   play: async ({ canvas, args }) => {
