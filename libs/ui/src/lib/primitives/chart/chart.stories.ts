@@ -18,6 +18,21 @@ export default meta;
 type Story = StoryObj<JpChart>;
 export const Default: Story = {};
 export const Line: Story = { args: { type: 'line' } };
+export const LightTheme: Story = {
+  args: { type: 'line' },
+  globals: { theme: 'light', accent: 'cobalt', density: 'compact' },
+  play: async ({ canvasElement }) => {
+    const root = canvasElement.ownerDocument.documentElement;
+    await expect(root).toHaveAttribute('data-jp-theme', 'light');
+    await expect(getComputedStyle(root).colorScheme).toBe('light');
+    await waitFor(() =>
+      expect(canvasElement.querySelector('.plot')).toHaveAttribute(
+        'data-rendered',
+        'true',
+      ),
+    );
+  },
+};
 export const Empty: Story = { args: { labels: [], series: [] } };
 export const Loading: Story = {
   args: { loading: true, labels: [], series: [] },

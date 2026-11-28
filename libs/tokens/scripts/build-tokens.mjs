@@ -18,8 +18,16 @@ const CSS_PARTIALS = {
   accentGold: 'accent-gold.css',
   accentNeon: 'accent-neon.css',
   accentCobalt: 'accent-cobalt.css',
+  themeLight: 'theme-light.css',
+  accentLightGold: 'accent-light-gold.css',
+  accentLightNeon: 'accent-light-neon.css',
+  accentLightCobalt: 'accent-light-cobalt.css',
   compact: 'compact.css',
 };
+const ACCENT_FAMILIES = ['gold', 'neon', 'cobalt'];
+const ACCENT_SELECTORS = ACCENT_FAMILIES.map(
+  (family) => `[data-jp-accent="${family}"]`,
+);
 
 function parseOutputDir(args) {
   const prefixed = args.find((arg) => arg.startsWith('--output-dir='));
@@ -180,6 +188,15 @@ async function loadTokenSources() {
   const accentGold = await readJson('semantic/accent.gold.json');
   const accentNeon = await readJson('semantic/accent.neon.json');
   const accentCobalt = await readJson('semantic/accent.cobalt.json');
+  const themeLight = await readJson('semantic/theme.light.json');
+  const lightAccents = Object.fromEntries(
+    await Promise.all(
+      ACCENT_FAMILIES.map(async (family) => [
+        family,
+        await readJson(`semantic/accent.light.${family}.json`),
+      ]),
+    ),
+  );
   const densityDefault = await readJson('modes/density.default.json');
   const densityCompact = await readJson('modes/density.compact.json');
 
@@ -189,6 +206,8 @@ async function loadTokenSources() {
     accentGold,
     accentNeon,
     accentCobalt,
+    themeLight,
+    lightAccents,
     densityDefault,
     densityCompact,
   };
@@ -201,6 +220,8 @@ function buildResolvedJson(sources) {
     accentGold,
     accentNeon,
     accentCobalt,
+    themeLight,
+    lightAccents,
     densityDefault,
     densityCompact,
   } = sources;
@@ -209,8 +230,10 @@ function buildResolvedJson(sources) {
     meta: {
       accentAttribute: 'data-jp-accent',
       densityAttribute: 'data-jp-density',
+      themeAttribute: 'data-jp-theme',
       defaultAccent: 'gold',
       defaultDensity: 'default',
+      defaultTheme: 'dark',
     },
     primitive: unwrapTokenTree(primitives.primitive, primitives),
     semantic: {
@@ -232,6 +255,20 @@ function buildResolvedJson(sources) {
           densityCompact,
           deepMerge(primitives, densityCompact),
         ),
+      },
+      theme: {
+        light: {
+          base: unwrapTokenTree(
+            themeLight,
+            deepMerge(deepMerge(primitives, semanticBase), themeLight),
+          ),
+          accent: Object.fromEntries(
+            Object.entries(lightAccents).map(([family, accent]) => [
+              family,
+              unwrapTokenTree(accent, deepMerge(primitives, accent)),
+            ]),
+          ),
+        },
       },
     },
   };
@@ -262,6 +299,28 @@ async function readPartial(filePath) {
   return stripStyleDictionaryBanner(content);
 }
 
+function buildScopedAccentAliases(baseCss, accentCss) {
+  const declarations = /^ +(--[\w-]+): (.+);$/gm;
+  const accentVariables = new Set(
+    Array.from(accentCss.matchAll(declarations), ([, name]) => name),
+  );
+  const scoped = [];
+
+  // Style Dictionary orders referenced declarations before their aliases.
+  // CSS resolves references before inheritance, so an accent set on a child
+  // needs its dependent aliases on that same element.
+  for (const [declaration, name, value] of baseCss.matchAll(declarations)) {
+    if (accentVariables.has(name)) continue;
+    const references = Array.from(value.matchAll(/var\((--[\w-]+)/g));
+    if (references.some(([, reference]) => accentVariables.has(reference))) {
+      scoped.push(declaration);
+      accentVariables.add(name);
+    }
+  }
+
+  return `${ACCENT_SELECTORS.join(',\n')} {\n${scoped.join('\n')}\n}`;
+}
+
 export async function buildTokens({
   outputDir = DEFAULT_OUTPUT,
   quiet = false,
@@ -272,30 +331,11 @@ export async function buildTokens({
   try {
     // Validate every source before passing it to Style Dictionary or merging it.
     const sources = await loadTokenSources();
-    const variants = [
-      'base',
-      'accentGold',
-      'accentNeon',
-      'accentCobalt',
-      'compact',
-    ];
-    for (const variant of variants) {
+    const partials = {};
+    for (const [variant, filename] of Object.entries(CSS_PARTIALS)) {
       await runStyleDictionaryVariant(variant, tempDir);
+      partials[variant] = await readPartial(path.join(tempDir, filename));
     }
-
-    const baseCss = await readPartial(path.join(tempDir, CSS_PARTIALS.base));
-    const accentGoldCss = await readPartial(
-      path.join(tempDir, CSS_PARTIALS.accentGold),
-    );
-    const accentNeonCss = await readPartial(
-      path.join(tempDir, CSS_PARTIALS.accentNeon),
-    );
-    const accentCobaltCss = await readPartial(
-      path.join(tempDir, CSS_PARTIALS.accentCobalt),
-    );
-    const compactCss = await readPartial(
-      path.join(tempDir, CSS_PARTIALS.compact),
-    );
 
     const header = [
       '/*',
@@ -304,14 +344,24 @@ export async function buildTokens({
       ' */',
     ].join('\n');
 
-    // Fold the compact density overrides into the main bundle so that a single
-    // tokens.css import drives every runtime mode: `:root` defaults, the
-    // [data-jp-accent] swaps, and the [data-jp-density="compact"] block. The
-    // compact rule is appended last so it wins over `:root` (equal specificity)
-    // when the density attribute is present. tokens.compact.css is still emitted
-    // as a standalone partial for consumers that only want the overrides.
-    const combinedCss = `${header}\n\n${baseCss}\n\n${accentGoldCss}\n\n${accentNeonCss}\n\n${accentCobaltCss}\n\n${compactCss}\n`;
-    const compactOutput = `${header}\n\n${compactCss}\n`;
+    const colorSchemeCss = [
+      'html[data-jp-theme="dark"] {\n  color-scheme: dark;\n}',
+      'html[data-jp-theme="light"] {\n  color-scheme: light;\n}',
+    ].join('\n\n');
+    const scopedAccentAliases = buildScopedAccentAliases(
+      partials.base,
+      [partials.accentGold, partials.accentNeon, partials.accentCobalt].join(
+        '\n',
+      ),
+    );
+    const combinedCss =
+      [
+        header,
+        ...Object.values(partials),
+        scopedAccentAliases,
+        colorSchemeCss,
+      ].join('\n\n') + '\n';
+    const compactOutput = `${header}\n\n${partials.compact}\n`;
 
     const resolvedJson = buildResolvedJson(sources);
 

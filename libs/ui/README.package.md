@@ -35,7 +35,9 @@ The application owns validation, data operations, requests, authentication and p
 Import public names from `@jp-design-system/ui`.
 Internal folders and bundle filenames are not supported entry points.
 
-Accent and density use `data-jp-accent="cobalt"` and `data-jp-density="compact"` on an application root. The default token bundle already contains compact overrides. Light Storybook stage previews do not give a light component theme.
+Set `data-jp-theme="light"` on `<html>` to use the light theme.
+Set `data-jp-accent="cobalt"` and `data-jp-density="compact"` on an application container.
+The main token stylesheet contains the light theme and compact overrides.
 
 The [source repository](https://github.com/JustinPaoletta/jp-design-system)
 contains `docs/README.md`, the documentation index.

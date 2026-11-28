@@ -1,0 +1,73 @@
+{
+  "color": {
+    "code": {
+      "keyword": { "value": "{primitive.color.accent.gold.800}" },
+      "string": { "value": "{primitive.color.state.success.700}" },
+      "number": { "value": "{primitive.color.accent.cobalt.600}" }
+    },
+    "surface": {
+      "canvas": { "value": "{primitive.color.neutral.50}" },
+      "sunken": { "value": "{primitive.color.neutral.50}" },
+      "subtle": { "value": "{primitive.color.neutral.25}" },
+      "raised": { "value": "{primitive.color.neutral.0}" },
+      "emphasis": { "value": "{primitive.color.neutral.100}" },
+      "overlay": { "value": "{primitive.color.neutral.0}" }
+    },
+    "text": {
+      "primary": { "value": "{primitive.color.neutral.1100}" },
+      "secondary": { "value": "{primitive.color.neutral.700}" },
+      "muted": { "value": "{primitive.color.neutral.600}" },
+      "disabled": { "value": "{primitive.color.neutral.500}" }
+    },
+    "border": {
+      "subtle": { "value": "{primitive.color.neutral.100}" },
+      "default": { "value": "{primitive.color.neutral.500}" },
+      "strong": { "value": "{primitive.color.neutral.600}" }
+    },
+    "shell": {
+      "scrim": { "value": "rgba(11, 17, 23, 0.48)" }
+    },
+    "nav-item": {
+      "bg-active": { "value": "{primitive.color.neutral.100}" }
+    },
+    "state": {
+      "success": {
+        "border": { "value": "{primitive.color.state.success.700}" },
+        "text": { "value": "{primitive.color.state.success.700}" }
+      },
+      "warning": {
+        "border": { "value": "{primitive.color.state.warning.800}" },
+        "text": { "value": "{primitive.color.state.warning.800}" },
+        "strong": { "value": "{primitive.color.state.warning.800}" }
+      },
+      "error": {
+        "border": { "value": "{primitive.color.state.error.700}" },
+        "text": { "value": "{primitive.color.state.error.700}" }
+      },
+      "info": {
+        "border": { "value": "{primitive.color.state.info.700}" },
+        "text": { "value": "{primitive.color.state.info.700}" }
+      }
+    },
+    "button": {
+      "destructive-bg-hover": { "value": "{primitive.color.state.error.800}" },
+      "destructive-bg-pressed": {
+        "value": "{primitive.color.state.error.800}"
+      },
+      "destructive-fg": { "value": "{primitive.color.neutral.0}" }
+    },
+    "field": {
+      "border-hover": { "value": "{primitive.color.neutral.600}" }
+    },
+    "selection": {
+      "track": { "value": "{primitive.color.neutral.500}" },
+      "thumb": { "value": "{primitive.color.neutral.0}" }
+    },
+    "chart": {
+      "grid": { "value": "{primitive.color.neutral.200}" }
+    }
+  },
+  "elevation": {
+    "overlay": { "value": "{primitive.elevation.200}" }
+  }
+}

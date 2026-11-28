@@ -42,6 +42,13 @@ for (const failure of ['missing', 'throws'] as const) {
       expect(
         await dialog.evaluate((element) => element.matches(':modal')),
       ).toBe(false);
+      const darkPanel = await dialog.evaluate(
+        (element) => getComputedStyle(element).backgroundColor,
+      );
+      await page.locator('html').evaluate((element) => {
+        element.dataset['jpTheme'] = 'light';
+      });
+      await expect(dialog).not.toHaveCSS('background-color', darkPanel);
       for (let index = 0; index < 6; index++) {
         await page.keyboard.press('Tab');
         expect(

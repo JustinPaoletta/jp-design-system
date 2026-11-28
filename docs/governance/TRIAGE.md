@@ -10,12 +10,12 @@ Automated gates: [QUALITY.md](../QUALITY.md).
 
 ## Severity
 
-| Level | Meaning                                                                                            | Examples in this library                                                                                                                                                                                         |
-| ----- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| S1    | The documented task cannot be completed, or WCAG A/AA fails on the dark theme for a default state. | No keyboard path to a control. Dialog or shell drawer traps focus with no Escape. Missing name on `jp-icon-button` or a field. Contrast below AA for text or a focus ring. Form value dropped on invalid submit. |
-| S2    | The task can be finished, but a documented behavior is wrong.                                      | Wrong `aria-sort`. Tab arrows select instead of only moving focus. Toast or alert uses the wrong role. Focus does not return to the dialog opener. Nested Escape closes the parent first.                        |
-| S3    | Visual or copy defect inside the token rules. Use is still possible.                               | Compact density clips padding. Accent washes a surface it should not. A default English string is wrong while an input exists to replace it.                                                                     |
-| S4    | Preference or a new component.                                                                     | A second visual theme. A component maintainers have not accepted.                                                                                                                                                |
+| Level | Meaning                                                                                           | Examples in this library                                                                                                                                                                                         |
+| ----- | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| S1    | The documented task cannot be completed, or a default state in a supported theme fails WCAG A/AA. | No keyboard path to a control. Dialog or shell drawer traps focus with no Escape. Missing name on `jp-icon-button` or a field. Contrast below AA for text or a focus ring. Form value dropped on invalid submit. |
+| S2    | The task can be finished, but a documented behavior is wrong.                                     | Wrong `aria-sort`. Tab arrows select instead of only moving focus. Toast or alert uses the wrong role. Focus does not return to the dialog opener. Nested Escape closes the parent first.                        |
+| S3    | Visual or copy defect inside the token rules. Use is still possible.                              | Compact density clips padding. Accent washes a surface it should not. A default English string is wrong while an input exists to replace it.                                                                     |
+| S4    | Preference or a new component.                                                                    | A second visual theme. A component maintainers have not accepted.                                                                                                                                                |
 
 S1 and S2 are defects. S3 is fixed in the normal queue. S4 is a proposal under
 [CONTRIBUTING.md](./CONTRIBUTING.md), not a defect, unless it hides an S1 or S2.
@@ -42,7 +42,6 @@ Not release-blocking by themselves:
 
 - Missing VoiceOver or NVDA evidence while [ACCEPTANCE.md](./ACCEPTANCE.md)
   still lists that inspection as outside the merge gate
-- Absence of a light theme
 - Fixed English on exports already marked `preview` for that copy
 - Browser differences inside the documented popover/dialog fallback, until they
   break a behavior the spec claims
@@ -57,7 +56,7 @@ for example `docs/qa/2026-10-04-dialog-focus.md`.
 Include:
 
 - date, export, maturity, severity
-- accent, density, viewport, browser, and assistive technology when relevant
+- theme, accent, density, viewport, browser, and assistive technology when relevant
 - steps and the expected documented behavior
 - whether it is release-blocking
 - spec, story, or e2e that should lock the fix

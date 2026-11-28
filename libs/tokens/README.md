@@ -7,7 +7,7 @@ Token source and generated artifacts for the design-token system.
 Token JSON lives under `libs/tokens/src/tokens`:
 
 - `primitives/*`: neutral, accent, typography, spacing, radius, elevation, motion
-- `semantic/*`: semantic aliases and accent families
+- `semantic/*`: semantic aliases, light overrides and accent families
 - `modes/*`: density overrides (`default`, `compact`)
 
 ## Typography tokens
@@ -243,6 +243,7 @@ confirmations can still layer over the panel.
 `tokens.css` includes:
 
 - `:root` variables
+- `data-jp-theme="light"` palette on `<html>`
 - `data-jp-accent="gold"` (default)
 - `data-jp-accent="neon"`
 - `data-jp-accent="cobalt"`
@@ -272,8 +273,14 @@ Built-package consumers import `@jp-design-system/tokens/tokens.css` from their 
 
 Token JSON is validated before Style Dictionary runs: prototype-related keys are rejected, and custom reference lookup uses own properties only. `JP_TOKEN_SOURCE_ROOT` is a trusted developer configuration for local fixture/build inputs, not an upload API.
 
-Switch accent or density on a root element:
+Set the theme on `<html>`.
+Set the accent and density on `<html>` or an application container.
 
 ```html
-<html data-jp-accent="cobalt" data-jp-density="compact"></html>
+<html data-jp-theme="light" data-jp-accent="cobalt" data-jp-density="compact"></html>
 ```
+
+The default appearance uses dark, gold and default density.
+Set `data-jp-theme="dark"` to use the dark palette and native dark color scheme.
+Light palette overrides are under `semantic.theme.light.base` in `tokens.json`.
+Light accent values are under `semantic.theme.light.accent`.

@@ -63,7 +63,8 @@ Open and closed states run the WCAG 2.1 A/AA axe selection.
 The default local browser is Chromium.
 Install its Playwright binary before the smoke check.
 On Linux, add `--with-deps` to the browser installation command.
-CI and the release dry-run use Chromium, Firefox and WebKit across all three accents and both densities.
+CI and the release dry-run use Chromium, Firefox and WebKit.
+The checks cover both themes with all three accents and both densities.
 
 ```sh
 npm exec -- playwright install chromium firefox webkit
@@ -125,7 +126,11 @@ import { JpButton, JpInput } from '@jp-design-system/ui';
 import { JP_DEFAULT_ACCENT, type JpAccentFamily } from '@jp-design-system/tokens';
 ```
 
-Apply `data-jp-accent="cobalt"` or `data-jp-density="compact"` on the relevant application container to change token modes. The default bundle already contains compact overrides; the separate compact stylesheet is optional. Include default tokens even when compact density is used. Avoid imports from `libs/`, generated bundle filenames, or internal component folders; those paths are not part of the distribution API.
+Set `data-jp-theme="light"` on `<html>` to select the light theme.
+Set `data-jp-accent="cobalt"` or `data-jp-density="compact"` on the application container to change accent or density.
+The main token stylesheet contains both themes and the compact overrides.
+Use the separate compact stylesheet as an optional second import.
+Use only the public import paths for packages and stylesheets.
 
 ## Versions
 

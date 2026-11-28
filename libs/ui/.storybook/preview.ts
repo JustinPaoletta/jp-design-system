@@ -1,3 +1,9 @@
+import {
+  isThemeMode,
+  JP_DEFAULT_THEME,
+  JP_THEME_ATTRIBUTE,
+  JP_THEME_MODES,
+} from '@jp-design-system/tokens';
 import tokens from '@jp-design-system/tokens/tokens.json';
 import { type Preview, componentWrapperDecorator } from '@storybook/angular';
 import { create } from 'storybook/theming';
@@ -7,6 +13,7 @@ const JP_PAGE_BG = tokens.semantic.base.color.surface.sunken; // --jp-color-surf
 /** Default / Docs-fixed Storybook stage (mat around the page). */
 const JP_STAGE_DARK = tokens.semantic.base.color.surface.canvas; // --jp-color-surface-canvas / neutral-1100
 const JP_STAGE_LIGHT = tokens.primitive.color.neutral[50];
+const JP_STAGE_GRID_COLOR = tokens.semantic.base.color.text.muted;
 
 const STAGE_STYLE_ID = 'jp-storybook-stage';
 const GRID_STYLE_ID = 'jp-storybook-stage-grid';
@@ -127,10 +134,10 @@ function applyStage(
         background-position: ${offset}px ${offset}px, ${offset}px ${offset}px, ${offset}px ${offset}px, ${offset}px ${offset}px !important;
         background-blend-mode: difference !important;
         background-image:
-          linear-gradient(color-mix(in srgb, var(--jp-color-text-muted) ${opacity * 100}%, transparent) 1px, transparent 1px),
-          linear-gradient(90deg, color-mix(in srgb, var(--jp-color-text-muted) ${opacity * 100}%, transparent) 1px, transparent 1px),
-          linear-gradient(color-mix(in srgb, var(--jp-color-text-muted) ${(opacity / 2) * 100}%, transparent) 1px, transparent 1px),
-          linear-gradient(90deg, color-mix(in srgb, var(--jp-color-text-muted) ${(opacity / 2) * 100}%, transparent) 1px, transparent 1px) !important;
+          linear-gradient(color-mix(in srgb, ${JP_STAGE_GRID_COLOR} ${opacity * 100}%, transparent) 1px, transparent 1px),
+          linear-gradient(90deg, color-mix(in srgb, ${JP_STAGE_GRID_COLOR} ${opacity * 100}%, transparent) 1px, transparent 1px),
+          linear-gradient(color-mix(in srgb, ${JP_STAGE_GRID_COLOR} ${(opacity / 2) * 100}%, transparent) 1px, transparent 1px),
+          linear-gradient(90deg, color-mix(in srgb, ${JP_STAGE_GRID_COLOR} ${(opacity / 2) * 100}%, transparent) 1px, transparent 1px) !important;
       }
     `,
   );
@@ -138,6 +145,17 @@ function applyStage(
 
 const preview: Preview = {
   globalTypes: {
+    theme: {
+      name: 'Theme',
+      toolbar: {
+        icon: 'mirror',
+        dynamicTitle: true,
+        items: JP_THEME_MODES.map((mode) => ({
+          value: mode,
+          title: mode === 'dark' ? 'Dark theme' : 'Light theme',
+        })),
+      },
+    },
     accent: {
       name: 'Accent',
       defaultValue: 'gold',
@@ -163,6 +181,7 @@ const preview: Preview = {
     },
   },
   initialGlobals: {
+    theme: JP_DEFAULT_THEME,
     accent: 'gold',
     backgrounds: { value: 'dark' },
   },
@@ -186,17 +205,22 @@ const preview: Preview = {
       `,
     ),
     (storyFn, context) => {
+      const theme: unknown = context.globals['theme'];
       const accent = context.globals['accent'] as string | undefined;
       const density = context.globals['density'] as string | undefined;
       const root = document.documentElement;
       const body = document.body;
 
       root.setAttribute(
+        JP_THEME_ATTRIBUTE,
+        typeof theme === 'string' && isThemeMode(theme)
+          ? theme
+          : JP_DEFAULT_THEME,
+      );
+      root.setAttribute(
         'data-jp-accent',
         accent === 'cobalt' || accent === 'neon' ? accent : 'gold',
       );
-      root.style.colorScheme = 'dark';
-
       if (density === 'compact') {
         root.setAttribute('data-jp-density', 'compact');
       } else {

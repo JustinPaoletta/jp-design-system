@@ -4,7 +4,7 @@ JP ships keyboard behavior, roles, and focus movement for its components. The ap
 
 Maturity and the open assistive-technology inspection are in [Maturity](../governance/MATURITY.md) and [Acceptance](../governance/ACCEPTANCE.md). Quality commands are in [QUALITY.md](../QUALITY.md). The Storybook click-through list is [MANUAL_QA.md](../../MANUAL_QA.md).
 
-The dark theme targets WCAG AA contrast through semantic tokens. Status uses
+Both themes target WCAG AA contrast through semantic tokens. Status uses
 tone plus text. Do not encode status with color alone in application content.
 
 ## What JP implements

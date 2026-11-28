@@ -166,5 +166,5 @@ Supply one `ng-template jpTabPanel` for each value.
 SSR and hydration are outside the support contract.
 
 Use [Composition](COMPOSITION.md#navigation) for shell navigation and breadcrumb structure.
-Use [Layout](LAYOUT.md) for table overflow, accent and density.
-The Storybook Light stage changes the preview background; components keep the dark theme.
+Use [Layout](LAYOUT.md) for table overflow, theme, accent and density.
+Use the Storybook Theme control to preview the recipe in both themes.

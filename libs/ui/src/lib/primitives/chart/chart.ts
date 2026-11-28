@@ -119,6 +119,7 @@ export class JpChart {
         observer.observe(element, {
           attributes: true,
           attributeFilter: [
+            'data-jp-theme',
             'data-jp-accent',
             'data-jp-density',
             'dir',

@@ -243,7 +243,7 @@ describe('JpChart', () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(mockCreate).not.toHaveBeenCalled();
   });
-  it('recreates on explicit chart type and theme changes', async () => {
+  it('recreates on explicit chart type changes', async () => {
     const f = await setup();
     f.componentRef.setInput('type', 'line');
     f.detectChanges();
@@ -251,13 +251,55 @@ describe('JpChart', () => {
     f.detectChanges();
     await f.whenStable();
     expect(mockCreate.mock.calls.at(-1)?.[1].type).toBe('line');
-    document.documentElement.setAttribute('data-jp-accent', 'cobalt');
-    await new Promise((resolve) => setTimeout(resolve, 0));
-    f.detectChanges();
-    await new Promise((resolve) => setTimeout(resolve, 0));
-    f.detectChanges();
-    await f.whenStable();
-    expect(mockCreate.mock.calls.length).toBeGreaterThan(1);
-    document.documentElement.removeAttribute('data-jp-accent');
+  });
+
+  it.each([
+    ['data-jp-theme', 'light'],
+    ['data-jp-accent', 'cobalt'],
+  ])('resolves new canvas colors when %s changes', async (attribute, value) => {
+    const styles = document.createElement('style');
+    styles.textContent = `
+      [data-test-chart-colors] { --jp-color-chart-series-2: teal; }
+      html[${attribute}="${value}"] [data-test-chart-colors] {
+        --jp-color-chart-series-2: navy;
+        --jp-color-chart-axis: black;
+        --jp-color-chart-grid: gray;
+      }
+    `;
+    document.head.append(styles);
+    try {
+      const f = await setup();
+      f.nativeElement.setAttribute('data-test-chart-colors', '');
+      f.componentInstance.toggle('one');
+      f.componentInstance.inspect('1');
+      f.detectChanges();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      f.detectChanges();
+      await f.whenStable();
+      expect(mockCreate.mock.calls.at(-1)?.[1].data.datasets).toEqual([
+        expect.objectContaining({ label: 'Two', borderColor: 'teal' }),
+      ]);
+
+      const renderCount = mockCreate.mock.calls.length;
+      document.documentElement.setAttribute(attribute, value);
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      f.detectChanges();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      f.detectChanges();
+      await f.whenStable();
+
+      expect(mockCreate.mock.calls.length).toBeGreaterThan(renderCount);
+      const config = mockCreate.mock.calls.at(-1)?.[1];
+      expect(config.data.datasets).toEqual([
+        expect.objectContaining({ label: 'Two', borderColor: 'navy' }),
+      ]);
+      expect(config.options.scales.x.ticks.color).toBe('black');
+      expect(config.options.scales.y.grid.color).toBe('gray');
+      expect(f.componentInstance.index()).toBe(1);
+      expect(f.nativeElement.querySelectorAll('tbody tr')).toHaveLength(2);
+    } finally {
+      document.documentElement.removeAttribute(attribute);
+      styles.remove();
+    }
   });
 });
