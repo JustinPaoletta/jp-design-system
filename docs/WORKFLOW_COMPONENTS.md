@@ -1,8 +1,7 @@
 # Everyday workflow components
 
-Fourteen preview components and `JpAnnouncer` supply the workflow APIs described here.
+Import these preview APIs from `@jp-design-system/ui`.
 Showcase `/workflows` loads on demand and has a link from `/product-tools`.
-Import these APIs from `@jp-design-system/ui`.
 
 ## Commands and context actions
 
@@ -219,6 +218,50 @@ readonly presets: readonly JpColorPreset[] = [
 
 ```html
 <jp-color-picker label="Jersey color" name="jerseyColor" [formControl]="color" [presets]="presets" />
+```
+
+## Verification code entry
+
+Use `JpVerificationCodeInput` for a code of four to eight digits.
+The field accepts digits `0` through `9`.
+The Angular form value is a string and keeps leading zeros.
+The application verifies the code and controls submission.
+
+| Input                  | Default or behavior                                               |
+| ---------------------- | ----------------------------------------------------------------- |
+| `length`               | `6`. An invalid setting uses `6`.                                 |
+| `label`, `ariaLabel`   | Give the field an accessible name with `label` or `ariaLabel`.    |
+| `hint`, `error`        | `error` replaces the hint and sets `aria-invalid`.                |
+| `ariaDescribedBy`      | Adds external description IDs.                                    |
+| `id`, `name`           | Set the native field ID and form name. The field generates an ID. |
+| `required`, `invalid`  | Both default to `false`.                                          |
+| `disabled`, `readonly` | Both default to `false`.                                          |
+| `size`                 | `md`. Accepts `sm`, `md` and `lg`.                                |
+
+The native text field uses `inputmode="numeric"` and `autocomplete="one-time-code"`.
+Tab moves through the field once.
+The field keeps digit order from left to right in right-to-left layouts.
+The field removes spaces and hyphens from a paste.
+If an edit contains other characters, the field keeps the previous value.
+The field keeps extra digits so the user can correct the length.
+
+An optional empty value is valid.
+A required empty value gives the Angular error `required`.
+A value with too few or too many digits gives `verificationCodeLength` with `requiredLength` and `actualLength`.
+A form value with a different format gives `verificationCodeFormat`.
+Changes to `required` or `length` request Angular validation again.
+
+`completed` emits the string when a user edit changes the value to a code of the configured length.
+Programmatic writes and resets update the field value quietly.
+Supply `name` to include the value in native `FormData`.
+Browser support determines whether the device offers a code suggestion.
+
+```ts
+readonly code = new FormControl('', { nonNullable: true });
+```
+
+```html
+<jp-verification-code-input label="Verification code" hint="Enter the code from the message." name="code" [formControl]="code" required />
 ```
 
 ## File selection and upload queue

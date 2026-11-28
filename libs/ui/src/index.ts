@@ -73,6 +73,7 @@ export * from './lib/primitives/accessibility/accessibility';
 export * from './lib/primitives/shared/selection-types';
 export * from './lib/primitives/search-field/search-field';
 export * from './lib/primitives/password-field/password-field';
+export * from './lib/primitives/verification-code-input/verification-code-input';
 export * from './lib/primitives/checklist/checklist';
 export * from './lib/primitives/stepper/stepper';
 export * from './lib/primitives/number-stepper/number-stepper';

@@ -129,6 +129,32 @@ export async function checkConsumerRuntime(directory, diagnostics) {
               ).toBe('admin');
               await page.getByRole('button', { name: 'Reset role' }).click();
               await expect(role).toHaveText('Scorekeeper');
+              const form = page.locator('form');
+              const code = page.getByRole('textbox', {
+                name: 'Verification code',
+              });
+              await expect(code).toHaveAttribute(
+                'autocomplete',
+                'one-time-code',
+              );
+              await code.fill('00-12 34');
+              await expect(code).toHaveValue('001234');
+              await expect(form).toHaveAttribute('data-code-completions', '1');
+              expect(
+                await form.evaluate((element) =>
+                  new FormData(element).getAll('verificationCode'),
+                ),
+              ).toEqual(['001234']);
+              await code.fill('01-23 4567');
+              await expect(code).toHaveValue('01234567');
+              await expect(form).toHaveAttribute('data-code-status', 'INVALID');
+              await expect(form).toHaveAttribute('data-code-completions', '1');
+              await page
+                .getByRole('button', { name: 'Clear verification code' })
+                .click();
+              await expect(code).toHaveValue('');
+              await expect(form).toHaveAttribute('data-code-status', 'VALID');
+              await expect(form).toHaveAttribute('data-code-completions', '1');
               // Exercise the distributed popup code, not only text entry.
               const launchDate = page.getByLabel('Launch date', {
                 exact: true,
