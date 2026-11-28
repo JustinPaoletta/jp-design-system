@@ -31,7 +31,7 @@ const meta: Meta<JpColorPicker> = {
     template: `
       <jp-color-picker
         [label]="label" [hint]="hint" [presets]="presets"
-        [readonly]="readonly" [disabled]="disabled" [ngModel]="startingColor"
+        [readonly]="readonly" [disabled]="disabled" [(ngModel)]="startingColor"
       />
     `,
   }),
@@ -75,8 +75,8 @@ export const ApplyAndCancel: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const trigger = canvas.getByRole('button', { name: /Jersey color/ });
-    const panel = canvas.getByRole('dialog', { name: 'Jersey color' });
     await userEvent.click(trigger);
+    const panel = await canvas.findByRole('dialog', { name: 'Jersey color' });
     await userEvent.click(
       within(panel).getByRole('button', { name: 'Dugout blue' }),
     );
@@ -92,7 +92,7 @@ export const ApplyAndCancel: Story = {
 
     await userEvent.keyboard('{Enter}');
     const reopened = within(
-      canvas.getByRole('dialog', { name: 'Jersey color' }),
+      await canvas.findByRole('dialog', { name: 'Jersey color' }),
     );
     const hex = reopened.getByRole('textbox', { name: 'Hex color' });
     await expect(hex).toHaveValue(infield);
