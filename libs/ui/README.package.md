@@ -44,3 +44,9 @@ contains `docs/README.md`, the documentation index.
 It links API guides, support levels, recipes, package instructions and test evidence.
 Workspace commands run in a repository checkout.
 This installed package is not an Nx workspace.
+
+## Testing
+
+Use the preview `@jp-design-system/ui/testing` entry point in Angular component tests.
+Install the optional Angular CDK peer as a development dependency for those tests.
+See the [testing guide](https://github.com/JustinPaoletta/jp-design-system/blob/main/docs/consumers/TESTING.md).
