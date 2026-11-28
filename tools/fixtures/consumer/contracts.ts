@@ -64,6 +64,7 @@ import {
   JpButtonGroup,
   JpToggleButton,
   JpSplitButton,
+  JpToolbar,
   JpInlineEdit,
   JpSkipLink,
   JpLiveAnnouncer,
@@ -91,6 +92,7 @@ import {
   type JpTableRowKey,
   type JpTableSort,
   type JpTab,
+  type JpToolbarAction,
 } from '@jp-design-system/ui';
 import {
   JP_DEFAULT_ACCENT,
@@ -158,6 +160,7 @@ import {
     JpButtonGroup,
     JpToggleButton,
     JpSplitButton,
+    JpToolbar,
     JpInlineEdit,
     JpSkipLink,
     JpLiveAnnouncer,
@@ -282,6 +285,7 @@ import {
         label="Create"
         [actions]="[{ id: 'template', label: 'From template' }]"
       />
+      <jp-toolbar label="Roster actions" [actions]="toolbarActions" />
       <jp-context-menu
         label="Project"
         [actions]="[{ id: 'rename', label: 'Rename' }]"
@@ -435,6 +439,11 @@ import {
 export class ConsumerContracts {
   readonly announcer = inject(JpAnnouncer);
   readonly uploadItems: readonly JpUploadItem[] = [];
+  readonly toolbarActions: readonly JpToolbarAction[] = [
+    { id: 'add', label: 'Add player', icon: 'plus' },
+    { id: 'pin', label: 'Pin lineup', pressed: true },
+    { id: 'publish', label: 'Publish lineup', disabled: true },
+  ];
   dateValue = '2026-10-10';
   dateRangeValue: JpDateRangeValue = ['2026-10-10', '2026-10-12'];
   timeValue = '09:00';

@@ -247,6 +247,40 @@ It accepts alternatives as `JpMenuAction[]` and emits `actionSelected` for their
 The separate menu trigger uses the existing dropdown behavior, including disabled actions, Escape and focus restoration.
 Without alternatives, the menu trigger is disabled.
 
+## Toolbar
+
+`JpToolbar` groups horizontal actions in `jp-toolbar`.
+It gives the toolbar one Tab stop when an enabled control is available.
+See the [Toolbar stories](../libs/ui/src/lib/primitives/toolbar/toolbar.stories.ts).
+
+| Input or output  | Type                         | Use                                                            |
+| ---------------- | ---------------------------- | -------------------------------------------------------------- |
+| `label`          | string                       | Required accessible name for the toolbar.                      |
+| `actions`        | `readonly JpToolbarAction[]` | Ordered actions. The default is an empty array.                |
+| `moreLabel`      | string                       | Label for the control and menu. The default is `More actions`. |
+| `actionSelected` | string                       | The ID of the enabled action that the user selects.            |
+
+Give each action a unique, stable `id` and a `label`.
+Use `icon` for an optional `JpIconName`.
+Set `disabled` to prevent selection of an action.
+Set `pressed` to `true` or `false` to make an action a toggle.
+Update `pressed` in the application when the user changes the toggle.
+
+The toolbar keeps the order of its actions.
+When space is limited, the last actions move into `More actions`.
+On the server, all actions can wrap to more than one line.
+The browser measures the toolbar before it moves actions into the menu.
+
+Use Left Arrow and Right Arrow to move between enabled controls.
+The arrows follow the displayed order in left-to-right and right-to-left layouts.
+Use Home and End to move to the first and last controls.
+When focus is in `More actions`, use Up Arrow and Down Arrow to move between actions.
+Escape closes the menu and returns focus to `More actions`.
+Tab and Shift+Tab close the menu and move focus out of the toolbar.
+
+When a focused action moves into the menu, focus moves to `More actions`.
+When an action with menu focus moves back to the toolbar, that action receives focus.
+
 ## Inline editing and announcements
 
 `JpInlineEdit` has a controlled string `value`/`valueChange`.

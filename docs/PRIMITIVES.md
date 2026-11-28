@@ -783,6 +783,7 @@ Class `JpDropdownMenu`. Story:
 | --------------- | --------- | ------------------------------------------------------- |
 | `open`          | boolean   | `false`                                                 |
 | `openChange`    | `boolean` | Escape, outside pointer, item activation, or `toggle()` |
+| `menuLabel`     | string    | Optional accessible name for the menu.                  |
 
 `menuId` is `Math.random()`. Opening moves focus to the first item. Closing
 returns focus to the trigger when focus is still inside the menu. An outside

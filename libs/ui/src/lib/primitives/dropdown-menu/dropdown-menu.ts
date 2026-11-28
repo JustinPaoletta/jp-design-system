@@ -93,6 +93,7 @@ export class JpDropdownMenu {
 
   readonly open = input(false, { transform: booleanAttribute });
   readonly openChange = output<boolean>();
+  readonly menuLabel = input<string>();
 
   readonly menuId = injectGeneratedId('jp-dropdown-menu');
 
@@ -110,7 +111,17 @@ export class JpDropdownMenu {
         const anchor = host.querySelector<HTMLElement>('[jpdropdowntrigger]');
         if (panel && anchor) {
           const unregister = registerOverlay(this, host.ownerDocument);
-          const unposition = positionOverlay(panel, anchor);
+          const toolbar = host.parentElement?.closest('[role="toolbar"]');
+          // A visible action can move the More trigger without resizing it.
+          const resizeTargets = toolbar
+            ? [toolbar, ...Array.from(toolbar.children)]
+            : [];
+          const unposition = positionOverlay(
+            panel,
+            anchor,
+            'bottom',
+            resizeTargets,
+          );
           this.overlayCleanup = () => {
             unposition();
             unregister();
@@ -182,7 +193,7 @@ export class JpDropdownMenu {
     if (!panel) {
       return;
     }
-    getFocusableElements(panel)[0]?.focus();
+    this.menuItems(panel)[0]?.focus();
   }
 
   onItemKeydown(event: KeyboardEvent, current: HTMLElement): void {
@@ -193,7 +204,7 @@ export class JpDropdownMenu {
       return;
     }
 
-    const focusables = getFocusableElements(panel);
+    const focusables = this.menuItems(panel);
     const index = focusables.indexOf(current);
     if (index < 0) {
       return;
@@ -224,6 +235,14 @@ export class JpDropdownMenu {
     }
 
     if (event.key === 'Escape') this.onDocumentKeydown(event);
+  }
+
+  private menuItems(panel: HTMLElement): HTMLElement[] {
+    // A composite such as JpToolbar sets its menu items to tabindex=-1.
+    const items = panel.querySelectorAll<HTMLElement>(
+      '[data-jp-dropdown-programmatic-item]:not(:disabled)',
+    );
+    return items.length ? Array.from(items) : getFocusableElements(panel);
   }
 
   onDocumentKeydown(event: KeyboardEvent): void {

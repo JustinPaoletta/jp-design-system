@@ -307,6 +307,7 @@ These workflow classes are preview APIs owned by JP maintainers:
 - `JpTimePicker`, `JpFileUpload`, `JpNotificationList`, `JpButtonGroup`
 - `JpToggleButton`, `JpSplitButton`, `JpInlineEdit`, `JpSkipLink`
 - `JpLiveAnnouncer` and the `JpAnnouncer` service
+- `JpToolbar` and its `JpToolbarAction` type
 
 See the [API guide](../WORKFLOW_COMPONENTS.md) and
 [test evidence](../qa/VERIFICATION.md). These ratings do not approve a release
