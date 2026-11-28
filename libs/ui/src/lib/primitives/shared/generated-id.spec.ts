@@ -8,13 +8,13 @@ import {
 import { TestBed } from '@angular/core/testing';
 import { injectGeneratedId } from './generated-id';
 
-@Component({ selector: 'test-generated-id', template: '' })
+@Component({ selector: 'jp-test-generated-id', template: '' })
 class IdHost {
   readonly id = injectGeneratedId('jp-field');
 }
 
 function allocateId(rendered?: string) {
-  const host = document.createElement('test-generated-id');
+  const host = document.createElement('jp-test-generated-id');
   if (rendered) host.setAttribute('data-jp-ssr-id', rendered);
   const component = createComponent(IdHost, {
     environmentInjector: TestBed.inject(EnvironmentInjector),
