@@ -1,0 +1,12 @@
+[
+  {
+    "name": "JpTeachingCallout",
+    "selector": "jp-ssr-onboarding [data-ssr-roster-tip]",
+    "text": "Check the available roster actions."
+  },
+  {
+    "name": "JpOnboardingTour",
+    "selector": "jp-ssr-onboarding jp-onboarding-tour",
+    "attribute": { "name": "class", "value": "jp-onboarding-tour" }
+  }
+]

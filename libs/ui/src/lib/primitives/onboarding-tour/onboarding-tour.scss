@@ -1,0 +1,25 @@
+:host {
+  display: contents;
+}
+
+.jp-onboarding-tour__progress,
+.jp-onboarding-tour__description {
+  margin: 0;
+}
+
+.jp-onboarding-tour__progress {
+  color: var(--jp-color-text-secondary);
+  font-weight: var(--jp-font-weight-semibold);
+}
+
+.jp-onboarding-tour__description {
+  margin-block-start: var(--jp-space-xs);
+}
+
+.jp-onboarding-tour__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--jp-space-xs);
+  margin-block-start: var(--jp-space-md);
+}

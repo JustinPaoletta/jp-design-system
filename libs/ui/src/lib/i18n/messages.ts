@@ -178,6 +178,14 @@ export interface JpMessages {
     empty: string;
   };
   stepper: { complete: string; error: string };
+  onboarding: {
+    previous: string;
+    next: string;
+    finish: string;
+    skip: string;
+    dismiss: string;
+    progress: (parts: { position: number; total: number }) => string;
+  };
   numberStepper: { increase: string; decrease: string };
   rangeSlider: { lower: string; upper: string };
   timeline: { empty: string };
@@ -466,6 +474,14 @@ export const JP_DEFAULT_MESSAGES: JpMessages = {
     empty: 'No tasks',
   },
   stepper: { complete: 'Completed', error: 'Needs attention' },
+  onboarding: {
+    previous: 'Previous',
+    next: 'Next',
+    finish: 'Finish',
+    skip: 'Skip tour',
+    dismiss: 'Dismiss',
+    progress: ({ position, total }) => `Step ${position} of ${total}`,
+  },
   numberStepper: { increase: 'Increase', decrease: 'Decrease' },
   rangeSlider: { lower: 'Minimum', upper: 'Maximum' },
   timeline: { empty: 'No activity yet' },
@@ -601,6 +617,7 @@ export function mergeJpMessages(
     notifications: { ...base.notifications, ...overrides.notifications },
     checklist: { ...base.checklist, ...overrides.checklist },
     stepper: { ...base.stepper, ...overrides.stepper },
+    onboarding: { ...base.onboarding, ...overrides.onboarding },
     numberStepper: { ...base.numberStepper, ...overrides.numberStepper },
     rangeSlider: { ...base.rangeSlider, ...overrides.rangeSlider },
     timeline: { ...base.timeline, ...overrides.timeline },

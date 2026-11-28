@@ -78,6 +78,12 @@ export * from './lib/primitives/password-field/password-field';
 export * from './lib/primitives/verification-code-input/verification-code-input';
 export * from './lib/primitives/checklist/checklist';
 export * from './lib/primitives/stepper/stepper';
+export { JpTeachingCallout } from './lib/primitives/teaching-callout/teaching-callout';
+export {
+  JpOnboardingTour,
+  type JpOnboardingStep,
+  type JpOnboardingOutcome,
+} from './lib/primitives/onboarding-tour/onboarding-tour';
 export * from './lib/primitives/number-stepper/number-stepper';
 export * from './lib/primitives/formatted-number-field/formatted-number-field';
 export * from './lib/primitives/slider/slider';
