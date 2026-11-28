@@ -9,6 +9,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 - Add an opt-in light theme for all accents and densities. Add theme controls to Storybook and Showcase.
 - Add a preview toolbar with keyboard navigation and a menu for actions that exceed the available width.
+- Add the preview formatted number field with localized decimal, currency, and percent entry. Preserve exact values in Angular forms and native form data.
 - Update Storybook, Nx and Angular CLI to correct development dependency vulnerabilities.
 - Apply a scoped Vite patch. Reject development dependency advisories in the required CI audit.
 - Add 30 original `JpIcon` glyphs and a Storybook catalog. Mirror start and end glyphs in right-to-left layouts.

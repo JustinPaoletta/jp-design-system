@@ -62,10 +62,10 @@ Public **classes** (components, directives, services) from `libs/ui/src/index.ts
 | Maturity     | Classes |
 | ------------ | ------: |
 | stable       |      36 |
-| preview      |      77 |
+| preview      |      78 |
 | experimental |       0 |
 | deprecated   |       1 |
-| **Total**    | **114** |
+| **Total**    | **115** |
 
 Token package design entries (`libs/tokens/package.distribution.json`):
 
@@ -335,6 +335,16 @@ Contracts: [hierarchy](../HIERARCHY_COMPONENTS.md),
 and [charts/virtual tables](../DATA_PERFORMANCE_COMPONENTS.md).
 [Verification](../qa/VERIFICATION.md) distinguishes automated evidence from
 manual assistive-technology, forced-colors, consumer inspection and release work.
+
+## Formatted number preview inventory
+
+See the [formatted number field API](../COMPONENT_EXPANSION.md#formatted-number-field).
+
+| Export                   | Spec                             | Story                               | Why preview                                                                                                                 |
+| ------------------------ | -------------------------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `JpFormattedNumberField` | `formatted-number-field.spec.ts` | `formatted-number-field.stories.ts` | JP maintainers need feedback from a consuming application and manual checks with assistive technology and mobile keyboards. |
+
+`JpFormattedNumberFormat` shares the maturity of `JpFormattedNumberField`.
 
 ## Inventory check
 

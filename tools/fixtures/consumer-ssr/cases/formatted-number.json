@@ -1,0 +1,31 @@
+[
+  {
+    "name": "formatted number label",
+    "selector": "jp-ssr-formatted-number label",
+    "text": "Invoice total"
+  },
+  {
+    "name": "localized invoice display",
+    "selector": "jp-ssr-formatted-number jp-formatted-number-field:first-child input[type='text']",
+    "attribute": {
+      "name": "value",
+      "value": "9.007.199.254.740.993,1234567890123456789 €"
+    }
+  },
+  {
+    "name": "canonical invoice payload",
+    "selector": "jp-ssr-formatted-number input[name='invoice']",
+    "attribute": {
+      "name": "value",
+      "value": "9007199254740993.1234567890123456789"
+    }
+  },
+  {
+    "name": "canonical percent ratio",
+    "selector": "jp-ssr-formatted-number input[name='commission']",
+    "attribute": {
+      "name": "value",
+      "value": "-0.125"
+    }
+  }
+]

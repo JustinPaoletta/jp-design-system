@@ -76,6 +76,7 @@ export * from './lib/primitives/password-field/password-field';
 export * from './lib/primitives/checklist/checklist';
 export * from './lib/primitives/stepper/stepper';
 export * from './lib/primitives/number-stepper/number-stepper';
+export * from './lib/primitives/formatted-number-field/formatted-number-field';
 export * from './lib/primitives/slider/slider';
 export * from './lib/primitives/range-slider/range-slider';
 export * from './lib/primitives/timeline/timeline';

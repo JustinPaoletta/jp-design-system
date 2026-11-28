@@ -264,6 +264,60 @@ Chromium, Firefox and WebKit tests exercise wizard recovery, native slider keys,
 tests; manual permission behavior remains browser-owned. Manual screen-reader
 and physical touch-device inspection remain pending.
 
+## Formatted number field
+
+Use `JpFormattedNumberField` for decimal, currency, and percent entry.
+Import it from `@jp-design-system/ui`.
+Use `FormControl<string | null>` or `ngModel`.
+
+| Input                              | Behavior                                                                                                       |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `format`                           | `decimal`, `currency`, or `percent`. The default is `decimal`.                                                 |
+| `locale`                           | The number locale. The default is the Angular `LOCALE_ID`.                                                     |
+| `currency`                         | Set a three-letter currency code for currency format.                                                          |
+| `min`, `max`                       | Inclusive bounds in model units. Supply decimal strings or `null`.                                             |
+| `minimumFractionDigits`            | Display padding from 0 to 100. Currency uses its usual precision by default. Decimal and percent default to 0. |
+| `maximumFractionDigits`            | Optional limit in display units. The default `null` permits any precision.                                     |
+| `label`, `ariaLabel`               | Set a visible label or give the field an accessible name.                                                      |
+| `id`, `name`                       | Set the native field ID or the name for `FormData`.                                                            |
+| `hint`, `error`, `ariaDescribedBy` | Add a hint, error, or external description.                                                                    |
+| `required`, `readonly`, `disabled` | These inputs default to false.                                                                                 |
+| `size`                             | `sm`, `md`, or `lg`. The default is `md`.                                                                      |
+
+On input, the field emits an ASCII decimal string with a period as the decimal separator.
+It removes redundant leading and trailing zeros. Negative zero becomes `"0"`.
+If the application writes a decimal string, the field normalizes it for display and `FormData`.
+The value in the Angular form comes from the application until the user edits the field.
+
+With percent format, the model holds a ratio.
+For example, `"0.125"` appears as `12.5%` with locale `en-US`.
+The field preserves every significant digit.
+
+Enter plain digits with the locale decimal separator, or paste a value in the current format.
+Use the locale grouping pattern when you enter group separators.
+The field also accepts ASCII digits in a locale with other digits.
+On focus, the field removes group separators and currency or percent symbols from a formatted value.
+On blur, the field formats a valid value and keeps invalid text available for correction.
+
+Empty or incomplete text gives `null` to the form.
+Invalid text also sets the Angular `formattedNumber` error.
+
+Bounds and the maximum precision apply without rounding.
+The precision limit counts digits after redundant trailing zeros are removed.
+If a value exceeds a limit, the exact value stays in the Angular model for validation.
+Check `formattedNumber.reason` for `format`, `min`, `max`, `precision`, or `configuration`.
+The component uses `JP_MESSAGES.forms` for built-in error messages.
+
+If the field has a name, `FormData` contains one canonical value for a valid entry.
+Empty, invalid, and disabled fields give no entry.
+A valid read-only field still gives its value.
+A reset clears the draft and restores the Angular reset value.
+A native form without an Angular control resets the field to empty.
+
+```html
+<jp-formatted-number-field label="Invoice total" name="total" locale="de-DE" format="currency" currency="EUR" min="0" [maximumFractionDigits]="3" [formControl]="total" />
+```
+
 ## Third batch — everyday workflows
 
 Thirteen further components and `JpAnnouncer` implement the remaining everyday-product entries. See [the complete contracts](WORKFLOW_COMPONENTS.md) and [verification](qa/VERIFICATION.md). Native date/time UI, transport ownership and manual accessibility limits are explicit.
