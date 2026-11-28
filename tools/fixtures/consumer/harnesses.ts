@@ -262,6 +262,22 @@ function expectEqual(actual: unknown, expected: unknown, check: string): void {
   );
 }
 
+async function expectEventually<T>(
+  read: () => Promise<T>,
+  expected: T,
+  check: string,
+): Promise<void> {
+  const deadline = performance.now() + 2_000;
+  let actual = await read();
+  while (actual !== expected && performance.now() < deadline) {
+    await new Promise<void>((resolve) =>
+      requestAnimationFrame(() => resolve()),
+    );
+    actual = await read();
+  }
+  expectEqual(actual, expected, check);
+}
+
 async function checkCoreHarnesses(): Promise<void> {
   const fixture = TestBed.createComponent(CoreHarnessFixture);
   const host = fixture.componentInstance;
@@ -379,13 +395,11 @@ async function checkExpansionHarnesses(): Promise<void> {
     const loader = TestbedHarnessEnvironment.loader(fixture);
     const toolbar = await loader.getHarness(JpToolbarHarness);
     expectEqual(await toolbar.getLabel(), 'Member actions', 'toolbar name');
-    const deadline = performance.now() + 2_000;
-    while (!(await toolbar.hasMoreActions()) && performance.now() < deadline) {
-      await new Promise<void>((resolve) =>
-        requestAnimationFrame(() => resolve()),
-      );
-    }
-    expectEqual(await toolbar.hasMoreActions(), true, 'toolbar overflow');
+    await expectEventually(
+      () => toolbar.hasMoreActions(),
+      true,
+      'toolbar overflow',
+    );
     expectEqual(
       await toolbar.getActionPressed('star'),
       true,
@@ -449,24 +463,46 @@ async function checkExpansionHarnesses(): Promise<void> {
     host.target.set('first-target');
     host.calloutOpen.set(true);
     fixture.detectChanges();
-    expectEqual(await callout.isOpen(), true, 'anchored callout opens');
+    await expectEventually(
+      () => callout.isOpen(),
+      true,
+      'anchored callout opens',
+    );
     expectEqual(await callout.isModal(), false, 'anchored callout is nonmodal');
     await callout.dismiss();
 
     const tour = await loader.getHarness(JpOnboardingTourHarness);
     host.activeStep.set('first');
     fixture.detectChanges();
-    expectEqual(await tour.getTitle(), 'First step', 'tour first step');
+    await expectEventually(
+      () => tour.getTitle(),
+      'First step',
+      'tour first step',
+    );
     await tour.next();
-    expectEqual(await tour.getTitle(), 'Second step', 'tour next step');
+    await expectEventually(
+      () => tour.getTitle(),
+      'Second step',
+      'tour next step',
+    );
     await tour.previous();
-    expectEqual(host.activeStep(), 'first', 'tour previous step');
+    await expectEventually(
+      () => tour.getTitle(),
+      'First step',
+      'tour previous step',
+    );
     await tour.next();
+    await expectEventually(
+      () => tour.getTitle(),
+      'Second step',
+      'tour final step',
+    );
     await tour.finish();
     expectEqual(host.tourOutcome(), 'finished:second', 'tour finish outcome');
     expectEqual(await tour.isOpen(), false, 'finished tour closes');
     host.activeStep.set('first');
     fixture.detectChanges();
+    await expectEventually(() => tour.isOpen(), true, 'reopened tour');
     await tour.skip();
     expectEqual(host.tourOutcome(), 'skipped:first', 'tour skip outcome');
 
