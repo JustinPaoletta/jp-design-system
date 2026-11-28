@@ -16,7 +16,7 @@ export async function check(page) {
   );
   assert.deepEqual(await entries('commission'), ['-0.125']);
 
-  await amount.press('End');
+  await amount.focus();
   assert.equal(
     await amount.inputValue(),
     '9007199254740993,1234567890123456789',
@@ -28,7 +28,10 @@ export async function check(page) {
   assert.equal(await amount.inputValue(), '1,');
   assert.equal(await amount.getAttribute('aria-invalid'), 'true');
 
-  await amount.press('End');
+  await amount.focus();
+  await amount.evaluate((input) =>
+    input.setSelectionRange(input.value.length, input.value.length),
+  );
   await page.keyboard.insertText('25');
   assert.equal(await amount.inputValue(), '1,25');
   assert.deepEqual(await entries('invoice'), ['1.25']);
