@@ -5,9 +5,9 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { injectGeneratedId } from './generated-id';
 import { type ControlValueAccessor } from '@angular/forms';
 import { positiveStep } from './number-utils';
-let nextNumericId = 0;
 @Directive()
 export abstract class NumericControl implements ControlValueAccessor {
   private readonly formDisabled = signal(false);
@@ -24,7 +24,7 @@ export abstract class NumericControl implements ControlValueAccessor {
   readonly error = input('');
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly readonly = input(false, { transform: booleanAttribute });
-  private readonly generatedId = `jp-numeric-${++nextNumericId}`;
+  private readonly generatedId = injectGeneratedId('jp-numeric');
   readonly resolvedId = computed(() => this.id() || this.generatedId);
   readonly isDisabled = computed(() => this.disabled() || this.formDisabled());
   readonly safeMin = computed(() =>

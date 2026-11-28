@@ -9,6 +9,7 @@
   <span aria-hidden="true">{{ initials().toUpperCase() }}</span>
   @if (src() && !failed()) { @for (imageSrc of [src()]; track imageSrc) {
   <img
+    #image
     [src]="imageSrc"
     alt=""
     [class.loaded]="loaded()"

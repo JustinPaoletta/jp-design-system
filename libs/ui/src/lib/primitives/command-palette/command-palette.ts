@@ -1,4 +1,5 @@
 import { JpIcon } from '../icon/icon';
+import { injectGeneratedId } from '../shared/generated-id';
 import {
   afterRenderEffect,
   booleanAttribute,
@@ -25,7 +26,6 @@ export interface JpCommand {
   shortcut?: readonly string[];
   disabled?: boolean;
 }
-let nextPalette = 0;
 @Component({
   selector: 'jp-command-palette',
   imports: [JpIcon, JpDialog, JpKeyboardHint],
@@ -39,7 +39,7 @@ export class JpCommandPalette {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly search = viewChild<ElementRef<HTMLInputElement>>('search');
   private wasOpen = false;
-  readonly prefix = 'jp-command-' + ++nextPalette;
+  readonly prefix = injectGeneratedId('jp-command');
   readonly open = input(false, { transform: booleanAttribute });
   readonly shortcutEnabled = input(false, { transform: booleanAttribute });
   readonly title = input(this.messages.commands.title);

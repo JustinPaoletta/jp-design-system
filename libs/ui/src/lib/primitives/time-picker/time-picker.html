@@ -59,7 +59,7 @@
     class="jp-time-picker__popup"
     role="dialog"
     [id]="resolvedId() + '-popup'"
-    [attr.aria-labelledby]="resolvedId() + '-popup-title'"
+    [attr.aria-labelledby]="isOpen() ? resolvedId() + '-popup-title' : null"
     [hidden]="!isOpen()"
     (pointerdown)="onButtonPointerdown($event)"
     (mousedown)="onButtonPointerdown($event)"

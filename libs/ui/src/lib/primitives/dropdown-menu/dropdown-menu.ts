@@ -10,6 +10,7 @@ import {
   input,
   output,
 } from '@angular/core';
+import { injectGeneratedId } from '../shared/generated-id';
 import { getFocusableElements } from '../shared/focus-trap';
 
 import {
@@ -93,7 +94,7 @@ export class JpDropdownMenu {
   readonly open = input(false, { transform: booleanAttribute });
   readonly openChange = output<boolean>();
 
-  readonly menuId = `jp-dropdown-menu-${Math.random().toString(36).slice(2, 9)}`;
+  readonly menuId = injectGeneratedId('jp-dropdown-menu');
 
   constructor() {
     this.destroyRef.onDestroy(() => this.overlayCleanup?.());

@@ -1,0 +1,124 @@
+[
+  {
+    "name": "JpBadge",
+    "selector": "jp-ssr-basic jp-badge",
+    "text": "Qualified"
+  },
+  {
+    "name": "JpBox",
+    "selector": "jp-ssr-basic jp-box > div",
+    "text": "Scorecard summary"
+  },
+  {
+    "name": "JpBreadcrumbs",
+    "selector": "jp-ssr-basic jp-breadcrumbs [aria-current=\"page\"]",
+    "text": "Scorecard"
+  },
+  {
+    "name": "JpChip",
+    "selector": "jp-ssr-basic jp-chip",
+    "text": "Home games"
+  },
+  {
+    "name": "JpEmptyState",
+    "selector": "jp-ssr-basic jp-empty-state",
+    "text": "No box scores"
+  },
+  {
+    "name": "JpGrid",
+    "selector": "jp-ssr-basic jp-grid",
+    "text": "Qualified"
+  },
+  {
+    "name": "JpHeading",
+    "selector": "jp-ssr-basic jp-heading h2",
+    "text": "Scorecard summary"
+  },
+  {
+    "name": "JpIconButton",
+    "selector": "jp-ssr-basic jp-icon-button button",
+    "attribute": {
+      "name": "aria-label",
+      "value": "Inspect match"
+    }
+  },
+  {
+    "name": "JpInline",
+    "selector": "jp-ssr-basic jp-grid jp-inline",
+    "text": "Home games"
+  },
+  {
+    "name": "JpInlineAlert",
+    "selector": "jp-ssr-basic jp-inline-alert",
+    "text": "Rain delay"
+  },
+  {
+    "name": "JpPagination",
+    "selector": "jp-ssr-basic jp-pagination nav",
+    "attribute": {
+      "name": "aria-label",
+      "value": "Scores by page"
+    }
+  },
+  {
+    "name": "JpSelect",
+    "selector": "jp-ssr-basic jp-select [role=\"combobox\"]",
+    "text": "Home"
+  },
+  {
+    "name": "JpSkeleton",
+    "selector": "jp-ssr-basic jp-skeleton.jp-skeleton--circle",
+    "attribute": {
+      "name": "aria-hidden",
+      "value": "true"
+    }
+  },
+  {
+    "name": "JpStack",
+    "selector": "jp-ssr-basic jp-stack",
+    "text": "Two pending lineups"
+  },
+  {
+    "name": "JpSurface",
+    "selector": "jp-ssr-basic jp-surface",
+    "text": "Scorecard summary"
+  },
+  {
+    "name": "JpSwitch",
+    "selector": "jp-ssr-basic jp-switch label",
+    "text": "Send match summary"
+  },
+  {
+    "name": "JpTableCellDef",
+    "selector": "jp-ssr-basic [data-ssr-cell]",
+    "text": "Clemente"
+  },
+  {
+    "name": "JpTableRowDetail",
+    "selector": "jp-ssr-basic [data-ssr-detail]",
+    "text": "Clemente details"
+  },
+  {
+    "name": "JpTableToolbar",
+    "selector": "jp-ssr-basic jp-table-toolbar section",
+    "attribute": {
+      "name": "aria-label",
+      "value": "Score filters"
+    }
+  },
+  {
+    "name": "JpText",
+    "selector": "jp-ssr-basic jp-stack jp-text",
+    "text": "Two pending lineups"
+  },
+  {
+    "name": "JpTextarea",
+    "selector": "jp-ssr-basic jp-textarea label",
+    "text": "Match notes"
+  },
+  {
+    "name": "Ui",
+    "selector": "jp-ssr-basic lib-ui h2",
+    "text": "Token Demo Surface"
+  }
+]

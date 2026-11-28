@@ -1,4 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
+import { injectGeneratedId } from '../shared/generated-id';
 import { JP_MESSAGES } from '../../i18n';
 import {
   afterRenderEffect,
@@ -30,8 +31,6 @@ export class JpTabPanel {
   readonly template = inject<TemplateRef<unknown>>(TemplateRef);
 }
 
-let nextTabsId = 0;
-
 /** Horizontal tabs with manual activation: arrows focus; Enter/Space selects. */
 @Component({
   selector: 'jp-tabs',
@@ -42,7 +41,7 @@ let nextTabsId = 0;
   host: { class: 'jp-tabs' },
 })
 export class JpTabs {
-  private readonly generatedId = `jp-tabs-${++nextTabsId}`;
+  private readonly generatedId = injectGeneratedId('jp-tabs');
   private readonly buttons =
     viewChildren<ElementRef<HTMLButtonElement>>('tabButton');
   private readonly list = viewChild<ElementRef<HTMLElement>>('tabList');
@@ -53,7 +52,7 @@ export class JpTabs {
   /** Values must be unique; each tab should have a matching projected panel. */
   readonly tabs = input<readonly JpTab[]>([]);
   readonly ariaLabel = input(this.messages.tabs.label);
-  /** Supply a stable id when rendering the same tabs on server and client. */
+  /** Supply an explicit ID for application focus links. */
   readonly id = input(this.generatedId);
   readonly selectedValue = model('');
   readonly activeValue = computed(() => {

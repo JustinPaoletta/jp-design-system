@@ -11,6 +11,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - Update Storybook, Nx and Angular CLI to correct development dependency vulnerabilities.
 - Apply a scoped Vite patch. Reject development dependency advisories in the required CI audit.
 - Add 30 original `JpIcon` glyphs and a Storybook catalog. Mirror start and end glyphs in right-to-left layouts.
+- Add Angular server rendering and hydration checks for the installed UI and token packages.
 
 ## [0.1.0-rc.1] - 2026-10-25
 

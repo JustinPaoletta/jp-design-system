@@ -29,9 +29,9 @@ Storybook titles below link to the story source. Run
   the input is set or when the form control is disabled.
 - A non-empty `error` marks the field invalid and is the `aria-describedby`
   target. `hint` is used only when `error` is empty.
-- Generated ids are module counters (`jp-input-1`) or `Math.random()`
-  strings. Server rendering is not a contract. Pass `id` where the component
-  offers it.
+- Generated IDs are unique within the Angular application.
+  Hydration reuses the IDs from the server.
+  Pass `id` when the application needs a fixed reference.
 - Overlay `open` inputs are controlled. Bind `open` and `openChange`.
 - Projection attributes that are not classes are still part of the contract:
   `[jpAppShellBrand]`, `[jpAppShellSidebar]`, `[jpAppShellMain]`, `[jpAppShellNavIcon]`,
@@ -255,15 +255,15 @@ Class `JpInput`. Story:
 [Primitives/Controls/Input](../libs/ui/src/lib/primitives/input/input.stories.ts).
 Value type: `string`.
 
-| Input                                                                                                | Type                                                                          | Default                |
-| ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ---------------------- |
-| `label`, `hint`, `error`, `placeholder`, `ariaLabel`, `name`, `autocomplete`, `pattern`, `inputMode` | string                                                                        | `''`                   |
-| `type`                                                                                               | `text`, `email`, `password`, `search`, `tel`, `url`, `number`, `date`, `time` | `text`                 |
-| `size`                                                                                               | `sm`, `md`, `lg`                                                              | `md`                   |
-| `id`                                                                                                 | string or unset                                                               | generated `jp-input-N` |
-| `required`, `disabled`, `readonly`, `invalid`                                                        | boolean                                                                       | `false`                |
-| `minLength`, `maxLength`                                                                             | number or `null`                                                              | `null`                 |
-| `min`, `max`, `step`                                                                                 | string, number, or `null`                                                     | `null`                 |
+| Input                                                                                                | Type                                                                          | Default      |
+| ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------ |
+| `label`, `hint`, `error`, `placeholder`, `ariaLabel`, `name`, `autocomplete`, `pattern`, `inputMode` | string                                                                        | `''`         |
+| `type`                                                                                               | `text`, `email`, `password`, `search`, `tel`, `url`, `number`, `date`, `time` | `text`       |
+| `size`                                                                                               | `sm`, `md`, `lg`                                                              | `md`         |
+| `id`                                                                                                 | string or unset                                                               | generated ID |
+| `required`, `disabled`, `readonly`, `invalid`                                                        | boolean                                                                       | `false`      |
+| `minLength`, `maxLength`                                                                             | number or `null`                                                              | `null`       |
+| `min`, `max`, `step`                                                                                 | string, number, or `null`                                                     | `null`       |
 
 Date and time types use the themed picker components.
 See [Dates and times](WORKFLOW_COMPONENTS.md#dates-and-times).
@@ -284,7 +284,7 @@ Value type: `string`.
 Same label, hint, error, placeholder, ariaLabel, name, autocomplete, size,
 id, required, disabled, readonly, and invalid inputs as `jp-input`.
 `minLength` and `maxLength` are number or `null`. `rows` is a number,
-default `4` (`numberAttribute`). Id prefix `jp-textarea-N`. No `type`,
+default `4` (`numberAttribute`). No `type`,
 `pattern`, `inputMode`, `min`, `max`, or `step`.
 
 ### jp-select
@@ -297,7 +297,7 @@ Themed control with a `combobox` trigger and a `listbox` popup.
 Value type: `string`. Inputs match the shared field set
 (`label`, `hint`, `error`, `ariaLabel`, `name`, `autocomplete`, `size`,
 `id`, `required`, `disabled`, `invalid`) plus `options` (default `[]`)
-and `placeholder` (default `''`). Id prefix `jp-select-N`.
+and `placeholder` (default `''`).
 
 The trigger and popup use field and overlay tokens.
 The chevron has reserved space. Long trigger labels show an ellipsis.
@@ -319,12 +319,12 @@ Class `JpCheckbox`. Story:
 [Primitives/Controls/Checkbox](../libs/ui/src/lib/primitives/checkbox/checkbox.stories.ts).
 Value type: `boolean`.
 
-| Input                                | Type            | Default                   |
-| ------------------------------------ | --------------- | ------------------------- |
-| `indeterminate`                      | boolean         | `false`                   |
-| `required`, `disabled`, `invalid`    | boolean         | `false`                   |
-| `name`, `ariaLabel`, `hint`, `error` | string          | `''`                      |
-| `id`                                 | string or unset | generated `jp-checkbox-N` |
+| Input                                | Type            | Default      |
+| ------------------------------------ | --------------- | ------------ |
+| `indeterminate`                      | boolean         | `false`      |
+| `required`, `disabled`, `invalid`    | boolean         | `false`      |
+| `name`, `ariaLabel`, `hint`, `error` | string          | `''`         |
+| `id`                                 | string or unset | generated ID |
 
 The caption is projected content. There is no `label` input.
 `indeterminate` sets the native mixed state. The form value stays boolean.
@@ -336,10 +336,10 @@ Class `JpSwitch`. Story:
 [Primitives/Controls/Switch](../libs/ui/src/lib/primitives/switch/switch.stories.ts).
 Value type: `boolean`.
 
-| Input                 | Type            | Default                 |
-| --------------------- | --------------- | ----------------------- |
-| `id`                  | string or unset | generated `jp-switch-N` |
-| `disabled`, `invalid` | boolean         | `false`                 |
+| Input                 | Type            | Default      |
+| --------------------- | --------------- | ------------ |
+| `id`                  | string or unset | generated ID |
+| `disabled`, `invalid` | boolean         | `false`      |
 
 The caption is projected and referenced with `aria-labelledby`. The control
 is a button with `role="switch"` and `aria-checked`. Space and Enter toggle
@@ -353,12 +353,12 @@ Class `JpRadioGroup`. Also exports `JpRadioOption`
 
 Value type: `string`. Renders a `fieldset` of native radios.
 
-| Input                                         | Type                       | Default                      |
-| --------------------------------------------- | -------------------------- | ---------------------------- |
-| `options`                                     | readonly `JpRadioOption[]` | `[]`                         |
-| `label`, `ariaLabel`, `hint`, `error`, `name` | string                     | `''`                         |
-| `id`                                          | string or unset            | generated `jp-radio-group-N` |
-| `required`, `disabled`, `invalid`             | boolean                    | `false`                      |
+| Input                                         | Type                       | Default      |
+| --------------------------------------------- | -------------------------- | ------------ |
+| `options`                                     | readonly `JpRadioOption[]` | `[]`         |
+| `label`, `ariaLabel`, `hint`, `error`, `name` | string                     | `''`         |
+| `id`                                          | string or unset            | generated ID |
+| `required`, `disabled`, `invalid`             | boolean                    | `false`      |
 
 `label` is the `legend`. Disabled options cannot be selected. Arrow keys,
 Home, and End move among enabled options and select them. Give `label`
@@ -373,16 +373,16 @@ Class `JpCombobox`. Also exports `JpComboboxOption` (same shape as
 Value type: `string`. One selected value. The textbox is `role="combobox"`
 with a listbox popup. A hidden input carries `name` when `name` is set.
 
-| Input                                         | Type                          | Default                   |
-| --------------------------------------------- | ----------------------------- | ------------------------- |
-| `options`                                     | readonly `JpComboboxOption[]` | `[]`                      |
-| `placeholder`                                 | string                        | `Search options`          |
-| `loading`                                     | boolean                       | `false`                   |
-| `loadingText`                                 | string                        | `Loading options…`        |
-| `emptyText`                                   | string                        | `No results found.`       |
-| `label`, `ariaLabel`, `hint`, `error`, `name` | string                        | `''`                      |
-| `id`                                          | string or unset               | generated `jp-combobox-N` |
-| `required`, `disabled`, `invalid`             | boolean                       | `false`                   |
+| Input                                         | Type                          | Default             |
+| --------------------------------------------- | ----------------------------- | ------------------- |
+| `options`                                     | readonly `JpComboboxOption[]` | `[]`                |
+| `placeholder`                                 | string                        | `Search options`    |
+| `loading`                                     | boolean                       | `false`             |
+| `loadingText`                                 | string                        | `Loading options…`  |
+| `emptyText`                                   | string                        | `No results found.` |
+| `label`, `ariaLabel`, `hint`, `error`, `name` | string                        | `''`                |
+| `id`                                          | string or unset               | generated ID        |
+| `required`, `disabled`, `invalid`             | boolean                       | `false`             |
 
 `open`, `query`, `activeIndex`, and `value` are component state, not inputs. Filtering compares the typed query to option labels locally. The application loads options and sets `loading`. Arrow keys, Home, and End move among enabled matches.
 
@@ -556,18 +556,19 @@ Class `JpTabs`. Also exports `JpTab`
 (`{ value: string; label: string; disabled?: boolean }`). Story:
 [Primitives/Navigation/Tabs](../libs/ui/src/lib/primitives/tabs/tabs.stories.ts).
 
-| Input or model  | Type               | Default               |
-| --------------- | ------------------ | --------------------- |
-| `tabs`          | readonly `JpTab[]` | `[]`                  |
-| `ariaLabel`     | string             | `Tabs`                |
-| `id`            | string             | generated `jp-tabs-N` |
-| `selectedValue` | model `string`     | `''`                  |
+| Input or model  | Type               | Default      |
+| --------------- | ------------------ | ------------ |
+| `tabs`          | readonly `JpTab[]` | `[]`         |
+| `ariaLabel`     | string             | `Tabs`       |
+| `id`            | string             | generated ID |
+| `selectedValue` | model `string`     | `''`         |
 
 `[(selectedValue)]` and `selectedValueChange` both work. A missing or disabled selection falls back to the first enabled tab. Project one `<ng-template jpTabPanel="value">` per tab. Inactive panels stay in the DOM with the `hidden` attribute.
 
 Arrow keys, Home, and End move focus and follow writing direction. Enter or Space selects. Click selects. Values should be unique.
 
-Supply an explicit `id` for repeated instances or application focus targets. Server rendering and hydration remain outside the [support contract](localization/SUPPORT.md#ssr-and-hydration).
+Supply an explicit `id` for application focus targets.
+For server rendering and hydration requirements, see [Support](localization/SUPPORT.md#ssr-and-hydration).
 
 ### jpTabPanel
 
@@ -899,7 +900,7 @@ Enter sends. Shift+Enter inserts a newline. Escape closes. Focus moves to the co
 
 Submit is ignored while `isPending` is true or the draft is empty. The user message is added before `messageSubmit` emits. `responseCancel` also marks the response cancelled in the service; abort the transport in that handler. Restart transport with `responseId` from `responseRetry`.
 
-Desktop is a dock. At `max-width: 48rem` the panel uses a scrim and traps focus. The composer id is `jp-assistant-composer-N`.
+Desktop is a dock. At `max-width: 48rem` the panel uses a scrim and traps focus. The composer uses a generated ID.
 
 The named conversation log accepts keyboard focus and scrolling keys.
 New content stays visible when the reader is near the end.

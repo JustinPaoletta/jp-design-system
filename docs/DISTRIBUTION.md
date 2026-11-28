@@ -73,6 +73,24 @@ CONSUMER_BROWSERS=chromium,firefox,webkit npm exec -- nx run packages:smoke
 
 Read [Readiness](qa/READINESS.md#package-consumer) for the fixture, reports and remaining product inspection.
 
+## Server rendering and hydration
+
+```sh
+npm exec -- nx run packages:ssr-smoke
+```
+
+This check builds the packages and installs their archives in a temporary Angular 22 application.
+It sends requests to the built Node server.
+It checks server-rendered HTML for each public component and directive.
+It compares the server and browser DOM nodes, IDs and label references.
+It also tests Angular event replay and selected interactions.
+CI and the release dry-run use Chromium, Firefox and WebKit.
+
+Read `dist/packages/consumer-ssr.json` for the archive, export and browser results.
+For a failure, read the logs and screenshots in `dist/packages/consumer-ssr`.
+See [Support](localization/SUPPORT.md#ssr-and-hydration) for application setup.
+See the [fixture instructions](../tools/fixtures/consumer-ssr/README.md) to add a case.
+
 ## Candidate archives
 
 Run `npm exec -- nx run packages:pack` to build and pack both packages.

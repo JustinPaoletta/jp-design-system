@@ -7,9 +7,8 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { injectGeneratedId } from '../shared/generated-id';
 import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-
-let nextCheckboxId = 0;
 
 @Component({
   selector: 'jp-checkbox',
@@ -32,7 +31,7 @@ let nextCheckboxId = 0;
   },
 })
 export class JpCheckbox implements ControlValueAccessor {
-  private readonly generatedId = `jp-checkbox-${++nextCheckboxId}`;
+  private readonly generatedId = injectGeneratedId('jp-checkbox');
   private readonly cvaDisabled = signal(false);
   private onChange: (value: boolean) => void = () => undefined;
   private onTouched: () => void = () => undefined;

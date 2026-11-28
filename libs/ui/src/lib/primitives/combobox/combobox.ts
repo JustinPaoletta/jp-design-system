@@ -12,6 +12,7 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { injectGeneratedId } from '../shared/generated-id';
 import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { JP_MESSAGES } from '../../i18n';
 
@@ -26,7 +27,6 @@ export interface JpComboboxOption {
   label: string;
   disabled?: boolean;
 }
-let nextComboboxId = 0;
 @Component({
   selector: 'jp-combobox',
   templateUrl: './combobox.html',
@@ -110,7 +110,7 @@ export class JpCombobox implements ControlValueAccessor {
       this.close();
   }
 
-  private readonly generatedId = `jp-combobox-${++nextComboboxId}`;
+  private readonly generatedId = injectGeneratedId('jp-combobox');
   readonly options = input<readonly JpComboboxOption[]>([]);
   readonly placeholder = input(this.messages.combobox.placeholder);
   readonly loading = input(false, { transform: booleanAttribute });

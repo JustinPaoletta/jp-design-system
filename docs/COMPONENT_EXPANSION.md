@@ -166,7 +166,8 @@ Additional default copy is configurable through `provideJpMessages`:
   templates and form bindings from built tarballs.
 - Manual screen-reader inspection and Windows forced-colors inspection remain pending.
   Native exclusive disclosure grouping uses native details-name behavior in the
-  supported browser versions. SSR/hydration support is not introduced here.
+  supported browser versions.
+  See [Support](localization/SUPPORT.md#ssr-and-hydration) for server rendering and hydration requirements.
 
 ## Product tools: second batch
 

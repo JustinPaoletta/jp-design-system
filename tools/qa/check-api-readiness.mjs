@@ -14,7 +14,7 @@ const root = path.resolve(
   '../..',
 );
 
-export function publicClasses(entry) {
+export function publicClasses(entry, { renderableOnly = false } = {}) {
   const program = ts.createProgram([entry], {
     module: ts.ModuleKind.ESNext,
     moduleResolution: ts.ModuleResolutionKind.Bundler,
@@ -36,17 +36,21 @@ export function publicClasses(entry) {
       const declaration = symbol.declarations?.find(ts.isClassDeclaration);
       if (!declaration) return [];
       const decorators = ts.getDecorators(declaration) || [];
-      const component = decorators.find((decorator) => {
-        if (!ts.isCallExpression(decorator.expression)) return false;
-        const called = checker.getSymbolAtLocation(
-          decorator.expression.expression,
-        );
-        const resolved =
-          called && called.flags & ts.SymbolFlags.Alias
-            ? checker.getAliasedSymbol(called)
-            : called;
-        return resolved?.name === 'Component';
-      });
+      const findDecorator = (name) =>
+        decorators.find((decorator) => {
+          if (!ts.isCallExpression(decorator.expression)) return false;
+          const called = checker.getSymbolAtLocation(
+            decorator.expression.expression,
+          );
+          const resolved =
+            called && called.flags & ts.SymbolFlags.Alias
+              ? checker.getAliasedSymbol(called)
+              : called;
+          return resolved?.name === name;
+        });
+      const component = findDecorator('Component');
+      if (renderableOnly && !component && !findDecorator('Directive'))
+        return [];
       const options = component?.expression.arguments[0];
       const onPush =
         !component ||

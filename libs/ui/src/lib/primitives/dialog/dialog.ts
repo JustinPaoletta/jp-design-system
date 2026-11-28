@@ -1,4 +1,5 @@
 import { JpIcon } from '../icon/icon';
+import { injectGeneratedId } from '../shared/generated-id';
 import {
   afterRenderEffect,
   booleanAttribute,
@@ -64,20 +65,13 @@ export class JpDialog {
 
   readonly openChange = output<boolean>();
 
-  readonly titleId = `jp-dialog-title-${Math.random().toString(36).slice(2, 9)}`;
+  readonly titleId = injectGeneratedId('jp-dialog-title');
 
   constructor() {
     this.destroyRef.onDestroy(() => {
       this.unregister?.();
       this.unlockScroll?.();
-      const panel = this.panelRef()?.nativeElement;
-      if (panel?.isConnected && panel.open) {
-        try {
-          panel.close?.();
-        } catch {
-          /* Native teardown may have already closed it. */
-        }
-      }
+      this.closePanel(this.panelRef()?.nativeElement);
       if (this.previousFocus?.isConnected) this.previousFocus.focus();
     });
     afterRenderEffect(() => {
@@ -86,24 +80,22 @@ export class JpDialog {
 
       if (isOpen && !this.lastOpen && panel?.isConnected) {
         this.previousFocus = this.getRestoreTarget(panel.ownerDocument);
-        if (panel) {
-          if (!panel.open) {
-            try {
-              if (panel.showModal) panel.showModal();
-              else panel.setAttribute('open', '');
-            } catch {
-              // Recover from a native state race without stranding focus or
-              // leaving an orphaned overlay registration.
-              panel.setAttribute('open', '');
-            }
+        if (!panel.hasAttribute('open')) {
+          try {
+            if (panel.showModal) panel.showModal();
+            else panel.setAttribute('open', '');
+          } catch {
+            // Keep the fallback open when the native call fails.
+            panel.setAttribute('open', '');
           }
-          this.unregister = registerOverlay(this, panel.ownerDocument);
-          this.unlockScroll = lockDocumentScroll(panel.ownerDocument);
-          focusFirstElement(panel);
         }
+        this.unregister = registerOverlay(this, panel.ownerDocument);
+        this.unlockScroll = lockDocumentScroll(panel.ownerDocument);
+        focusFirstElement(panel);
       }
 
       if (!isOpen && this.lastOpen) {
+        this.closePanel(panel);
         this.unregister?.();
         this.unregister = undefined;
         this.unlockScroll?.();
@@ -114,6 +106,16 @@ export class JpDialog {
 
       this.lastOpen = isOpen && !!panel?.isConnected;
     });
+  }
+
+  private closePanel(panel?: HTMLDialogElement): void {
+    if (!panel?.hasAttribute('open')) return;
+    try {
+      panel.close?.();
+    } catch {
+      // Fall through to the same fallback used without native APIs.
+    }
+    panel.removeAttribute('open');
   }
 
   onDocumentPointerDown(event: PointerEvent): void {

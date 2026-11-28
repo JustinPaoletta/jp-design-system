@@ -44,10 +44,9 @@ clipping and inert behavior. That limit is part of
 [compatibility](../governance/COMPATIBILITY.md) and
 [maturity](../governance/MATURITY.md).
 
-Generated ids are client counters or `Math.random()` values. Server rendering
-is not a contract. Pass a stable `id` on fields, radio groups, combobox, and
-tabs when the page must have one. Dialog, popover, and dropdown ids are not
-inputs.
+Hydration reuses generated IDs from the server.
+Pass an explicit `id` on a field, radio group, combobox or tabs for application links.
+See [Support](../localization/SUPPORT.md#ssr-and-hydration) for server rendering and hydration.
 
 ## What the application owns
 

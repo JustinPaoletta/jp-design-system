@@ -10,6 +10,7 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { injectGeneratedId } from '../shared/generated-id';
 import {
   type JpTooltipPlacement,
   JP_TOOLTIP_PLACEMENTS,
@@ -21,8 +22,6 @@ import {
   positionOverlay,
   registerOverlay,
 } from '../shared/overlay-manager';
-
-let tooltipIdCounter = 0;
 
 @Component({
   selector: 'jp-tooltip',
@@ -60,7 +59,7 @@ export class JpTooltip {
   });
 
   readonly open = signal(false);
-  readonly tooltipId = `jp-tooltip-${++tooltipIdCounter}`;
+  readonly tooltipId = injectGeneratedId('jp-tooltip');
 
   constructor() {
     this.destroyRef.onDestroy(() => {

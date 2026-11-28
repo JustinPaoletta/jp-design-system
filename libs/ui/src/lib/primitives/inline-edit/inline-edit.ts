@@ -13,6 +13,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { injectGeneratedId } from '../shared/generated-id';
 import { JP_MESSAGES } from '../../i18n';
 import { JpButton } from '../button/button';
 export type JpInlineSave = (
@@ -55,8 +56,7 @@ export class JpInlineEdit {
   readonly draft = signal('');
   readonly error = signal('');
   readonly feedback = signal('');
-  private readonly idValue =
-    'jp-inline-' + Math.random().toString(36).slice(2, 9);
+  private readonly idValue = injectGeneratedId('jp-inline');
   readonly fieldId = this.idValue;
   constructor() {
     inject(DestroyRef).onDestroy(() => this.abort());
