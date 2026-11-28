@@ -29,6 +29,7 @@
           (change)="select(option)"
           (click)="preventReadOnly($event)"
           (keydown)="navigate($event, option)"
+          (keydown.tab)="focusClear($event)"
         />
         <svg
           class="star"
@@ -44,7 +45,13 @@
     </div>
   </fieldset>
   @if (clearable() && !required()) {
-  <button type="button" [disabled]="!canClear()" (click)="clear()">
+  <button
+    #clearButton
+    type="button"
+    [disabled]="!canClear()"
+    (click)="clear()"
+    (keydown.shift.tab)="focusSelection($event)"
+  >
     {{ clearLabel() }}
   </button>
   } @if (error()) {

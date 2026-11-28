@@ -44,7 +44,7 @@ export const Clearable: Story = {
   args: { clearable: true },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const first = canvas.getByRole('radio', { name: '1 star', exact: true });
+    const first = canvas.getByRole('radio', { name: /^1 star$/ });
     first.focus();
     await userEvent.keyboard('{End}');
     await expect(canvas.getByRole('radio', { name: '5 stars' })).toBeChecked();

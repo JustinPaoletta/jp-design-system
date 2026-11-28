@@ -7,6 +7,7 @@ import {
   forwardRef,
   input,
   signal,
+  viewChild,
   viewChildren,
 } from '@angular/core';
 import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
@@ -50,6 +51,8 @@ export class JpRating implements ControlValueAccessor {
 
   private readonly generatedId = injectGeneratedId('jp-rating');
   private readonly radios = viewChildren<ElementRef<HTMLInputElement>>('radio');
+  private readonly clearButton =
+    viewChild<ElementRef<HTMLButtonElement>>('clearButton');
   private readonly formDisabled = signal(false);
   private readonly modelValue = signal<number | null>(null);
   private onChange: (value: number | null) => void = () => undefined;
@@ -178,6 +181,18 @@ export class JpRating implements ControlValueAccessor {
     this.writeValue(null);
     this.radios()[0].nativeElement.focus();
     this.onChange(null);
+  }
+
+  protected focusClear(event: Event): void {
+    const button = this.clearButton()?.nativeElement;
+    if (!button || button.disabled) return;
+    event.preventDefault();
+    button.focus();
+  }
+
+  protected focusSelection(event: Event): void {
+    event.preventDefault();
+    this.radios()[(this.value() ?? 1) - 1].nativeElement.focus();
   }
 
   protected focusOut(event: FocusEvent): void {

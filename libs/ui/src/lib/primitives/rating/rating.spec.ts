@@ -152,7 +152,17 @@ describe('JpRating', () => {
     press(options[0], 'End');
     fixture.detectChanges();
     expect(host.batting.value).toBe(5);
-    expect(press(options[4], 'Tab')).toBe(false);
+    expect(press(options[4], 'Tab')).toBe(true);
+    expect(document.activeElement).toBe(clear());
+    clear()?.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: 'Tab',
+        shiftKey: true,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+    expect(document.activeElement).toBe(options[4]);
 
     clear()?.focus();
     clear()?.click();
