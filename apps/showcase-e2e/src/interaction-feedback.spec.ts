@@ -197,11 +197,14 @@ test('reduced motion removes hover, switch, drawer and loading animation', async
     ),
   ).toBe('0s');
   await page.locator('summary').filter({ hasText: 'Preview settings' }).click();
-  expect(
-    await page
-      .locator('.jp-switch__thumb')
-      .evaluate((element) => getComputedStyle(element).transitionDuration),
-  ).toBe('0s');
+  for (const name of ['Compact density', 'Light theme']) {
+    expect(
+      await page
+        .getByRole('switch', { name, exact: true })
+        .locator('.jp-switch__thumb')
+        .evaluate((element) => getComputedStyle(element).transitionDuration),
+    ).toBe('0s');
+  }
   await page.goto('/component-expansion');
   await page.getByRole('button', { name: 'Open details' }).click();
   const drawer = page.getByRole('dialog', { name: 'Game 6 details' });
