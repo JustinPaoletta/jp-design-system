@@ -37,6 +37,8 @@ export * from './lib/primitives/skeleton/skeleton';
 export * from './lib/primitives/progress/progress';
 export * from './lib/primitives/inline-alert/inline-alert';
 export * from './lib/primitives/radio-group/radio-group';
+export { JpRating } from './lib/primitives/rating/rating';
+export { JpRatingDisplay } from './lib/primitives/rating/rating-display';
 export * from './lib/primitives/combobox/combobox';
 export * from './lib/primitives/pagination/pagination';
 export * from './lib/primitives/table-toolbar/table-toolbar';

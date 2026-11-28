@@ -62,10 +62,10 @@ Public **classes** (components, directives, services) from `libs/ui/src/index.ts
 | Maturity     | Classes |
 | ------------ | ------: |
 | stable       |      36 |
-| preview      |      80 |
+| preview      |      82 |
 | experimental |       0 |
 | deprecated   |       1 |
-| **Total**    | **117** |
+| **Total**    | **119** |
 
 Token package design entries (`libs/tokens/package.distribution.json`):
 
@@ -298,6 +298,14 @@ Native range handles use separate tracks; exact number entry is given.
 Clipboard permission behavior, physical touch, and manual assistive-technology
 inspection remain open. The [API guide](../COMPONENT_EXPANSION.md#product-tools-second-batch)
 records all contracts and limits.
+
+The [rating controls](../COMPONENT_EXPANSION.md#ratings) are preview APIs.
+Manual screen-reader, Windows contrast theme, and product inspection remain open.
+
+| Export            | Spec                     | Story                       | Why preview                                                                                  |
+| ----------------- | ------------------------ | --------------------------- | -------------------------------------------------------------------------------------------- |
+| `JpRating`        | `rating.spec.ts`         | `rating.stories.ts`         | Native radio form control. Manual keyboard and assistive-technology inspection remains open. |
+| `JpRatingDisplay` | `rating-display.spec.ts` | `rating-display.stories.ts` | Fractional display. Manual screen-reader and contrast inspection remains open.               |
 
 ## Everyday workflows preview inventory
 

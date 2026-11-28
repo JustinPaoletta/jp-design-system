@@ -1,0 +1,13 @@
+@mixin shape {
+  display: block;
+  inline-size: var(--jp-rating-star-size);
+  block-size: var(--jp-rating-star-size);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+
+  @media (forced-colors: active) {
+    forced-color-adjust: auto;
+  }
+}

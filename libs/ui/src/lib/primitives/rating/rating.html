@@ -1,0 +1,55 @@
+<div (focusout)="focusOut($event)">
+  <fieldset
+    role="radiogroup"
+    [id]="groupId()"
+    [disabled]="isDisabled()"
+    [attr.aria-labelledby]="label() ? groupId() + '-label' : null"
+    [attr.aria-label]="label() ? null : ariaLabel()"
+    [attr.aria-describedby]="descriptionId()"
+    [attr.aria-invalid]="isInvalid() ? true : null"
+    [attr.aria-readonly]="readonly() ? true : null"
+    [attr.aria-required]="required() && !readonly() ? true : null"
+  >
+    @if (label()) {
+    <legend [id]="groupId() + '-label'">{{ label() }}</legend>
+    }
+    <div class="options">
+      @for (option of options(); track option) {
+      <label class="option" [class.filled]="option <= (value() ?? 0)">
+        <input
+          #radio
+          type="radio"
+          [id]="groupId() + '-' + option"
+          [name]="radioName()"
+          [value]="option"
+          [checked]="value() === option"
+          [tabIndex]="(value() ?? 1) === option ? 0 : -1"
+          [disabled]="isDisabled()"
+          [required]="required() && !readonly()"
+          (change)="select(option)"
+          (click)="preventReadOnly($event)"
+          (keydown)="navigate($event, option)"
+        />
+        <svg
+          class="star"
+          viewBox="0 0 16 16"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path [attr.d]="starPath" />
+        </svg>
+        <span jpVisuallyHidden>{{ optionLabel()(option) }}</span>
+      </label>
+      }
+    </div>
+  </fieldset>
+  @if (clearable() && !required()) {
+  <button type="button" [disabled]="!canClear()" (click)="clear()">
+    {{ clearLabel() }}
+  </button>
+  } @if (error()) {
+  <p class="error" [id]="groupId() + '-error'" role="alert">{{ error() }}</p>
+  } @else if (hint()) {
+  <p class="hint" [id]="groupId() + '-hint'">{{ hint() }}</p>
+  }
+</div>

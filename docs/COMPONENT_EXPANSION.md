@@ -64,6 +64,71 @@ When focus is inside the closing list, it returns to the overflow button.
 Illustration examples use local files and retain the initials fallback for failed images.
 See the [illustration source record](../apps/showcase/public/example-illustrations/README.md).
 
+## Ratings
+
+Use [`JpRating`](../libs/ui/src/lib/primitives/rating/rating.stories.ts) to collect a score.
+Use [`JpRatingDisplay`](../libs/ui/src/lib/primitives/rating/rating-display.stories.ts) to show a score or average.
+Both components use the original JP star glyph and the current theme, accent, and density.
+
+### jp-rating
+
+Bind `jp-rating` to an Angular form control that holds a whole number from `1` through `max`, or `null`.
+The view shows empty stars when the form value is `null` or outside the supported scale.
+The control uses a native radio group with one tab stop.
+Supply a visible `label` when possible.
+
+| Input         | Type                        | Default                        | Behavior                                                                  |
+| ------------- | --------------------------- | ------------------------------ | ------------------------------------------------------------------------- |
+| `label`       | string                      | empty                          | Names the group with a visible legend.                                    |
+| `ariaLabel`   | string                      | `Rating`                       | Names the group when the legend is empty.                                 |
+| `id`          | string                      | generated                      | Sets the group ID and the prefix for its label, options, hint, and error. |
+| `name`        | string                      | generated                      | Sets the native radio name and the `FormData` key.                        |
+| `max`         | number                      | `5`                            | Sets the number of stars from `2` through `10`.                           |
+| `clearable`   | boolean                     | `false`                        | Adds a clear button for an optional rating.                               |
+| `clearLabel`  | string                      | `Clear rating`                 | Sets the clear button text.                                               |
+| `optionLabel` | `(value: number) => string` | `1 star`, `2 stars`, and so on | Names each radio option.                                                  |
+| `readonly`    | boolean                     | `false`                        | Keeps the group focusable and prevents changes.                           |
+| `disabled`    | boolean                     | `false`                        | Disables the radios and clear button.                                     |
+| `required`    | boolean                     | `false`                        | Requires a selection in the editable group.                               |
+| `hint`        | string                      | empty                          | Describes the group.                                                      |
+| `error`       | string                      | empty                          | Marks the group invalid and replaces the hint.                            |
+| `invalid`     | boolean                     | `false`                        | Marks the group invalid.                                                  |
+
+A finite `max` value is truncated to a whole number and limited to the supported scale.
+A non-finite `max` uses `5`.
+Give each rating a different name if you set more than one name in the same form.
+The selected radio supplies its score as a string to `FormData`.
+An empty or disabled rating has no entry.
+
+Tab enters the group at the selected star or at the first star if the rating is empty.
+Use Space to select the focused star.
+Use the arrow keys to move focus and select with wraparound.
+In a right-to-left layout, the horizontal arrow keys follow the direction of the stars.
+Home selects the first star and End selects the last star.
+The clear button sets the value to `null` and moves focus to the first star.
+
+### jp-rating-display
+
+The display has no tab stop.
+It exposes one accessible name with the value and maximum.
+A fractional value fills part of a star from the start edge of the writing direction.
+
+| Input       | Type             | Default | Behavior                                                             |
+| ----------- | ---------------- | ------- | -------------------------------------------------------------------- |
+| `value`     | number or `null` | `null`  | Shows an empty rating for `null` or a non-finite value.              |
+| `max`       | number           | `5`     | Uses the same scale limits as `jp-rating`.                           |
+| `label`     | string           | empty   | Adds context to the accessible name.                                 |
+| `valueText` | string           | empty   | Replaces the visible value text and its part of the accessible name. |
+
+The display limits a finite value to the range from `0` through `max`.
+It shows “Not rated” for an empty value and a numeric score for zero.
+The default score text uses number formatting from Angular's `LOCALE_ID`.
+Supply `valueText` to translate the full score phrase.
+
+```html
+<jp-rating label="Ballpark experience" name="ballpark" [formControl]="score" clearable /> <jp-rating-display label="Fan rating" [value]="3.5" />
+```
+
 ## Structured content
 
 | Export               | Contract                                                                                                                                                                                                                          |

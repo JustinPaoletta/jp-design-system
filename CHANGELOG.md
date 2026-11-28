@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+- Add preview rating input and fractional rating display components.
+
 - Add an opt-in light theme for all accents and densities. Add theme controls to Storybook and Showcase.
 - Add a preview toolbar with keyboard navigation and a menu for actions that exceed the available width.
 - Add the preview formatted number field with localized decimal, currency, and percent entry. Preserve exact values in Angular forms and native form data.
