@@ -149,7 +149,7 @@
   },
   {
     "name": "JpIcon",
-    "selector": "jp-ssr-existing consumer-contracts main > jp-icon svg",
+    "selector": "jp-ssr-existing consumer-contracts main > jp-icon svg[role=img]",
     "attribute": {
       "name": "aria-label",
       "value": "Complete"
