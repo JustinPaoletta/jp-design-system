@@ -1,0 +1,187 @@
+@use '../shared/interaction';
+
+:host {
+  display: block;
+  min-inline-size: 0;
+  color: var(--jp-color-text-primary);
+  font-family: var(--jp-font-family-base);
+  font-size: var(--jp-font-size-body);
+}
+.field-label {
+  display: block;
+  color: var(--jp-color-field-label);
+  font-size: var(--jp-font-size-caption);
+  font-weight: var(--jp-font-weight-medium);
+  overflow-wrap: anywhere;
+}
+.trigger,
+.preset {
+  display: flex;
+  align-items: center;
+  gap: var(--jp-space-xs);
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: var(--jp-size-control-md);
+  padding: var(--jp-space-xs) var(--jp-space-sm);
+  border: 1px solid var(--jp-color-field-border);
+  border-radius: var(--jp-radius-md);
+  background: var(--jp-color-field-bg);
+  color: var(--jp-color-field-fg);
+  cursor: pointer;
+  font: inherit;
+  text-align: start;
+}
+.trigger {
+  inline-size: 100%;
+  margin-block-start: var(--jp-space-2xs);
+}
+.trigger-value,
+.preset-label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.trigger:disabled {
+  color: var(--jp-color-text-disabled);
+  cursor: not-allowed;
+}
+.trigger[aria-disabled='true'] {
+  border-style: dashed;
+  background: var(--jp-color-surface-sunken);
+  cursor: default;
+}
+.trigger[aria-invalid='true'],
+.hex-row input[aria-invalid='true'] {
+  border-color: var(--jp-color-field-border-invalid);
+}
+.chevron {
+  flex: none;
+  inline-size: var(--jp-size-icon-sm);
+  block-size: var(--jp-size-icon-sm);
+  margin-inline-start: auto;
+}
+.swatch {
+  flex: none;
+  box-sizing: border-box;
+  inline-size: var(--jp-size-icon-md);
+  block-size: var(--jp-size-icon-md);
+  border: 1px solid var(--jp-color-border-strong);
+  border-radius: var(--jp-radius-sm);
+}
+.draft-swatch {
+  inline-size: var(--jp-size-control-md);
+  block-size: var(--jp-size-control-md);
+}
+.hex-value {
+  font-variant-numeric: tabular-nums;
+}
+.field-hint,
+.field-error {
+  margin: var(--jp-space-2xs) 0 0;
+  font-size: var(--jp-font-size-caption);
+  line-height: var(--jp-font-line-height-normal);
+  overflow-wrap: anywhere;
+}
+.field-hint {
+  color: var(--jp-color-text-secondary);
+}
+.field-error {
+  color: var(--jp-color-field-error);
+}
+.panel {
+  display: grid;
+  gap: var(--jp-space-sm);
+  box-sizing: border-box;
+  inline-size: 20rem;
+  max-inline-size: calc(100vw - 1rem);
+  padding: var(--jp-space-sm);
+  border: 1px solid var(--jp-color-overlay-panel-border);
+  border-radius: var(--jp-radius-lg);
+  background: var(--jp-color-overlay-panel-bg);
+  color: var(--jp-color-overlay-panel-fg);
+  box-shadow: var(--jp-elevation-floating);
+  font-family: var(--jp-font-family-base);
+  font-size: var(--jp-font-size-body-sm);
+  z-index: var(--jp-z-overlay-dropdown);
+}
+.panel-title {
+  margin: 0;
+  font-weight: var(--jp-font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+.hex-row {
+  display: flex;
+  align-items: center;
+  gap: var(--jp-space-xs);
+  margin-block-start: var(--jp-space-2xs);
+}
+.hex-row input {
+  flex: 1;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  min-block-size: var(--jp-size-control-md);
+  padding: var(--jp-space-xs) var(--jp-space-sm);
+  border: 1px solid var(--jp-color-field-border);
+  border-radius: var(--jp-radius-md);
+  background: var(--jp-color-field-bg);
+  color: var(--jp-color-field-fg);
+  font: inherit;
+}
+.presets {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.presets legend {
+  margin-block-end: var(--jp-space-2xs);
+  padding: 0;
+}
+.preset-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: var(--jp-space-xs);
+}
+.preset[aria-pressed='true'] {
+  border-color: var(--jp-color-accent-solid);
+}
+.selection-mark {
+  margin-inline-start: auto;
+  color: var(--jp-color-accent-soft);
+}
+.ranges {
+  display: grid;
+  gap: var(--jp-space-2xs);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--jp-space-xs);
+}
+.trigger:focus-visible,
+.preset:focus-visible,
+.hex-row input:focus-visible {
+  outline: 2px solid var(--jp-color-focus-ring);
+  outline-offset: 2px;
+}
+
+@include interaction.hover('.trigger, .preset');
+@include interaction.pressable('.trigger, .preset');
+
+@media (forced-colors: active) {
+  .swatch {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+  }
+  .preset[aria-pressed='true'],
+  .selection-mark {
+    border-color: Highlight;
+    color: Highlight;
+  }
+  .trigger:focus-visible,
+  .preset:focus-visible,
+  .hex-row input:focus-visible {
+    outline-color: Highlight;
+  }
+}

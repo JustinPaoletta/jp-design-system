@@ -89,6 +89,7 @@ export * from './lib/primitives/context-menu/context-menu';
 export * from './lib/primitives/date-picker/date-picker';
 export * from './lib/primitives/date-range-picker/date-range-picker';
 export * from './lib/primitives/time-picker/time-picker';
+export * from './lib/primitives/color-picker/color-picker';
 export * from './lib/primitives/file-upload/file-upload';
 export * from './lib/primitives/notification-list/notification-list';
 export * from './lib/primitives/button-group/button-group';

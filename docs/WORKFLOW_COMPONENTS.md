@@ -1,6 +1,6 @@
 # Everyday workflow components
 
-Thirteen preview components and `JpAnnouncer` supply the workflow APIs described here.
+Fourteen preview components and `JpAnnouncer` supply the workflow APIs described here.
 Showcase `/workflows` loads on demand and has a link from `/product-tools`.
 Import these APIs from `@jp-design-system/ui`.
 
@@ -162,6 +162,63 @@ readonly time = new FormControl('09:00');
 
 ```html
 <jp-date-range-picker label="Event dates" [formControl]="dates" min="2026-10-01" max="2026-10-31" required /> <jp-time-picker label="Start time" [formControl]="time" min="09:00" max="17:00" [step]="900" />
+```
+
+## Colors
+
+`JpColorPicker` uses the `jp-color-picker` selector.
+It accepts opaque sRGB colors in `#RRGGBB` format, with six hexadecimal digits after the number sign.
+Its Angular form value is `string | null`.
+Apply writes a changed color in uppercase, or `null` for an empty optional field.
+
+| Input                  | Behavior                                                                                                    |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `label`                | Required. Names the visible field and its popup.                                                            |
+| `id`                   | Gives the trigger an explicit ID. The component generates an ID when this input is empty.                   |
+| `name`                 | Includes a valid applied color in native form data. Empty and disabled values are omitted.                  |
+| `hint`, `error`        | Show instructions or an error below the trigger. An error takes precedence.                                 |
+| `required`             | An empty form value gives a `required` error. Defaults to false.                                            |
+| `disabled`, `readonly` | Prevent edits and close the popup. Defaults to false. A read-only field still gives its value in form data. |
+| `presets`              | A list of `JpColorPreset` objects with `label` and `value`. Defaults to an empty list.                      |
+| `labels`               | Optional `Partial<JpColorPickerLabels>` overrides for built-in English text.                                |
+
+Preset labels must contain text. Preset values must use six hexadecimal digits.
+For duplicate colors, the first valid preset label is used.
+The component shows the preset labels and a check mark for the selected preset.
+
+Open the popup to enter a hex value, choose a preset, or adjust hue, saturation, and lightness.
+Hue ranges from 0 to 359 degrees. Saturation and lightness range from 0 to 100 percent.
+Hex entry accepts upper or lower case and ignores leading and trailing space.
+A hex value with the wrong format disables Apply and shows an error at the text field.
+An invalid value supplied by the application gives an Angular `colorHex` error.
+
+The hex field, presets and sliders change the draft in the popup.
+Apply updates the form value. It does not submit the form.
+Cancel, Escape and interaction outside the field discard the draft.
+A form reset or a new value supplied by the application also discards the draft.
+The reopened popup starts with the applied value.
+
+| Action                              | Result                                             |
+| ----------------------------------- | -------------------------------------------------- |
+| Enter or Space on the trigger       | The popup opens and focus moves to the hex field.  |
+| Tab or Shift+Tab                    | Focus moves between controls or leaves the field.  |
+| Arrow keys, Home or End on a slider | The slider changes its draft value.                |
+| Apply, Cancel or Escape             | The popup closes and focus returns to the trigger. |
+
+Use the hex field for exact values.
+The picker exchanges opaque sRGB colors only.
+Physical touch and assistive-technology inspections remain open.
+
+```ts
+readonly color = new FormControl<string | null>('#C69A54');
+readonly presets: readonly JpColorPreset[] = [
+  { label: 'Infield gold', value: '#C69A54' },
+  { label: 'Dugout blue', value: '#164BA0' },
+];
+```
+
+```html
+<jp-color-picker label="Jersey color" name="jerseyColor" [formControl]="color" [presets]="presets" />
 ```
 
 ## File selection and upload queue

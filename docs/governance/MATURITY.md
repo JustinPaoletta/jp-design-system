@@ -62,10 +62,10 @@ Public **classes** (components, directives, services) from `libs/ui/src/index.ts
 | Maturity     | Classes |
 | ------------ | ------: |
 | stable       |      36 |
-| preview      |      78 |
+| preview      |      79 |
 | experimental |       0 |
 | deprecated   |       1 |
-| **Total**    | **115** |
+| **Total**    | **116** |
 
 Token package design entries (`libs/tokens/package.distribution.json`):
 
@@ -308,6 +308,10 @@ These workflow classes are preview APIs owned by JP maintainers:
 - `JpToggleButton`, `JpSplitButton`, `JpInlineEdit`, `JpSkipLink`
 - `JpLiveAnnouncer` and the `JpAnnouncer` service
 - `JpToolbar` and its `JpToolbarAction` type
+- `JpColorPicker`
+
+`JpColorPreset` and `JpColorPickerLabels` share the picker maturity.
+The picker supports opaque sRGB hex and needs manual assistive-technology and touch inspection.
 
 See the [API guide](../WORKFLOW_COMPONENTS.md) and
 [test evidence](../qa/VERIFICATION.md). These ratings do not approve a release
