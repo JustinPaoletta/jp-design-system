@@ -18,6 +18,40 @@ export default meta;
 type Story = StoryObj<JpChart>;
 export const Default: Story = {};
 export const Line: Story = { args: { type: 'line' } };
+export const Stacked: Story = {
+  args: {
+    label: 'Game 6 · Runs by inning',
+    description: 'Runs scored by each club in each inning.',
+    stacked: true,
+    formatOptions: { maximumFractionDigits: 0 },
+    series: GAME_SIX_SCORE_SERIES.map(({ id, label, values }) => ({
+      id,
+      label,
+      values: values.map((value, index) =>
+        id === 'rays' && index === 8 ? null : value - (values[index - 1] ?? 0),
+      ),
+    })),
+  },
+  play: async ({ canvasElement }) => {
+    const chart = within(canvasElement);
+    await waitFor(() =>
+      expect(canvasElement.querySelector('.plot')).toHaveAttribute(
+        'data-rendered',
+        'true',
+      ),
+    );
+    await userEvent.click(chart.getByRole('button', { name: 'Rays' }));
+    await expect(chart.getByRole('button', { name: 'Rays' })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
+    await userEvent.click(
+      chart.getByText('View chart data', { selector: 'summary' }),
+    );
+    const table = chart.getByRole('table', { name: 'Game 6 · Runs by inning' });
+    await expect(within(table).getByText('No value')).toBeVisible();
+  },
+};
 export const LightTheme: Story = {
   args: { type: 'line' },
   globals: { theme: 'light', accent: 'cobalt', density: 'compact' },

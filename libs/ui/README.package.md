@@ -2,7 +2,7 @@
 
 Standalone Angular components, directives, and services for the JP Design System. This is the built Angular Package Format package, with ESM bundles, declarations, and partial Angular compilation.
 
-Requires Angular `^22.2.1` (common, core, forms) and RxJS `^7.8.0`. Chart.js 4.5.1 is included as a UI dependency and loaded by the chart after browser render. Keep Angular packages on the same version. Install this package and `@jp-design-system/tokens` using their built local `.tgz` files; registry publication is not configured by the repository build.
+Requires Angular `^22.2.1` (common, core, forms) and RxJS `^7.8.0`. The chart components load Chart.js 4.5.1 after browser render. Keep Angular packages on the same version. Install this package and `@jp-design-system/tokens` using their built local `.tgz` files; registry publication is not configured by the repository build.
 
 Import global token styles once:
 

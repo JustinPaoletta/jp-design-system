@@ -77,6 +77,8 @@ export interface JpMessages {
     series: string;
     value: string;
     missing: string;
+    segment?: string;
+    zeroTotal?: string;
   };
   virtualTable: {
     invalid: string;
@@ -307,6 +309,11 @@ export type JpMessagesOverride = {
     : Partial<JpMessages[K]>;
 };
 
+export const JP_DEFAULT_CHART_MESSAGES = {
+  segment: 'Segment',
+  zeroTotal: 'All values are zero',
+};
+
 export const JP_DEFAULT_MESSAGES: JpMessages = {
   tree: {
     empty: 'No items',
@@ -363,6 +370,7 @@ export const JP_DEFAULT_MESSAGES: JpMessages = {
     choose: (index) => `Go to slide ${index}`,
   },
   chart: {
+    ...JP_DEFAULT_CHART_MESSAGES,
     data: 'View chart data',
     allHidden: 'All series are hidden. Select a series to show its data.',
     category: 'Inspect category',

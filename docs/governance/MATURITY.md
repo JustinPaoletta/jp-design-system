@@ -62,10 +62,10 @@ Public **classes** (components, directives, services) from `libs/ui/src/index.ts
 | Maturity     | Classes |
 | ------------ | ------: |
 | stable       |      36 |
-| preview      |      84 |
+| preview      |      86 |
 | experimental |       0 |
 | deprecated   |       1 |
-| **Total**    | **121** |
+| **Total**    | **123** |
 
 Token package design entries (`libs/tokens/package.distribution.json`):
 
@@ -343,10 +343,9 @@ remain open.
 ## Larger feature preview inventory
 
 `JpTreeView`, `JpTreeTable`, `JpSchedulingCalendar`, `JpReorder`, `JpCarousel`,
-`JpChart`, and `JpVirtualTable`, plus supporting `JpReorderContent` and
+`JpChart`, `JpDoughnutChart`, `JpScatterChart`, and `JpVirtualTable`, plus supporting `JpReorderContent` and
 `JpCarouselSlide`, are preview APIs owned by JP maintainers. Their exported
-interfaces/helpers share preview status. The summary includes earlier expansion
-batches and all nine new classes; no maturity promotion is implied.
+interfaces and helpers share preview status.
 
 Contracts: [hierarchy](../HIERARCHY_COMPONENTS.md),
 [scheduling](../SCHEDULING_CALENDAR.md), [interactions](../INTERACTION_COMPONENTS.md),

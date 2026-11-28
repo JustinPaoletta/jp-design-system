@@ -19,6 +19,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - Add the preview `JpColorPicker` form control with named presets, hex input, and hue, saturation and lightness sliders.
 - Add preview `JpVerificationCodeInput` for numeric codes with Angular forms, native autocomplete and formatted paste.
 - Add `JpTeachingCallout` and `JpOnboardingTour`. Use a modal dialog when a step target is unavailable.
+- Add stacked bars, doughnut charts and scatter charts. Include native data tables and keep Chart.js loading in the browser.
 
 ## [0.1.0-rc.1] - 2026-10-25
 
