@@ -1,7 +1,7 @@
 import { signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
-import { expect, userEvent } from 'storybook/test';
+import { expect, userEvent, waitFor } from 'storybook/test';
 import { JpButton } from '../button/button';
 import { JpVerificationCodeInput } from './verification-code-input';
 
@@ -109,12 +109,16 @@ export const Editing: Story = {
     input.dispatchEvent(new Event('input', { bubbles: true }));
     await expect(input).toHaveValue('009834');
     await expect(input.selectionStart).toBe(4);
-    await expect(status).toHaveAttribute('data-completions', '2');
+    await waitFor(() =>
+      expect(status).toHaveAttribute('data-completions', '2'),
+    );
 
     input.setRangeText('7');
     input.dispatchEvent(new Event('input', { bubbles: true }));
     await expect(input).toHaveValue('0098734');
-    await expect(input).toHaveAccessibleDescription('Enter all six digits.');
+    await waitFor(() =>
+      expect(input).toHaveAccessibleDescription('Enter all six digits.'),
+    );
     await expect(status).toHaveAttribute('data-completions', '2');
 
     await userEvent.click(canvas.getByRole('button', { name: 'Clear code' }));
