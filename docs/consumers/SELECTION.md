@@ -114,7 +114,7 @@ timer (default 4000ms) and is a poor place for the only copy of an error.
 | Nested navigation/data                      | `JpTreeView` / `JpTreeTable`; give stable IDs and controlled selection/expansion.                                               |
 | Large flat datasets                         | `JpVirtualTable` with fixed row height and paginated accessibility mode; ordinary tables support richer row details.            |
 | Appointments rather than date entry         | `JpSchedulingCalendar`; JP pickers edit civil date/time strings.                                                                |
-| Compare values visually                     | `JpChart` plus equivalent native data; the application owns aggregation and dataset meaning.                                    |
+| Compare values visually                     | `JpChart` for categories, `JpDoughnutChart` for parts of a total, and `JpScatterChart` for pairs of numbers.                    |
 | Rearrange items or browse optional slides   | `JpReorder` / `JpCarousel`; carousel rotation is optional.                                                                      |
 
 All additional APIs above are preview. Use the [catalog](COMPONENTS.md) for
