@@ -62,10 +62,10 @@ Public **classes** (components, directives, services) from `libs/ui/src/index.ts
 | Maturity     | Classes |
 | ------------ | ------: |
 | stable       |      36 |
-| preview      |      84 |
+| preview      |      86 |
 | experimental |       0 |
 | deprecated   |       1 |
-| **Total**    | **121** |
+| **Total**    | **123** |
 
 Token package design entries (`libs/tokens/package.distribution.json`):
 
@@ -343,10 +343,9 @@ remain open.
 ## Larger feature preview inventory
 
 `JpTreeView`, `JpTreeTable`, `JpSchedulingCalendar`, `JpReorder`, `JpCarousel`,
-`JpChart`, and `JpVirtualTable`, plus supporting `JpReorderContent` and
+`JpChart`, `JpDoughnutChart`, `JpScatterChart`, and `JpVirtualTable`, plus supporting `JpReorderContent` and
 `JpCarouselSlide`, are preview APIs owned by JP maintainers. Their exported
-interfaces/helpers share preview status. The summary includes earlier expansion
-batches and all nine new classes; no maturity promotion is implied.
+interfaces and helpers share preview status.
 
 Contracts: [hierarchy](../HIERARCHY_COMPONENTS.md),
 [scheduling](../SCHEDULING_CALENDAR.md), [interactions](../INTERACTION_COMPONENTS.md),
@@ -363,6 +362,41 @@ See the [formatted number field API](../COMPONENT_EXPANSION.md#formatted-number-
 | `JpFormattedNumberField` | `formatted-number-field.spec.ts` | `formatted-number-field.stories.ts` | JP maintainers need feedback from a consuming application and manual checks with assistive technology and mobile keyboards. |
 
 `JpFormattedNumberFormat` shares the maturity of `JpFormattedNumberField`.
+
+## Testing entry point
+
+Import these harnesses from `@jp-design-system/ui/testing`.
+The primary summary counts classes from `@jp-design-system/ui`.
+Review the harnesses in a consumer test suite before promotion.
+
+| Harness                          | Maturity | Purpose                                        |
+| -------------------------------- | -------- | ---------------------------------------------- |
+| `JpButtonHarness`                | preview  | Use a text button.                             |
+| `JpIconButtonHarness`            | preview  | Use an icon button.                            |
+| `JpInputHarness`                 | preview  | Edit a text field.                             |
+| `JpTextareaHarness`              | preview  | Edit multiline text.                           |
+| `JpSelectHarness`                | preview  | Choose an option.                              |
+| `JpCheckboxHarness`              | preview  | Check or clear a checkbox.                     |
+| `JpSwitchHarness`                | preview  | Change a switch state.                         |
+| `JpRadioGroupHarness`            | preview  | Choose a radio option.                         |
+| `JpComboboxHarness`              | preview  | Type a query and choose an option.             |
+| `JpDialogHarness`                | preview  | Inspect or dismiss a dialog.                   |
+| `JpDropdownMenuHarness`          | preview  | Open a menu and select an action.              |
+| `JpTableHarness`                 | preview  | Read headers and rows. Sort a column.          |
+| `JpTabsHarness`                  | preview  | Choose a tab.                                  |
+| `JpDatePickerHarness`            | preview  | Select a date.                                 |
+| `JpDateRangePickerHarness`       | preview  | Select a date range.                           |
+| `JpToolbarHarness`               | preview  | Use an action in the toolbar or its More menu. |
+| `JpFormattedNumberFieldHarness`  | preview  | Edit the localized text of a number field.     |
+| `JpColorPickerHarness`           | preview  | Edit a color and apply or cancel the change.   |
+| `JpVerificationCodeInputHarness` | preview  | Enter a code and read its text.                |
+| `JpRatingHarness`                | preview  | Choose or clear a rating.                      |
+| `JpRatingDisplayHarness`         | preview  | Inspect the displayed rating.                  |
+| `JpTeachingCalloutHarness`       | preview  | Inspect or dismiss a callout.                  |
+| `JpOnboardingTourHarness`        | preview  | Navigate an active on-page tour.               |
+| `JpChartHarness`                 | preview  | Open and read the accessible chart data table. |
+
+See the [testing guide](../consumers/TESTING.md) and the [package fixture](../../tools/fixtures/consumer/harnesses.ts).
 
 ## Inventory check
 

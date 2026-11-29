@@ -5,11 +5,16 @@ import { chromium, firefox, webkit } from 'playwright';
 import { expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-export async function checkConsumerRuntime(directory, diagnostics) {
-  const engines = { chromium, firefox, webkit };
+const engines = { chromium, firefox, webkit };
+
+function selectedEngines() {
   const selected = (process.env.CONSUMER_BROWSERS || 'chromium').split(',');
   if (selected.some((name) => !engines[name]))
     throw new Error('Unknown CONSUMER_BROWSERS engine');
+  return selected;
+}
+
+async function serveConsumer(directory) {
   const server = createServer(async (request, response) => {
     try {
       const pathname = decodeURIComponent(
@@ -44,6 +49,16 @@ export async function checkConsumerRuntime(directory, diagnostics) {
     server.listen(0, '127.0.0.1', resolve);
   });
   const baseURL = `http://127.0.0.1:${server.address().port}`;
+  const close = () =>
+    new Promise((resolve, reject) =>
+      server.close((error) => (error ? reject(error) : resolve())),
+    );
+  return { baseURL, close };
+}
+
+export async function checkConsumerRuntime(directory, diagnostics) {
+  const selected = selectedEngines();
+  const { baseURL, close } = await serveConsumer(directory);
   const results = [];
   const palettes = ['dark', 'light'].flatMap((theme) =>
     ['gold', 'neon', 'cobalt'].map((accent) => ({ theme, accent })),
@@ -373,8 +388,51 @@ export async function checkConsumerRuntime(directory, diagnostics) {
     }
     return results;
   } finally {
-    await new Promise((resolve, reject) =>
-      server.close((error) => (error ? reject(error) : resolve())),
-    );
+    await close();
+  }
+}
+
+export async function checkConsumerHarnesses(directory) {
+  const selected = selectedEngines();
+  const { baseURL, close } = await serveConsumer(directory);
+  const results = [];
+  try {
+    for (const name of selected) {
+      const browser = await engines[name].launch();
+      try {
+        const page = await browser.newPage({
+          viewport: { width: 1280, height: 900 },
+          reducedMotion: 'reduce',
+        });
+        const errors = [];
+        page.on('pageerror', (error) => errors.push(error.message));
+        const result = page.locator('smoke-root');
+        await page.goto(baseURL);
+        try {
+          await expect(result).toHaveAttribute(
+            'data-harness-status',
+            /^(passed|failed)$/,
+            { timeout: 30_000 },
+          );
+        } catch (error) {
+          if (errors.length) error.message += '\n' + errors.join('\n');
+          throw error;
+        }
+        const summary = await result.textContent();
+        if ((await result.getAttribute('data-harness-status')) !== 'passed') {
+          throw new Error(
+            'Packed harness fixture failed in ' + name + ': ' + summary,
+          );
+        }
+        expect(errors).toEqual([]);
+        results.push({ browser: name, passed: true, summary });
+        console.log('Packed harness fixture passed: ' + name);
+      } finally {
+        await browser.close();
+      }
+    }
+    return results;
+  } finally {
+    await close();
   }
 }

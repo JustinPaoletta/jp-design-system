@@ -11,7 +11,9 @@ The package scope is `@jp-design-system`, which is the scope already used by tho
 
 UI uses Angular Package Format, ESM bundles, declarations, and partial Angular compilation through `ng-packagr`. Component styles are bundled with the components. Tokens are emitted as native ES modules with declarations and explicit stylesheet exports. Distribution metadata is separate from the existing workspace token metadata. Dedicated `README.package.md` guides are copied into the built packages, so installed consumers receive public import examples instead of workspace-relative documentation links.
 
-The UI peer contract is Angular `^22.2.1` and RxJS `^7.8.0`. Keep Angular packages on the same version in an application. Angular 21 compatibility is not claimed. Use the supported project Node version documented in the repository before installing or building. Chart.js 4.5.1 is an MIT-licensed UI dependency, dynamically imported by `JpChart` after browser render; other UI imports do not eagerly register it.
+The UI peer contract is Angular `^22.2.1` and RxJS `^7.8.0`. Keep Angular packages on the same version in an application. Angular 21 compatibility is not claimed. Use the supported project Node version documented in the repository before installing or building.
+
+Chart.js 4.5.1 is an MIT-licensed UI dependency. The chart components load it in the browser after render. See the [chart contract](DATA_PERFORMANCE_COMPONENTS.md).
 
 ## Build and validate
 

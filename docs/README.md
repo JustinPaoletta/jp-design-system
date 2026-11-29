@@ -20,6 +20,7 @@ record its limits. Remaining delivery work belongs in the
 - [Scheduling calendar](SCHEDULING_CALENDAR.md): day, week and agenda views
 - [Reordering and carousel](INTERACTION_COMPONENTS.md)
 - [Charts and virtual tables](DATA_PERFORMANCE_COMPONENTS.md)
+- [Angular component testing](consumers/TESTING.md)
 - [Product recipes](consumers/RECIPES.md) and [package distribution](DISTRIBUTION.md)
 - [Token catalog](../libs/tokens/README.md)
 

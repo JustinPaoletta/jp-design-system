@@ -7,7 +7,32 @@ import {
   publicClasses,
   maturityRows,
   inspectEvidence,
+  inspectTestingEvidence,
 } from './check-api-readiness.mjs';
+
+test('checks the testing exports against their own maturity entries', () => {
+  const classes = [{ name: 'JpButtonHarness', source: 'button.ts' }];
+  const inventory =
+    '## Testing entry point\n| `JpButtonHarness` | preview | Press a button. |\n';
+  const inspected = inspectTestingEvidence(classes, inventory);
+  assert.deepEqual(inspected.findings, []);
+  assert.equal(inspected.inventory[0].level, 'preview');
+  assert.equal(maturityRows(inventory, new Set()).size, 0);
+
+  const invalid = inspectTestingEvidence(
+    classes,
+    `## Testing entry point
+| ` +
+      '`JpButtonHarness` | stable | Press a button. |\n' +
+      '| `JpButtonHarness` | stable | Press a button. |\n' +
+      '| `JpOldHarness` | preview | Use a removed harness. |\n',
+  );
+  assert.deepEqual(invalid.findings, [
+    'JpButtonHarness: duplicate testing maturity row',
+    'JpOldHarness: testing harness is not public',
+    'JpButtonHarness: missing preview testing maturity',
+  ]);
+});
 
 test('discovers named aliases and transitive exports without private classes or interfaces', () => {
   const directory = mkdtempSync(path.join(tmpdir(), 'jp-api-audit-'));

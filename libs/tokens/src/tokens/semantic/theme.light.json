@@ -64,6 +64,8 @@
       "thumb": { "value": "{primitive.color.neutral.0}" }
     },
     "chart": {
+      "series-7": { "value": "#734896" },
+      "series-8": { "value": "#a34f2b" },
       "grid": { "value": "{primitive.color.neutral.200}" }
     }
   },

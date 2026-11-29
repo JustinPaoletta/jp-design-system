@@ -114,6 +114,15 @@ export * from './lib/primitives/table/table-preferences';
 
 export { JpChart, type JpChartSeries } from './lib/primitives/chart/chart';
 export {
+  JpDoughnutChart,
+  type JpDoughnutChartSegment,
+} from './lib/primitives/chart/doughnut-chart';
+export {
+  JpScatterChart,
+  type JpScatterChartPoint,
+  type JpScatterChartSeries,
+} from './lib/primitives/chart/scatter-chart';
+export {
   JpVirtualTable,
   jpVirtualRange,
   type JpVirtualRange,
