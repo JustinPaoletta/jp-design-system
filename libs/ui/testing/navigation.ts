@@ -73,7 +73,12 @@ export class JpDialogHarness extends JpComponentHarness {
 
 export class JpDropdownMenuHarness extends JpComponentHarness {
   static readonly hostSelector = 'jp-dropdown-menu';
-  private readonly trigger = this.locatorFor('[aria-haspopup="menu"]');
+  private readonly triggerSelector =
+    ':scope > .jp-dropdown-menu__anchor > [aria-haspopup="menu"]';
+  private readonly trigger = this.locatorFor(this.triggerSelector);
+  private readonly wrappedButton = this.locatorForOptional(
+    this.triggerSelector + ' > button',
+  );
   private readonly items = this.locatorForAll(
     '[role="menu"]:not([hidden]) [role^="menuitem"]',
   );
@@ -83,7 +88,9 @@ export class JpDropdownMenuHarness extends JpComponentHarness {
   }
 
   async open(): Promise<void> {
-    if (!(await this.isOpen())) await clickEnabled(await this.trigger());
+    const trigger = await this.trigger();
+    if (await ariaTrue(trigger, 'aria-expanded')) return;
+    await clickEnabled((await this.wrappedButton()) ?? trigger);
   }
 
   async getItems(): Promise<string[]> {

@@ -5,6 +5,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import {
   JpButtonHarness,
   JpDialogHarness,
+  JpDropdownMenuHarness,
   JpInputHarness,
   JpTableHarness,
   JpTabsHarness,
@@ -12,6 +13,10 @@ import {
 } from '../testing';
 import { JpButton } from './lib/primitives/button/button';
 import { JpDialog } from './lib/primitives/dialog/dialog';
+import {
+  JpDropdownMenu,
+  JpDropdownTrigger,
+} from './lib/primitives/dropdown-menu/dropdown-menu';
 import { JpInput } from './lib/primitives/input/input';
 import { JpTable, JpTableCellDef } from './lib/primitives/table/table';
 import { JpTabPanel, JpTabs } from './lib/primitives/tabs/tabs';
@@ -103,7 +108,65 @@ class NestedTabsFixture {
   ];
 }
 
+@Component({
+  imports: [JpButton, JpDropdownMenu, JpDropdownTrigger],
+  template: `
+    <jp-dropdown-menu data-fixture="wrapped" [(open)]="wrappedOpen">
+      <jp-button
+        jpDropdownTrigger
+        [disabled]="disabled()"
+        [loading]="loading()"
+      >
+        Actions
+      </jp-button>
+    </jp-dropdown-menu>
+    <jp-dropdown-menu data-fixture="native" [(open)]="nativeOpen">
+      <button jpDropdownTrigger type="button">Actions</button>
+    </jp-dropdown-menu>
+  `,
+})
+class DropdownTriggersFixture {
+  readonly disabled = signal(true);
+  readonly loading = signal(false);
+  readonly wrappedOpen = signal(false);
+  readonly nativeOpen = signal(false);
+}
+
 describe('testing entry point', () => {
+  it('activates a wrapped dropdown trigger only when its button is available', async () => {
+    const fixture = TestBed.createComponent(DropdownTriggersFixture);
+    const { disabled, loading, wrappedOpen } = fixture.componentInstance;
+    const menu = await TestbedHarnessEnvironment.loader(fixture).getHarness(
+      JpDropdownMenuHarness.with({ selector: '[data-fixture="wrapped"]' }),
+    );
+
+    await menu.open();
+    expect(wrappedOpen()).toBe(false);
+    expect(await menu.isOpen()).toBe(false);
+
+    disabled.set(false);
+    loading.set(true);
+    await menu.open();
+    expect(wrappedOpen()).toBe(false);
+    expect(await menu.isOpen()).toBe(false);
+
+    loading.set(false);
+    await menu.open();
+    expect(wrappedOpen()).toBe(true);
+    expect(await menu.isOpen()).toBe(true);
+  });
+
+  it('continues to activate native dropdown triggers', async () => {
+    const fixture = TestBed.createComponent(DropdownTriggersFixture);
+    const menu = await TestbedHarnessEnvironment.loader(fixture).getHarness(
+      JpDropdownMenuHarness.with({ selector: '[data-fixture="native"]' }),
+    );
+
+    await menu.open();
+    expect(fixture.componentInstance.nativeOpen()).toBe(true);
+    expect(await menu.isOpen()).toBe(true);
+  });
+
   it('edits a matched text field and preserves locked or disabled controls', async () => {
     const fixture = TestBed.createComponent(TextInputsFixture);
     const controls = fixture.componentInstance;
