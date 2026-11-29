@@ -1,9 +1,10 @@
 <svg
   [class.directional]="directional()"
+  [attr.data-variant]="variant()"
   viewBox="0 0 16 16"
   fill="none"
   stroke="currentColor"
-  stroke-width="1.5"
+  [attr.stroke-width]="variant() === 'soft-outline' ? 1.65 : 1.5"
   stroke-linecap="round"
   stroke-linejoin="round"
   focusable="false"
@@ -13,5 +14,19 @@
   [attr.aria-label]="label() || null"
   [attr.aria-hidden]="label() ? null : true"
 >
-  <path [attr.d]="path()" />
+  <path
+    [attr.d]="path()"
+    [attr.fill]="filled() ? 'currentColor' : null"
+    [attr.stroke]="filled() ? 'none' : null"
+    fill-rule="evenodd"
+  />
+  @if (tones(); as tone) {
+  <path
+    class="secondary-tone"
+    [attr.d]="tone[1]"
+    [attr.fill]="tone[2] === 'secondary' || tone[2] === 'both' ? 'currentColor' : null"
+    [attr.stroke]="tone[2] === 'secondary' || tone[2] === 'both' ? 'none' : 'currentColor'"
+    [style.--jp-icon-tone-override]="accentColor()"
+  />
+  }
 </svg>
