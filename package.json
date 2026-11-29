@@ -92,6 +92,8 @@
   },
   "packageManager": "npm@11.19.0",
   "overrides": {
+    "glob@>=9 <14.0.2": "14.0.6",
+    "minimatch@>=7 <11.0.1": "11.0.9",
     "@angular/build": {
       "vite": "8.3.3"
     },
