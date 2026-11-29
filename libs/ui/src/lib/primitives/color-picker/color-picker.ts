@@ -1,3 +1,4 @@
+import { isPlatformBrowser } from '@angular/common';
 import {
   afterRenderEffect,
   booleanAttribute,
@@ -9,7 +10,9 @@ import {
   ElementRef,
   forwardRef,
   inject,
+  Injector,
   input,
+  PLATFORM_ID,
   signal,
   untracked,
   viewChild,
@@ -17,7 +20,10 @@ import {
 import {
   type AbstractControl,
   type ControlValueAccessor,
+  FormControlDirective,
   FormsModule,
+  NgControl,
+  NgModel,
   NG_VALIDATORS,
   NG_VALUE_ACCESSOR,
   type ValidationErrors,
@@ -97,6 +103,7 @@ const standaloneModel = { standalone: true };
     '(focusout)': 'onFocusout($event)',
     '(document:keydown)': 'onDocumentKeydown($event)',
     '(document:pointerdown)': 'onDocumentPointerdown($event)',
+    '(document:reset)': 'onFormReset($event)',
   },
 })
 export class JpColorPicker implements ControlValueAccessor, Validator {
@@ -112,11 +119,15 @@ export class JpColorPicker implements ControlValueAccessor, Validator {
   readonly labels = input<Partial<JpColorPickerLabels>>({});
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly injector = inject(Injector);
   private readonly generatedId = injectGeneratedId('jp-color-picker');
   private readonly trigger =
     viewChild<ElementRef<HTMLButtonElement>>('trigger');
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
   private readonly hex = viewChild<ElementRef<HTMLInputElement>>('hex');
+  private readonly backing = viewChild<ElementRef<HTMLInputElement>>('backing');
   private readonly committed = signal<unknown>(null);
   private readonly formDisabled = signal(false);
   private readonly open = signal(false);
@@ -198,7 +209,7 @@ export class JpColorPicker implements ControlValueAccessor, Validator {
   private readonly percent = (value: number) => `${value}%`;
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => this.cleanupOverlay?.());
+    this.destroyRef.onDestroy(() => this.cleanupOverlay?.());
     effect(() => {
       const unavailable = this.isDisabled() || this.readonly();
       if (unavailable) untracked(() => this.close());
@@ -225,6 +236,7 @@ export class JpColorPicker implements ControlValueAccessor, Validator {
   writeValue(value: unknown): void {
     this.close();
     this.committed.set(value ?? null);
+    this.syncNative();
   }
 
   registerOnChange(fn: (value: string | null) => void): void {
@@ -242,6 +254,7 @@ export class JpColorPicker implements ControlValueAccessor, Validator {
   setDisabledState(disabled: boolean): void {
     this.formDisabled.set(disabled);
     if (disabled) this.close();
+    this.syncNative();
   }
 
   validate(control: AbstractControl): ValidationErrors | null {
@@ -281,6 +294,8 @@ export class JpColorPicker implements ControlValueAccessor, Validator {
     this.close(true);
     if (value !== current) {
       this.committed.set(value);
+      // Subscribers can read FormData before Angular renders the new value.
+      this.syncNative();
       this.onChange(value);
     }
     this.onTouched();
@@ -334,6 +349,41 @@ export class JpColorPicker implements ControlValueAccessor, Validator {
     ) {
       this.close();
       this.onTouched();
+    }
+  }
+
+  protected onFormReset(event: Event): void {
+    const form = this.backing()?.nativeElement.form;
+    if (!form || event.target !== form) return;
+
+    // Wait for the reset event to finish dispatching so later listeners can cancel it.
+    queueMicrotask(() => {
+      if (
+        event.defaultPrevented ||
+        this.destroyRef.destroyed ||
+        this.backing()?.nativeElement.form !== form
+      )
+        return;
+
+      const directive = this.injector.get(NgControl, null, { self: true });
+      // FormGroupDirective and NgForm already reset their registered controls.
+      if (!directive) this.writeValue(null);
+      else if (
+        directive instanceof FormControlDirective ||
+        (directive instanceof NgModel &&
+          (!directive.formDirective || directive.options?.standalone))
+      )
+        directive.control.reset();
+    });
+  }
+
+  private syncNative(): void {
+    if (!this.browser) return;
+    const backing = this.backing()?.nativeElement;
+    if (backing) {
+      const value = this.appliedHex();
+      backing.value = value ?? '';
+      backing.disabled = this.isDisabled() || value === null;
     }
   }
 
