@@ -4,6 +4,11 @@ import {
   computed,
   input,
 } from '@angular/core';
+import {
+  SOFT_ICON_PATHS,
+  SOLID_ICON_PATHS,
+  TWO_TONE_ICON_PATHS,
+} from './icon-variants';
 /** Original JP outline glyphs, drawn on a 16-unit grid. */
 export const JP_ICON_PATHS = {
   check: 'M3 8.5l3 3L13 4',
@@ -61,6 +66,7 @@ export const JP_ICON_PATHS = {
   link: 'M6.75 5.5 8.8 3.45a2.65 2.65 0 0 1 3.75 3.75L10.5 9.25 M9.25 10.5 7.2 12.55A2.65 2.65 0 0 1 3.45 8.8L5.5 6.75 M6.4 9.6l3.2-3.2',
 } as const;
 export type JpIconName = keyof typeof JP_ICON_PATHS;
+export type JpIconVariant = 'outline' | 'soft-outline' | 'solid' | 'two-tone';
 
 const RTL_MIRRORED_ICONS = new Set<JpIconName>([
   'chevron-right',
@@ -80,9 +86,33 @@ const RTL_MIRRORED_ICONS = new Set<JpIconName>([
 export class JpIcon {
   readonly name = input.required<JpIconName>();
   readonly size = input<'sm' | 'md' | 'lg'>('lg');
+  readonly variant = input<JpIconVariant>('outline');
+  /** A CSS color for the second tone. An empty value uses the theme accent. */
+  readonly accentColor = input<string | null>(null);
   /** Empty labels make icons decorative. Name actions on their containing control. */
   readonly label = input('');
-  readonly path = computed(() => JP_ICON_PATHS[this.name()]);
+  readonly path = computed(() => {
+    const name = this.name();
+    switch (this.variant()) {
+      case 'solid':
+        return SOLID_ICON_PATHS[name];
+      case 'two-tone':
+        return TWO_TONE_ICON_PATHS[name][0];
+      case 'soft-outline':
+        return SOFT_ICON_PATHS[name] ?? JP_ICON_PATHS[name];
+      default:
+        return JP_ICON_PATHS[name];
+    }
+  });
+  protected readonly tones = computed(() =>
+    this.variant() === 'two-tone' ? TWO_TONE_ICON_PATHS[this.name()] : null,
+  );
+  protected readonly filled = computed(
+    () =>
+      this.variant() === 'solid' ||
+      this.tones()?.[2] === 'primary' ||
+      this.tones()?.[2] === 'both',
+  );
   readonly dimension = computed(() => `var(--jp-size-icon-${this.size()})`);
   protected readonly directional = computed(() =>
     RTL_MIRRORED_ICONS.has(this.name()),

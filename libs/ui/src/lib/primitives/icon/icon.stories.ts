@@ -1,9 +1,21 @@
-import type { Meta, StoryObj } from '@storybook/angular';
-import { expect } from 'storybook/test';
+import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
+import { expect, fireEvent, userEvent, waitFor, within } from 'storybook/test';
 
-import { JpIcon, JP_ICON_PATHS, type JpIconName } from './icon';
+import {
+  JpIcon,
+  JP_ICON_PATHS,
+  type JpIconName,
+  type JpIconVariant,
+} from './icon';
+import { JpIconPlayground } from './icon-playground';
 
 const iconNames = (Object.keys(JP_ICON_PATHS) as JpIconName[]).sort();
+const variants: JpIconVariant[] = [
+  'outline',
+  'soft-outline',
+  'solid',
+  'two-tone',
+];
 
 const meta: Meta<JpIcon> = {
   title: 'Primitives/Foundations/Icon',
@@ -13,6 +25,8 @@ const meta: Meta<JpIcon> = {
   argTypes: {
     name: { control: 'select', options: iconNames },
     size: { control: 'select', options: ['sm', 'md', 'lg'] },
+    variant: { control: 'select', options: variants },
+    accentColor: { control: 'color' },
   },
 };
 export default meta;
@@ -22,15 +36,97 @@ export const Decorative: Story = { args: { label: '' } };
 export const Play: Story = { args: { name: 'play', label: 'Play' } };
 export const Pause: Story = { args: { name: 'pause', label: 'Pause' } };
 
+export const Playground: Story = {
+  decorators: [moduleMetadata({ imports: [JpIconPlayground] })],
+  parameters: { layout: 'fullscreen', controls: { disable: true } },
+  render: () => ({ template: '<jp-icon-playground />' }),
+};
+
+const initialPreviewColor = '#7CA7FF'; // jp-allow-color-literal
+const overridePreviewColor = '#54B988'; // jp-allow-color-literal
+
+export const PlaygroundInteractions: Story = {
+  ...Playground,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const gallery = within(
+      canvas.getByRole('group', { name: 'Icons to preview' }),
+    );
+    const calendar = gallery.getByRole('button', { name: 'Calendar' });
+    const search = gallery.getByRole('button', { name: 'Search' });
+    const calendarTone = () => calendar.querySelector('.secondary-tone');
+    const toolbarTone = () =>
+      canvas
+        .getByRole('group', { name: 'Toolbar preview' })
+        .querySelectorAll('.secondary-tone')[1];
+    const hex = () => canvas.getByRole('textbox', { name: 'Hex' });
+
+    await expect(calendar).toHaveAttribute('aria-pressed', 'true');
+    await expect(hex()).toHaveValue(initialPreviewColor);
+    await expect(calendarTone()).toHaveStyle({ color: initialPreviewColor });
+    await expect(toolbarTone()).toHaveStyle({ color: initialPreviewColor });
+
+    const searchTone = search.querySelector('.secondary-tone');
+    if (!searchTone) throw new Error('Expected the Search second tone');
+    const themeColor = getComputedStyle(searchTone).color;
+    await fireEvent.input(hex(), { target: { value: overridePreviewColor } });
+    await waitFor(() =>
+      expect(calendarTone()).toHaveStyle({ color: overridePreviewColor }),
+    );
+    await expect(toolbarTone()).toHaveStyle({ color: overridePreviewColor });
+    await expect(searchTone).toHaveStyle({ color: themeColor });
+
+    await fireEvent.input(hex(), { target: { value: '#broken' } });
+    await waitFor(() => expect(hex()).toHaveAttribute('aria-invalid', 'true'));
+    await expect(calendarTone()).toHaveStyle({ color: overridePreviewColor });
+
+    await userEvent.click(search);
+    await expect(
+      canvas.getByRole('radio', { name: 'Use theme accent' }),
+    ).toBeChecked();
+    await userEvent.click(calendar);
+    await expect(hex()).toHaveValue(overridePreviewColor);
+
+    await userEvent.click(canvas.getByText('Solid'));
+    await expect(calendar.querySelector('svg')).toHaveAttribute(
+      'data-variant',
+      'solid',
+    );
+    await expect(calendar.querySelector('path')).toHaveAttribute(
+      'fill',
+      'currentColor',
+    );
+    await userEvent.click(canvas.getByText('Soft outline'));
+    await expect(calendar.querySelector('svg')).toHaveAttribute(
+      'stroke-width',
+      '1.65',
+    );
+    await userEvent.click(canvas.getByText('Two-tone'));
+    await expect(hex()).toHaveValue(overridePreviewColor);
+    const hue = canvas.getByRole('slider', { name: 'Hue' });
+    await fireEvent.input(hue, { target: { value: '300' } });
+    await waitFor(() => expect(hex()).not.toHaveValue(overridePreviewColor));
+
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Reset to theme' }),
+    );
+    await expect(
+      canvas.getByRole('radio', { name: 'Use theme accent' }),
+    ).toBeChecked();
+    await expect(calendarTone()).toHaveStyle({ color: themeColor });
+  },
+};
+
 export const Catalog: Story = {
-  parameters: { controls: { include: ['size'] } },
-  render: ({ size }) => ({
-    props: { iconNames, size },
+  parameters: { controls: { include: ['size', 'variant', 'accentColor'] } },
+  render: ({ size, variant, accentColor }) => ({
+    props: { iconNames, size, variant, accentColor },
     template: `
       <ul class="icon-catalog" role="list" aria-label="Built-in JP glyphs">
         @for (name of iconNames; track name) {
           <li>
-            <jp-icon [name]="name" [size]="size" />
+            <jp-icon [name]="name" [size]="size" [variant]="variant ?? 'outline'" [accentColor]="accentColor ?? null" />
             <code>{{ name }}</code>
           </li>
         }
@@ -61,24 +157,34 @@ export const Catalog: Story = {
     ],
   }),
   play: async ({ canvasElement }) => {
-    const paths = Array.from(
-      canvasElement.querySelectorAll<SVGPathElement>('.icon-catalog path'),
+    const icons = Array.from(
+      canvasElement.querySelectorAll<SVGSVGElement>('.icon-catalog svg'),
     );
-    await expect(paths).toHaveLength(iconNames.length);
+    await expect(icons).toHaveLength(iconNames.length);
 
-    const invalid = paths
-      .map((path, index) => {
-        const { x, y, width, height } = path.getBBox();
-        // Include half of the round 1.5-unit stroke on each side.
-        const fits =
-          (width > 0 || height > 0) &&
-          x >= 0.75 &&
-          y >= 0.75 &&
-          x + width <= 15.25 &&
-          y + height <= 15.25;
-        return fits ? null : iconNames[index];
-      })
-      .filter((name) => name !== null);
+    const invalid = iconNames.filter((_, index) => {
+      const svg = icons[index];
+      const paths = Array.from(svg.querySelectorAll('path'));
+      const expected = svg.dataset['variant'] === 'two-tone' ? 2 : 1;
+      return (
+        paths.length !== expected ||
+        paths.some((path) => {
+          const { x, y, width, height } = path.getBBox();
+          const style = getComputedStyle(path);
+          const margin =
+            style.stroke === 'none'
+              ? 0
+              : Number.parseFloat(style.strokeWidth) / 2;
+          return (
+            (width === 0 && height === 0) ||
+            x < margin ||
+            y < margin ||
+            x + width > 16 - margin ||
+            y + height > 16 - margin
+          );
+        })
+      );
+    });
     await expect(invalid).toEqual([]);
   },
 };

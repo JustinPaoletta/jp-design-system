@@ -1,7 +1,7 @@
 # Icons
 
 `JpIcon` is a preview component in `@jp-design-system/ui`.
-It contains 44 original JP outline glyphs on a 16-unit grid.
+It contains 44 original JP glyphs on a 16-unit grid.
 The repository MIT license applies to these glyphs.
 Projection slots also accept inline SVG from the application.
 
@@ -21,7 +21,7 @@ See [the icon API](../COMPONENT_EXPANSION.md#foundations-and-navigation) and
 [the source](../../libs/ui/src/lib/primitives/icon/icon.ts).
 
 In Storybook, open **Primitives / Foundations / Icon / Catalog**.
-Use the `size` control to examine the glyphs at each size.
+Use the `size` and `variant` controls to examine the glyphs.
 
 Sizes `sm`, `md` and `lg` use semantic tokens. The default is `lg`.
 The sizes are 16px, 20px and 24px in both densities.
@@ -29,7 +29,27 @@ The SVG viewBox remains a 16-unit grid.
 
 Keep icons inside the control's size limits.
 Use the size tokens instead of custom dimensions.
-Colors come from `currentColor` and semantic parent tokens.
+The primary color comes from `currentColor`.
+
+## Variants and color
+
+| Value          | Appearance                                                  |
+| -------------- | ----------------------------------------------------------- |
+| `outline`      | Uses the original outline paths. This is the default.       |
+| `soft-outline` | Uses a slightly wider stroke with rounded ends and corners. |
+| `solid`        | Uses a filled shape.                                        |
+| `two-tone`     | Uses the primary color and a second tone.                   |
+
+Use `accentColor` to set a CSS color for one two-tone icon.
+Omit `accentColor` or pass `null` to use the active theme accent.
+The other variants use the primary color.
+In forced colors, both tones use the same system color.
+
+In Storybook, open **Primitives / Foundations / Icon / Playground**.
+Select a style and an icon.
+In the **Two-tone** style, choose **Custom color** to set the second tone.
+Use the color picker or enter a value in **Hex**.
+**Reset to theme** restores the theme accent for the selected icon.
 
 ```html
 <jp-button>
@@ -40,6 +60,8 @@ Colors come from `currentColor` and semantic parent tokens.
 <jp-icon-button ariaLabel="Search players">
   <jp-icon name="search" />
 </jp-icon-button>
+
+<jp-icon name="calendar" variant="two-tone" accentColor="#7CA7FF" label="Game date" />
 ```
 
 ## Accessible meaning
