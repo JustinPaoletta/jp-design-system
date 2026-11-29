@@ -18,7 +18,7 @@ import {
     <form [formGroup]="form" ngNativeValidate>
       <jp-formatted-number-field
         id="amount-entry"
-        name="amount"
+        [name]="name()"
         label="Amount"
         hint="Use the selected currency."
         ariaDescribedBy="amount-context"
@@ -39,6 +39,7 @@ import {
   `,
 })
 class FormHost {
+  readonly name = signal('amount');
   readonly locale = signal('en-US');
   readonly format = signal<JpFormattedNumberFormat>('decimal');
   readonly currency = signal('');
@@ -94,6 +95,29 @@ class StandaloneHost {
   `,
 })
 class ShadowFormHost {}
+
+@Component({
+  imports: [JpFormattedNumberField, FormsModule],
+  template: `
+    <form>
+      <jp-formatted-number-field
+        label="Registered amount"
+        name="registered"
+        [(ngModel)]="registered"
+      />
+      <jp-formatted-number-field
+        label="Standalone amount"
+        name="standalone"
+        [ngModelOptions]="{ standalone: true }"
+        [(ngModel)]="standalone"
+      />
+    </form>
+  `,
+})
+class TemplateFormHost {
+  registered: string | null = '20';
+  standalone: string | null = '30';
+}
 
 function typeValue(input: HTMLInputElement, value: string) {
   input.value = value;
@@ -594,6 +618,140 @@ describe('JpFormattedNumberField', () => {
     expect(
       deferredForm.querySelector<HTMLInputElement>('input[type="text"]')?.value,
     ).toBe('9.5');
+  });
+
+  it('resets registered and standalone template controls without submitting their prior values', async () => {
+    const template = TestBed.createComponent(TemplateFormHost);
+    template.detectChanges();
+    await template.whenStable();
+    const templateForm = (template.nativeElement as HTMLElement).querySelector(
+      'form',
+    ) as HTMLFormElement;
+    const [registered, standalone] =
+      templateForm.querySelectorAll<HTMLInputElement>('input[type="text"]');
+    expect(new FormData(templateForm).get('registered')).toBe('20');
+    expect(new FormData(templateForm).get('standalone')).toBe('30');
+
+    typeValue(registered, '21');
+    typeValue(standalone, '31');
+    templateForm.reset();
+    expect(new FormData(templateForm).has('registered')).toBe(false);
+    expect(new FormData(templateForm).has('standalone')).toBe(false);
+    await template.whenStable();
+    expect(template.componentInstance.registered).toBeNull();
+    expect(template.componentInstance.standalone).toBeNull();
+    expect(registered.value).toBe('');
+    expect(standalone.value).toBe('');
+  });
+
+  it('leaves a field intact when a reset listener moves it to a different form', async () => {
+    const standalone = TestBed.createComponent(StandaloneHost);
+    standalone.detectChanges();
+    await standalone.whenStable();
+    const [destination, origin] = (
+      standalone.nativeElement as HTMLElement
+    ).querySelectorAll('form');
+    const field = origin.querySelector(
+      'jp-formatted-number-field',
+    ) as HTMLElement;
+    const editor = field.querySelector(
+      'input[type="text"]',
+    ) as HTMLInputElement;
+    typeValue(editor, '75');
+
+    window.addEventListener('reset', () => destination.append(field), {
+      once: true,
+    });
+    origin.reset();
+    await standalone.whenStable();
+    expect(editor.value).toBe('75');
+    expect(new FormData(origin).has('amount')).toBe(false);
+    expect(new FormData(destination).getAll('amount')).toEqual(['5', '75']);
+
+    destination.reset();
+    await standalone.whenStable();
+    expect(editor.value).toBe('');
+    expect(new FormData(destination).getAll('amount')).toEqual(['5']);
+  });
+
+  it('reconciles consecutive native resets only once for a standalone control', async () => {
+    const standalone = TestBed.createComponent(StandaloneHost);
+    standalone.detectChanges();
+    await standalone.whenStable();
+    const deferredForm = (
+      standalone.nativeElement as HTMLElement
+    ).querySelector('form') as HTMLFormElement;
+    const amount = standalone.componentInstance.amount;
+    const changes: (string | null)[] = [];
+    amount.valueChanges.subscribe((value) => changes.push(value));
+    const editor = deferredForm.querySelector(
+      'input[type="text"]',
+    ) as HTMLInputElement;
+    typeValue(editor, '75');
+
+    deferredForm.reset();
+    deferredForm.reset();
+    expect(new FormData(deferredForm).has('amount')).toBe(false);
+    await standalone.whenStable();
+    expect(changes).toEqual(['5']);
+    expect(editor.value).toBe('5');
+    expect(new FormData(deferredForm).get('amount')).toBe('5');
+  });
+
+  it('restores the registered model on native reset while the field has no submission name', () => {
+    host.name.set('');
+    fixture.detectChanges();
+    typeValue(input, '75');
+    expect(host.amount.value).toBe('75');
+    form.reset();
+    expect(host.amount.value).toBe('1234.5');
+    expect(input.value).toBe('1,234.5');
+    expect(new FormData(form).has('amount')).toBe(false);
+  });
+
+  it('does not interrupt composition started during a native reset', async () => {
+    const standalone = TestBed.createComponent(StandaloneHost);
+    standalone.detectChanges();
+    await standalone.whenStable();
+    const nativeForm = (
+      standalone.nativeElement as HTMLElement
+    ).querySelectorAll('form')[1];
+    const editor = nativeForm.querySelector(
+      'input[type="text"]',
+    ) as HTMLInputElement;
+    typeValue(editor, '75');
+
+    window.addEventListener(
+      'reset',
+      () =>
+        editor.dispatchEvent(
+          new CompositionEvent('compositionstart', { bubbles: true }),
+        ),
+      { once: true },
+    );
+    nativeForm.reset();
+    await standalone.whenStable();
+    typeValue(editor, '12.5');
+    expect(new FormData(nativeForm).has('amount')).toBe(false);
+    editor.dispatchEvent(
+      new CompositionEvent('compositionend', { bubbles: true }),
+    );
+    expect(new FormData(nativeForm).get('amount')).toBe('12.5');
+  });
+
+  it('does not reset a standalone model after its field is destroyed', async () => {
+    const standalone = TestBed.createComponent(StandaloneHost);
+    standalone.detectChanges();
+    await standalone.whenStable();
+    const deferredForm = (
+      standalone.nativeElement as HTMLElement
+    ).querySelector('form') as HTMLFormElement;
+    const amount = standalone.componentInstance.amount;
+    amount.setValue('8');
+    deferredForm.reset();
+    standalone.destroy();
+    await Promise.resolve();
+    expect(amount.value).toBe('8');
   });
 
   it('keeps the edited values when a window listener cancels a native reset', async () => {
