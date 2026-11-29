@@ -1,0 +1,158 @@
+<section class="playground" aria-label="Icon playground">
+  <h1>Icon playground</h1>
+  <div class="layout">
+    <div class="samples">
+      <fieldset class="style-choice">
+        <legend>Style</legend>
+        <div class="style-options">
+          @for (style of styles; track style.id) {
+          <label>
+            <input
+              type="radio"
+              name="icon-style"
+              [checked]="variant() === style.id"
+              (change)="variant.set(style.id)"
+            />
+            <span>{{ style.label }}</span>
+          </label>
+          }
+        </div>
+      </fieldset>
+
+      <div class="gallery" role="group" aria-label="Icons to preview">
+        @for (icon of icons; track icon.id) {
+        <button
+          type="button"
+          [class.selected]="selected() === icon.id"
+          [style.--selected-tone]="variant() === 'two-tone' ? accentFor(icon.id) : null"
+          [attr.aria-pressed]="selected() === icon.id"
+          (click)="select(icon.id)"
+        >
+          <jp-icon
+            [name]="icon.id"
+            [variant]="variant()"
+            [accentColor]="accentFor(icon.id)"
+          />
+          <span>{{ icon.label }}</span>
+        </button>
+        }
+      </div>
+
+      <div
+        class="toolbar-preview"
+        aria-labelledby="icon-toolbar-label"
+        role="group"
+      >
+        <span id="icon-toolbar-label">Toolbar preview</span>
+        <div class="toolbar-icons">
+          @for (name of toolbar; track name) {
+          <jp-icon
+            size="sm"
+            [name]="name"
+            [variant]="variant()"
+            [accentColor]="accentFor(name)"
+          />
+          }
+        </div>
+      </div>
+    </div>
+
+    <section class="inspector" aria-label="Selected icon">
+      <h2>
+        <jp-icon
+          [name]="selected()"
+          [variant]="variant()"
+          [accentColor]="accentFor(selected())"
+        />
+        {{ selectedLabel() }}
+      </h2>
+
+      @if (variant() === 'two-tone') {
+      <fieldset class="tone-choice">
+        <legend>Second tone</legend>
+        <label class="theme-option">
+          <input
+            type="radio"
+            name="icon-tone"
+            [checked]="!customColor()"
+            (change)="useThemeAccent()"
+          />
+          <span class="tone-label">Use theme accent</span>
+          <span class="swatch" aria-hidden="true"></span>
+        </label>
+        <label
+          [style.--option-tone]="customColor() ? accentFor(selected()) : hexValue()"
+        >
+          <input
+            type="radio"
+            name="icon-tone"
+            [checked]="!!customColor()"
+            (change)="useCustomColor()"
+          />
+          <span class="tone-label">Custom color</span>
+          <span class="swatch" aria-hidden="true"></span>
+        </label>
+      </fieldset>
+
+      @if (customColor(); as color) {
+      <div class="picker">
+        <button
+          #plane
+          type="button"
+          class="color-plane"
+          dir="ltr"
+          [attr.aria-label]="pickerLabel()"
+          [style.--picker-hue]="color.hue"
+          (pointerdown)="pickColor($event, plane)"
+          (pointermove)="pickColor($event, plane)"
+          (keydown)="moveColor($event)"
+        >
+          <span
+            class="cursor"
+            [style.left.%]="color.saturation * 100"
+            [style.top.%]="(1 - color.brightness) * 100"
+            aria-hidden="true"
+          ></span>
+        </button>
+        <label class="hue">
+          <span class="sr-only">Hue</span>
+          <input
+            #hue
+            dir="ltr"
+            type="range"
+            min="0"
+            max="359"
+            step="1"
+            [value]="color.hue"
+            (input)="changeHue(hue.valueAsNumber)"
+          />
+        </label>
+        <label class="hex">
+          <span>Hex</span>
+          <input
+            #hex
+            dir="ltr"
+            type="text"
+            [value]="hexValue()"
+            [attr.aria-invalid]="hexInvalid() || null"
+            [attr.aria-describedby]="hexInvalid() ? 'icon-hex-error' : null"
+            (input)="editHex(hex.value)"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </label>
+        @if (hexInvalid()) {
+        <p class="error" id="icon-hex-error" role="alert">
+          Enter six hex digits after the #.
+        </p>
+        }
+      </div>
+      }
+
+      <button class="reset" type="button" (click)="useThemeAccent()">
+        Reset to theme
+      </button>
+      }
+    </section>
+  </div>
+</section>

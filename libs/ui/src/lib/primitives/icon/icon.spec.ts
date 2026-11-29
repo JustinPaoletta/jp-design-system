@@ -38,9 +38,16 @@ describe('JpIcon', () => {
     expect(mirrored.sort()).toEqual([
       'arrow-end',
       'arrow-start',
+      'chevron-end',
       'chevron-right',
       'chevron-start',
+      'chevrons-end',
+      'chevrons-start',
+      'log-in',
+      'log-out',
       'panel-start',
+      'redo',
+      'undo',
     ]);
   });
 
@@ -77,5 +84,66 @@ describe('JpIcon', () => {
     expect(svg.getAttribute('role')).toBe('img');
     expect(svg.getAttribute('aria-label')).toBe('Complete');
     expect(svg.hasAttribute('aria-hidden')).toBe(false);
+  });
+
+  it('supports a filled silhouette and a second tone for every icon', async () => {
+    const fixture = await mount('check');
+    const svg = fixture.nativeElement.querySelector('svg') as SVGSVGElement;
+    for (const name of Object.keys(JP_ICON_PATHS) as JpIconName[]) {
+      fixture.componentRef.setInput('name', name);
+      fixture.componentRef.setInput('variant', 'solid');
+      fixture.detectChanges();
+      expect(svg.querySelectorAll('path')).toHaveLength(1);
+      expect(svg.querySelector('path')?.getAttribute('fill')).toBe(
+        'currentColor',
+      );
+      expect(svg.querySelector('path')?.getAttribute('d')).not.toBe(
+        JP_ICON_PATHS[name],
+      );
+
+      fixture.componentRef.setInput('variant', 'two-tone');
+      fixture.detectChanges();
+      const paths = svg.querySelectorAll('path');
+      expect(paths).toHaveLength(2);
+      expect(paths[1].classList.contains('secondary-tone')).toBe(true);
+      expect(paths[1].getAttribute('d')).toBeTruthy();
+    }
+  });
+
+  it('applies a color override only to the second tone and removes it on reset', async () => {
+    const fixture = await mount('calendar');
+    const svg = fixture.nativeElement.querySelector('svg') as SVGSVGElement;
+    fixture.componentRef.setInput('variant', 'soft-outline');
+    const overrideColor = '#7CA7FF'; // jp-allow-color-literal
+    fixture.componentRef.setInput('accentColor', overrideColor);
+    fixture.detectChanges();
+    expect(svg.getAttribute('stroke-width')).toBe('1.65');
+    expect(svg.querySelector('path')?.getAttribute('d')).not.toBe(
+      JP_ICON_PATHS.calendar,
+    );
+    expect(svg.querySelector('.secondary-tone')).toBeNull();
+    fixture.componentRef.setInput('name', 'arrow-start');
+    fixture.detectChanges();
+    expect(svg.querySelector('path')?.getAttribute('d')).toBe(
+      JP_ICON_PATHS['arrow-start'],
+    );
+
+    fixture.componentRef.setInput('variant', 'two-tone');
+    fixture.detectChanges();
+    const secondary = svg.querySelector<SVGPathElement>('.secondary-tone');
+    expect(svg.classList.contains('directional')).toBe(true);
+    expect(secondary?.style.getPropertyValue('--jp-icon-tone-override')).toBe(
+      overrideColor,
+    );
+    expect(
+      svg
+        .querySelector<SVGPathElement>('path')
+        ?.style.getPropertyValue('--jp-icon-tone-override'),
+    ).toBe('');
+    fixture.componentRef.setInput('accentColor', null);
+    fixture.detectChanges();
+    expect(secondary?.style.getPropertyValue('--jp-icon-tone-override')).toBe(
+      '',
+    );
   });
 });
