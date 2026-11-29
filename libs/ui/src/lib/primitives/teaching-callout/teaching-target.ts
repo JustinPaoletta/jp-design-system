@@ -46,12 +46,25 @@ export function watchTeachingTarget(
     )
       refresh();
   });
+  const motionEvents = [
+    'transitionend',
+    'transitioncancel',
+    'animationend',
+    'animationcancel',
+  ];
+  const onMotionEnd = (event: Event) => {
+    if (event.target instanceof win.Element && event.target.contains(target)) {
+      refresh();
+    }
+  };
 
   function stop(): void {
     if (stopped) return;
     stopped = true;
     intersection?.disconnect();
     mutations.disconnect();
+    for (const event of motionEvents)
+      doc.removeEventListener(event, onMotionEnd, true);
     win.removeEventListener('resize', refresh);
     win.visualViewport?.removeEventListener('resize', refresh);
     win.visualViewport?.removeEventListener('scroll', refresh);
@@ -110,6 +123,8 @@ export function watchTeachingTarget(
     attributes: true,
     attributeFilter: ['id', 'class', 'style', 'hidden', 'inert', 'aria-hidden'],
   });
+  for (const event of motionEvents)
+    doc.addEventListener(event, onMotionEnd, true);
   win.addEventListener('resize', refresh);
   win.visualViewport?.addEventListener('resize', refresh);
   win.visualViewport?.addEventListener('scroll', refresh);
