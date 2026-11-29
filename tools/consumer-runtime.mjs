@@ -268,6 +268,19 @@ export async function checkConsumerRuntime(directory, diagnostics) {
               await page
                 .getByRole('checkbox', { name: 'Notify members', exact: true })
                 .uncheck();
+              await code.fill('12345');
+              await page
+                .getByRole('button', { name: 'Save settings', exact: true })
+                .click();
+              await expect(summary).toBeFocused();
+              await summary
+                .getByRole('link', { name: 'Enter all six digits.' })
+                .click();
+              await expect(code).toBeFocused();
+              await expect(code).toHaveAccessibleDescription(
+                'Enter all six digits.',
+              );
+              await code.fill('');
               await page
                 .getByRole('button', { name: 'Save settings', exact: true })
                 .click();

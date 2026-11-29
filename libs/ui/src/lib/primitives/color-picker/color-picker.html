@@ -32,14 +32,14 @@
     <path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" />
   </svg>
 </button>
-@if (name() && appliedHex()) {
 <input
+  #backing
   type="hidden"
-  [name]="name()"
-  [value]="appliedHex()"
-  [disabled]="isDisabled()"
+  [attr.name]="name() || null"
+  [value]="appliedHex() ?? ''"
+  [disabled]="isDisabled() || !appliedHex()"
 />
-} @if (fieldError()) {
+@if (fieldError()) {
 <p class="field-error" [id]="resolvedId() + '-error'">{{ fieldError() }}</p>
 } @else if (hint()) {
 <p class="field-hint" [id]="resolvedId() + '-hint'">{{ hint() }}</p>

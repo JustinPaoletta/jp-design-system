@@ -5,6 +5,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
   effect,
   ElementRef,
   forwardRef,
@@ -90,6 +91,7 @@ type Issue =
 })
 export class JpFormattedNumberField implements ControlValueAccessor, Validator {
   private readonly messages = inject(JP_MESSAGES).forms;
+  private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly generatedId = injectGeneratedId('jp-formatted-number');
@@ -300,20 +302,40 @@ export class JpFormattedNumberField implements ControlValueAccessor, Validator {
 
   protected onFormReset(event: Event): void {
     const input = this.control()?.nativeElement;
-    if (!input?.form || input.form !== event.target || event.defaultPrevented)
-      return;
-    // FormGroupDirective and NgForm reset their registered controls at the form.
-    // A standalone Angular control and a plain field need their own reset.
+    const form = input?.form;
+    if (!form || form !== event.target || event.defaultPrevented) return;
+
     const directive = this.injector.get(NgControl, null, { self: true });
-    if (!directive) this.writeValue(null);
-    else if (
-      directive instanceof FormControlDirective ||
-      (directive instanceof NgModel &&
-        (!directive.formDirective || directive.options?.standalone))
-    )
-      directive.control.reset();
-    // The browser runs the inner text input's reset algorithm after this event.
-    input.defaultValue = this.displayValue();
+    if (
+      directive &&
+      !(directive instanceof FormControlDirective) &&
+      !(
+        directive instanceof NgModel &&
+        (!directive.formDirective || directive.options?.standalone)
+      )
+    ) {
+      // The Angular form has already reset its registered control.
+      input.defaultValue = this.displayValue();
+      return;
+    }
+
+    const synchronize = () => {
+      if (
+        event.defaultPrevented ||
+        this.destroyRef.destroyed ||
+        input.form !== form
+      )
+        return;
+      if (directive) directive.control?.reset();
+      else this.writeValue(null);
+      input.defaultValue = this.displayValue();
+    };
+
+    queueMicrotask(() => {
+      // A browser-initiated reset can still be bubbling during a microtask.
+      if (event.eventPhase === Event.NONE) synchronize();
+      else setTimeout(synchronize, 0);
+    });
   }
 
   private commit(text: string): void {

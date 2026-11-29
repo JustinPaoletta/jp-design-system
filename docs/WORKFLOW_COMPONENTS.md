@@ -253,6 +253,8 @@ Changes to `required` or `length` request Angular validation again.
 
 `completed` emits the string when a user edit changes the value to a code of the configured length.
 Programmatic writes and resets update the field value quietly.
+A native form reset restores the default value of a plain field.
+If the field uses an Angular form control, a form reset applies that control's reset value.
 Supply `name` to include the value in native `FormData`.
 Browser support determines whether the device offers a code suggestion.
 

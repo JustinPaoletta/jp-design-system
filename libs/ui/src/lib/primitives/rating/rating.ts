@@ -3,14 +3,23 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
   ElementRef,
   forwardRef,
+  inject,
+  Injector,
   input,
   signal,
   viewChild,
   viewChildren,
 } from '@angular/core';
-import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import {
+  type ControlValueAccessor,
+  FormControlDirective,
+  NG_VALUE_ACCESSOR,
+  NgControl,
+  NgModel,
+} from '@angular/forms';
 import { JpVisuallyHidden } from '../accessibility/accessibility';
 import { JP_ICON_PATHS } from '../icon/icon';
 import { injectGeneratedId } from '../shared/generated-id';
@@ -22,7 +31,10 @@ import { normalizeRatingMax } from './rating-scale';
   templateUrl: './rating.html',
   styleUrl: './rating.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[attr.id]': 'null' },
+  host: {
+    '[attr.id]': 'null',
+    '(document:reset)': 'onFormReset($event)',
+  },
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -50,6 +62,8 @@ export class JpRating implements ControlValueAccessor {
   readonly invalid = input(false, { transform: booleanAttribute });
 
   private readonly generatedId = injectGeneratedId('jp-rating');
+  private readonly injector = inject(Injector);
+  private readonly destroyRef = inject(DestroyRef);
   private readonly radios = viewChildren<ElementRef<HTMLInputElement>>('radio');
   private readonly clearButton =
     viewChild<ElementRef<HTMLButtonElement>>('clearButton');
@@ -100,6 +114,10 @@ export class JpRating implements ControlValueAccessor {
 
   writeValue(value: number | null): void {
     this.modelValue.set(value);
+    this.syncCheckedRadios();
+  }
+
+  private syncCheckedRadios(): void {
     const selected = this.value();
     for (const { nativeElement } of this.radios()) {
       nativeElement.checked = Number(nativeElement.value) === selected;
@@ -198,5 +216,32 @@ export class JpRating implements ControlValueAccessor {
   protected focusOut(event: FocusEvent): void {
     const root = event.currentTarget as HTMLElement;
     if (!root.contains(event.relatedTarget as Node | null)) this.onTouched();
+  }
+
+  protected onFormReset(event: Event): void {
+    const radio = this.radios()[0]?.nativeElement;
+    if (!radio?.form || radio.form !== event.target) return;
+
+    const synchronize = () => {
+      if (event.defaultPrevented || this.destroyRef.destroyed) return;
+
+      const directive = this.injector.get(NgControl, null, { self: true });
+      if (!directive) this.writeValue(null);
+      else if (
+        directive instanceof FormControlDirective ||
+        (directive instanceof NgModel &&
+          (!directive.formDirective || directive.options?.standalone))
+      ) {
+        directive.control.reset();
+      } else {
+        // The enclosing Angular form has already reset its registered control.
+        this.syncCheckedRadios();
+      }
+    };
+    queueMicrotask(() => {
+      // A trusted reset can still be bubbling at a microtask checkpoint.
+      if (event.eventPhase === Event.NONE) synchronize();
+      else setTimeout(synchronize, 0);
+    });
   }
 }
