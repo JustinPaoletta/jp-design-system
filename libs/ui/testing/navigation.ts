@@ -1,6 +1,7 @@
 import { TestKey } from '@angular/cdk/testing';
 import {
   ariaTrue,
+  clickEnabled,
   JpComponentHarness,
   matchingElement,
   text,
@@ -30,7 +31,7 @@ export class JpDatePickerHarness extends TextFieldHarness {
       date,
       'visible calendar date',
     );
-    await day.click();
+    await clickEnabled(day);
   }
 }
 
@@ -51,21 +52,22 @@ export class JpDateRangePickerHarness extends JpComponentHarness {
 
 export class JpDialogHarness extends JpComponentHarness {
   static readonly hostSelector = 'jp-dialog';
+  private readonly dialog = ':scope > dialog[role="dialog"]';
+  private readonly header =
+    this.dialog + ' > .jp-dialog__fields > .jp-dialog__header';
 
   async isOpen(): Promise<boolean> {
-    return !!(await this.locatorForOptional('dialog[role="dialog"]')());
+    return !!(await this.locatorForOptional(this.dialog)());
   }
 
   async getTitle(): Promise<string | null> {
-    const heading = await this.locatorForOptional('dialog[role="dialog"] h2')();
+    const heading = await this.locatorForOptional(this.header + ' > h2')();
     return heading ? text(heading) : null;
   }
 
   async dismiss(): Promise<void> {
-    const close = await this.locatorFor(
-      'dialog[role="dialog"] button[aria-label]',
-    )();
-    await close.click();
+    const close = await this.locatorFor(this.header + ' > button')();
+    await clickEnabled(close);
   }
 }
 
@@ -81,7 +83,7 @@ export class JpDropdownMenuHarness extends JpComponentHarness {
   }
 
   async open(): Promise<void> {
-    if (!(await this.isOpen())) await (await this.trigger()).click();
+    if (!(await this.isOpen())) await clickEnabled(await this.trigger());
   }
 
   async getItems(): Promise<string[]> {
@@ -96,13 +98,14 @@ export class JpDropdownMenuHarness extends JpComponentHarness {
       label,
       'menu item',
     );
-    await item.click();
+    await clickEnabled(item);
   }
 }
 
 export class JpTabsHarness extends JpComponentHarness {
   static readonly hostSelector = 'jp-tabs';
-  private readonly tabs = this.locatorForAll('[role="tab"]');
+  private readonly tab = ':scope > [role="tablist"] > [role="tab"]';
+  private readonly tabs = this.locatorForAll(this.tab);
 
   async getTabs(): Promise<string[]> {
     return texts(await this.tabs());
@@ -110,13 +113,13 @@ export class JpTabsHarness extends JpComponentHarness {
 
   async getActiveTab(): Promise<string | null> {
     const active = await this.locatorForOptional(
-      '[role="tab"][aria-selected="true"]',
+      this.tab + '[aria-selected="true"]',
     )();
     return active ? text(active) : null;
   }
 
   async selectTab(label: string): Promise<void> {
     const tab = await matchingElement(await this.tabs(), text, label, 'tab');
-    await tab.click();
+    await clickEnabled(tab);
   }
 }

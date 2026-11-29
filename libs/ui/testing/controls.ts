@@ -1,6 +1,7 @@
 import { TestKey } from '@angular/cdk/testing';
 import {
   ariaTrue,
+  clickEnabled,
   disabled,
   JpComponentHarness,
   matchingElement,
@@ -15,7 +16,7 @@ export class JpButtonHarness extends JpComponentHarness {
   protected readonly button = this.locatorFor('button');
 
   async click(): Promise<void> {
-    await (await this.button()).click();
+    await clickEnabled(await this.button());
   }
 
   async getText(): Promise<string> {
@@ -67,7 +68,7 @@ export class JpSelectHarness extends JpComponentHarness {
   }
 
   async open(): Promise<void> {
-    if (!(await this.isOpen())) await (await this.trigger()).click();
+    if (!(await this.isOpen())) await clickEnabled(await this.trigger());
   }
 
   async getOptions(): Promise<string[]> {
@@ -82,7 +83,7 @@ export class JpSelectHarness extends JpComponentHarness {
       label,
       'select option',
     );
-    await option.click();
+    await clickEnabled(option);
   }
 }
 
@@ -99,7 +100,7 @@ export class JpCheckboxHarness extends JpComponentHarness {
   }
 
   async toggle(): Promise<void> {
-    await (await this.control()).click();
+    await clickEnabled(await this.control());
   }
 
   async setChecked(checked: boolean): Promise<void> {
@@ -120,7 +121,7 @@ export class JpSwitchHarness extends JpComponentHarness {
   }
 
   async toggle(): Promise<void> {
-    await (await this.button()).click();
+    await clickEnabled(await this.button());
   }
 
   async setChecked(checked: boolean): Promise<void> {
@@ -166,6 +167,6 @@ export class JpComboboxHarness extends TextFieldHarness {
       label,
       'combobox option',
     );
-    await option.click();
+    await clickEnabled(option);
   }
 }

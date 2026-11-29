@@ -39,7 +39,11 @@ export async function matchingElement(
 }
 
 export function disabled(element: TestElement): Promise<boolean> {
-  return element.getProperty<boolean>('disabled');
+  return element.matchesSelector(':disabled');
+}
+
+export async function clickEnabled(element: TestElement): Promise<void> {
+  if (!(await disabled(element))) await element.click();
 }
 
 export async function ariaTrue(
@@ -127,7 +131,7 @@ export abstract class RadioFieldHarness extends JpComponentHarness {
       value,
       'radio option',
     );
-    await radio.click();
+    await clickEnabled(radio);
   }
 
   async isDisabled(): Promise<boolean> {

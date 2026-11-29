@@ -1,5 +1,7 @@
 import {
   ariaTrue,
+  clickEnabled,
+  disabled,
   enterValue,
   JpComponentHarness,
   matchingElement,
@@ -36,7 +38,8 @@ export class JpToolbarHarness extends JpComponentHarness {
 
   async openMoreActions(): Promise<void> {
     const more = await this.more();
-    if (more && !(await ariaTrue(more, 'aria-expanded'))) await more.click();
+    if (more && !(await ariaTrue(more, 'aria-expanded')))
+      await clickEnabled(more);
   }
 
   private async action(id: string) {
@@ -54,7 +57,7 @@ export class JpToolbarHarness extends JpComponentHarness {
       await this.openMoreActions();
       action = await this.action(id);
     }
-    await action.click();
+    await clickEnabled(action);
   }
 
   async getActionPressed(id: string): Promise<boolean | null> {
@@ -101,7 +104,7 @@ export class JpColorPickerHarness extends JpComponentHarness {
   }
 
   async open(): Promise<void> {
-    if (!(await this.isOpen())) await (await this.trigger()).click();
+    if (!(await this.isOpen())) await clickEnabled(await this.trigger());
   }
 
   async setHex(value: string): Promise<void> {
@@ -117,7 +120,7 @@ export class JpColorPickerHarness extends JpComponentHarness {
       label,
       'color preset',
     );
-    await preset.click();
+    await clickEnabled(preset);
   }
 
   async setChannel(label: string, value: number): Promise<void> {
@@ -137,6 +140,7 @@ export class JpColorPickerHarness extends JpComponentHarness {
       sliderId,
       'color slider',
     );
+    if (await disabled(slider)) return;
     await slider.setInputValue(String(value));
     await slider.dispatchEvent('input');
   }
@@ -156,7 +160,7 @@ export class JpColorPickerHarness extends JpComponentHarness {
       label,
       'color action',
     );
-    await button.click();
+    await clickEnabled(button);
   }
 }
 
@@ -181,7 +185,7 @@ export class JpRatingHarness extends RadioFieldHarness {
   }
 
   async clear(): Promise<void> {
-    await (await this.locatorFor('button')()).click();
+    await clickEnabled(await this.locatorFor('button')());
   }
 }
 
@@ -195,7 +199,16 @@ export class JpRatingDisplayHarness extends JpComponentHarness {
 
 export class JpTeachingCalloutHarness extends JpComponentHarness {
   static readonly hostSelector = 'jp-teaching-callout';
-  private readonly dialog = this.locatorForOptional('[role="dialog"]');
+  private readonly anchoredPanel = ':scope > section[role="dialog"]';
+  private readonly modalPanel = ':scope > jp-dialog > dialog[role="dialog"]';
+  private readonly anchoredHeader =
+    this.anchoredPanel + ' > fieldset > .jp-teaching-callout__header';
+  private readonly modalHeader =
+    this.modalPanel + ' > fieldset > .jp-dialog__header';
+  private readonly dialog = this.locatorForOptional(
+    this.anchoredPanel,
+    this.modalPanel,
+  );
 
   async isOpen(): Promise<boolean> {
     return !!(await this.dialog());
@@ -207,15 +220,19 @@ export class JpTeachingCalloutHarness extends JpComponentHarness {
   }
 
   async getTitle(): Promise<string | null> {
-    const heading = await this.locatorForOptional('[role="dialog"] h2')();
+    const heading = await this.locatorForOptional(
+      this.anchoredHeader + ' > h2',
+      this.modalHeader + ' > h2',
+    )();
     return heading ? text(heading) : null;
   }
 
   async dismiss(): Promise<void> {
     const button = await this.locatorFor(
-      '[role="dialog"] button[aria-label]',
+      this.anchoredHeader + ' > jp-icon-button > button',
+      this.modalHeader + ' > button',
     )();
-    await button.click();
+    await clickEnabled(button);
   }
 }
 
@@ -268,6 +285,6 @@ export class JpOnboardingTourHarness extends JpComponentHarness {
       label,
       'tour action',
     );
-    await button.click();
+    await clickEnabled(button);
   }
 }

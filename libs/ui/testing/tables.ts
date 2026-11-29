@@ -1,5 +1,5 @@
 import { ComponentHarness, parallel } from '@angular/cdk/testing';
-import { JpComponentHarness, text, texts } from './interaction';
+import { clickEnabled, JpComponentHarness, text, texts } from './interaction';
 
 class TableRowHarness extends ComponentHarness {
   static readonly hostSelector = ':scope > tbody > tr';
@@ -20,7 +20,7 @@ class TableHeaderHarness extends ComponentHarness {
 
   async sort(): Promise<void> {
     const button = await this.locatorFor('button')();
-    await button.click();
+    await clickEnabled(button);
   }
 }
 
