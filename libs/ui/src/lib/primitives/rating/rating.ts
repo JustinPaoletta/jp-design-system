@@ -222,8 +222,7 @@ export class JpRating implements ControlValueAccessor {
     const radio = this.radios()[0]?.nativeElement;
     if (!radio?.form || radio.form !== event.target) return;
 
-    // Wait for cancellation and the browser's reset of native radio state.
-    queueMicrotask(() => {
+    const synchronize = () => {
       if (event.defaultPrevented || this.destroyRef.destroyed) return;
 
       const directive = this.injector.get(NgControl, null, { self: true });
@@ -238,6 +237,11 @@ export class JpRating implements ControlValueAccessor {
         // The enclosing Angular form has already reset its registered control.
         this.syncCheckedRadios();
       }
+    };
+    queueMicrotask(() => {
+      // A trusted reset can still be bubbling at a microtask checkpoint.
+      if (event.eventPhase === Event.NONE) synchronize();
+      else setTimeout(synchronize, 0);
     });
   }
 }
