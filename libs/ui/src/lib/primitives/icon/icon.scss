@@ -7,6 +7,19 @@ svg {
   display: block;
 }
 
+.secondary-tone {
+  color: var(
+    --jp-icon-tone-override,
+    var(--jp-color-accent-solid, currentColor)
+  );
+}
+
+@media (forced-colors: active) {
+  .secondary-tone {
+    color: inherit;
+  }
+}
+
 :host-context([dir='rtl']) svg.directional {
   transform: scaleX(-1);
 }
