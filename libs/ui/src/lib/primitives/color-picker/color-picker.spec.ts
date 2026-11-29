@@ -45,6 +45,17 @@ class ReactiveHost {
 }
 
 @Component({
+  imports: [JpColorPicker],
+  template: `
+    <form>
+      <jp-color-picker name="teamColor" label="Team color" />
+    </form>
+    <form data-other></form>
+  `,
+})
+class NativeHost {}
+
+@Component({
   imports: [JpColorPicker, FormsModule, JpDialog],
   template: `
     <jp-dialog
@@ -275,6 +286,7 @@ describe('JpColorPicker', () => {
     await render(fixture);
     input(fixture, blue);
     color.disable();
+    expect(new FormData(form).has('teamColor')).toBe(false);
     await render(fixture);
     expect(trigger.disabled).toBe(true);
     expect(trigger.getAttribute('aria-expanded')).toBe('false');
@@ -301,6 +313,89 @@ describe('JpColorPicker', () => {
     await render(fixture);
     button(fixture, 'Apply').click();
     await render(fixture);
+    expect(color.value).toBeNull();
+    expect(new FormData(form).has('teamColor')).toBe(false);
+  });
+
+  it('updates native form data before emitting a color change', async () => {
+    const fixture = TestBed.createComponent(ReactiveHost);
+    const { color } = fixture.componentInstance;
+    color.setValue(null);
+    await render(fixture);
+    const form = element<HTMLFormElement>(fixture, 'form');
+    const changes = jest.fn();
+    color.valueChanges.subscribe((value) =>
+      changes(value, new FormData(form).get('teamColor')),
+    );
+
+    for (const [draft, applied] of [
+      [gold, gold],
+      [blue, blue],
+      ['', null],
+    ]) {
+      element<HTMLButtonElement>(fixture, triggerSelector).click();
+      await render(fixture);
+      input(fixture, draft ?? '');
+      await render(fixture);
+      button(fixture, 'Apply').click();
+      expect(changes).toHaveBeenLastCalledWith(applied, applied);
+      await render(fixture);
+    }
+    expect(changes).toHaveBeenCalledTimes(3);
+  });
+
+  it('discards a draft and clears the color on an uncanceled native reset', async () => {
+    const fixture = TestBed.createComponent(NativeHost);
+    await render(fixture);
+    const form = element<HTMLFormElement>(fixture, 'form');
+    const other = element<HTMLFormElement>(fixture, 'form[data-other]');
+    const trigger = element<HTMLButtonElement>(fixture, triggerSelector);
+
+    trigger.click();
+    await render(fixture);
+    input(fixture, gold);
+    await render(fixture);
+    button(fixture, 'Apply').click();
+    await render(fixture);
+    trigger.click();
+    await render(fixture);
+    input(fixture, blue);
+
+    other.reset();
+    window.addEventListener('reset', (event) => event.preventDefault(), {
+      once: true,
+    });
+    form.reset();
+    await Promise.resolve();
+    await render(fixture);
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    expect(new FormData(form).get('teamColor')).toBe(gold);
+    expect(
+      element<HTMLInputElement>(fixture, `${panelSelector} input`).value,
+    ).toBe(blue);
+
+    form.reset();
+    await Promise.resolve();
+    await render(fixture);
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    expect(new FormData(form).has('teamColor')).toBe(false);
+    expect(trigger.textContent).toContain('No color selected');
+  });
+
+  it('resets a standalone Angular control from its owning native form', async () => {
+    const fixture = TestBed.createComponent(ReactiveHost);
+    const { color } = fixture.componentInstance;
+    await render(fixture);
+    const form = element<HTMLFormElement>(fixture, 'form');
+    const trigger = element<HTMLButtonElement>(fixture, triggerSelector);
+
+    trigger.click();
+    await render(fixture);
+    input(fixture, blue);
+    form.reset();
+    await Promise.resolve();
+    await render(fixture);
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
     expect(color.value).toBeNull();
     expect(new FormData(form).has('teamColor')).toBe(false);
   });

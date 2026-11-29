@@ -117,14 +117,20 @@ import { ConsumerContracts } from './contracts';
           [step]="900"
         />
         <jp-verification-code-input
+          id="consumer-verification-code"
           label="Verification code"
           name="verificationCode"
           formControlName="verificationCode"
+          [error]="verificationCodeError()"
           (completed)="recordCodeCompletion($event)"
         />
-        <button type="button" (click)="form.controls.verificationCode.reset()">
+        <jp-button
+          type="button"
+          variant="secondary"
+          (click)="form.controls.verificationCode.reset()"
+        >
           Clear verification code
-        </button>
+        </jp-button>
         <jp-button
           type="submit"
           [loading]="saving()"
@@ -249,6 +255,11 @@ class ConsumerApp {
       ? 'Choose an ordered date range.'
       : '';
   }
+  verificationCodeError() {
+    return this.submitted() && this.form.controls.verificationCode.invalid
+      ? 'Enter all six digits.'
+      : '';
+  }
   async save() {
     if (this.saving()) return;
     this.submitted.set(true);
@@ -257,6 +268,10 @@ class ConsumerApp {
         { controlId: 'consumer-project', message: this.projectError() },
         { controlId: 'consumer-email', message: this.emailError() },
         { controlId: 'consumer-window-start', message: this.windowError() },
+        {
+          controlId: 'consumer-verification-code',
+          message: this.verificationCodeError(),
+        },
       ].filter((error) => error.message),
     );
     if (this.form.invalid) {
