@@ -15,6 +15,33 @@ const config: TestRunnerConfig = {
 
     await page.setViewportSize(isMobile ? MOBILE_VIEWPORT : DESKTOP_VIEWPORT);
   },
+  async postVisit(page, context) {
+    const chartId = 'primitives-data-display-chart';
+    if (context.id !== `${chartId}--light-theme` || context.hasFailure) return;
+
+    const docsUrl = new URL(page.url());
+    docsUrl.search = new URLSearchParams({
+      id: `${chartId}--docs`,
+      viewMode: 'docs',
+    }).toString();
+    const docsPage = await page.context().newPage();
+    try {
+      await docsPage.goto(docsUrl.toString());
+
+      await docsPage
+        .locator(
+          `html[data-jp-theme="dark"] #story--${chartId}--default jp-chart`,
+        )
+        .waitFor();
+      await docsPage
+        .frameLocator(`#story--${context.id} iframe`)
+        .locator('html[data-jp-theme="light"][data-jp-accent="cobalt"]')
+        .locator('jp-chart .plot[data-rendered="true"]')
+        .waitFor();
+    } finally {
+      await docsPage.close();
+    }
+  },
 };
 
 export default config;

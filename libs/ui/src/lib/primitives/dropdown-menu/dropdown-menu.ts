@@ -11,7 +11,7 @@ import {
   output,
 } from '@angular/core';
 import { injectGeneratedId } from '../shared/generated-id';
-import { getFocusableElements } from '../shared/focus-trap';
+import { getActiveElement, getFocusableElements } from '../shared/focus-trap';
 
 import {
   claimOverlayEvent,
@@ -165,11 +165,11 @@ export class JpDropdownMenu {
     if (!trigger) {
       return;
     }
-    const active = document.activeElement;
     const hostEl = this.host.nativeElement;
+    const active = getActiveElement(hostEl);
     if (
       active === null ||
-      active === document.body ||
+      active === hostEl.ownerDocument.body ||
       hostEl.contains(active)
     ) {
       if (trigger.isConnected) trigger.focus();
@@ -260,11 +260,11 @@ export class JpDropdownMenu {
     if (!this.open()) {
       return;
     }
-    const target = event.target as Node | null;
+    const host = this.host.nativeElement;
     if (
-      target &&
-      !this.host.nativeElement.contains(target) &&
-      claimOverlayEvent(this, event, this.host.nativeElement.ownerDocument)
+      event.target &&
+      !event.composedPath().includes(host) &&
+      claimOverlayEvent(this, event, host.ownerDocument)
     ) {
       this.close();
     }

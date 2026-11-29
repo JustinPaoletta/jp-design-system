@@ -121,7 +121,7 @@ export class JpTeachingCallout {
       const anchor = this.anchor();
       if (!panel || !anchor) return;
       const unregister = registerOverlay(this, panel.ownerDocument);
-      const unposition = positionOverlay(panel, anchor);
+      const unposition = positionOverlay(panel, anchor, 'bottom', [], true);
       this.heading()?.nativeElement.focus({ preventScroll: true });
       onCleanup(() => {
         unposition();

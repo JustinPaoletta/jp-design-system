@@ -74,7 +74,6 @@ type Issue =
     '[class.jp-input--sm]': 'size() === "sm"',
     '[class.jp-input--lg]': 'size() === "lg"',
     '[class.jp-input--invalid]': 'fieldError() !== ""',
-    '(document:reset)': 'onFormReset($event)',
   },
   providers: [
     {
@@ -104,6 +103,8 @@ export class JpFormattedNumberField implements ControlValueAccessor, Validator {
   private readonly showIssue = signal(false);
   private editingLocale: LocalizedDecimal | null = null;
   private lastInput: string | null = null;
+  private pendingReset: Event | null = null;
+  private editRevision = 0;
   private changed: (value: string | null) => void = () => undefined;
   private touched: () => void = () => undefined;
   private validatorChanged: () => void = () => undefined;
@@ -199,9 +200,25 @@ export class JpFormattedNumberField implements ControlValueAccessor, Validator {
       untracked(() => this.validatorChanged());
     });
     afterRenderEffect(() => this.syncNative());
+    afterRenderEffect((onCleanup) => {
+      const input = this.control()?.nativeElement;
+      if (!input) return;
+      const backing = this.backing()?.nativeElement;
+      if (backing?.defaultChecked) {
+        const checked = backing.checked;
+        backing.defaultChecked = false;
+        backing.checked = checked;
+      }
+      // Native reset bubbles to its own root, including an enclosing shadow root.
+      const root = input.getRootNode();
+      const reset = (event: Event) => this.onFormReset(event);
+      root.addEventListener('reset', reset);
+      onCleanup(() => root.removeEventListener('reset', reset));
+    });
   }
 
   writeValue(value: unknown): void {
+    this.editRevision++;
     const canonical = canonicalDecimal(value);
     const malformed = value != null && canonical === null;
     this.entry.set({ value: canonical, malformed });
@@ -276,6 +293,7 @@ export class JpFormattedNumberField implements ControlValueAccessor, Validator {
 
   protected onCompositionStart(): void {
     if (this.isDisabled() || this.readonly()) return;
+    this.editRevision++;
     this.composing.set(true);
     this.syncNative();
   }
@@ -300,12 +318,13 @@ export class JpFormattedNumberField implements ControlValueAccessor, Validator {
     this.showIssue.set(true);
   }
 
-  protected onFormReset(event: Event): void {
+  private onFormReset(event: Event): void {
     const input = this.control()?.nativeElement;
     const form = input?.form;
     if (!form || form !== event.target || event.defaultPrevented) return;
 
     const directive = this.injector.get(NgControl, null, { self: true });
+    const backing = this.backing()?.nativeElement;
     if (
       directive &&
       !(directive instanceof FormControlDirective) &&
@@ -316,16 +335,33 @@ export class JpFormattedNumberField implements ControlValueAccessor, Validator {
     ) {
       // The Angular form has already reset its registered control.
       input.defaultValue = this.displayValue();
+      if (backing) backing.defaultChecked = backing.checked;
       return;
     }
 
+    // A successful native reset unchecks the backing input before FormData reads it.
+    if (backing?.defaultChecked) {
+      const checked = backing.checked;
+      backing.defaultChecked = false;
+      backing.checked = checked;
+    }
+    this.pendingReset = event;
+    const revision = this.editRevision;
     const synchronize = () => {
+      if (this.pendingReset !== event) return;
+      this.pendingReset = null;
       if (
         event.defaultPrevented ||
         this.destroyRef.destroyed ||
         input.form !== form
       )
         return;
+      if (revision !== this.editRevision) {
+        // Native reset may have followed a new value written by a later listener.
+        if (!this.composing()) this.syncEditor();
+        this.syncNative();
+        return;
+      }
       if (directive) directive.control?.reset();
       else this.writeValue(null);
       input.defaultValue = this.displayValue();
@@ -339,7 +375,12 @@ export class JpFormattedNumberField implements ControlValueAccessor, Validator {
   }
 
   private commit(text: string): void {
-    if (this.isDisabled() || this.readonly() || text === this.lastInput) return;
+    if (this.isDisabled() || this.readonly()) return;
+    const reset = this.pendingReset;
+    const resetCompleted =
+      reset?.eventPhase === Event.NONE && !reset.defaultPrevented;
+    if (text === this.lastInput && !resetCompleted) return;
+    this.editRevision++;
     const profile = this.editingLocale ?? this.profile();
     const entry = profile
       ? parseLocalizedDecimal(text, profile)
@@ -397,8 +438,9 @@ export class JpFormattedNumberField implements ControlValueAccessor, Validator {
     const backing = this.backing()?.nativeElement;
     if (backing) {
       const value = this.submittedValue();
-      backing.disabled = value === null;
+      backing.disabled = this.isDisabled();
       backing.value = value ?? '';
+      backing.checked = value !== null;
     }
   }
 }
