@@ -223,6 +223,53 @@ describe('JpScatterChart', () => {
     );
   });
 
+  it('refreshes canvas colors for theme and accent changes outside nested shadow roots', async () => {
+    const fixture = setup();
+    const chart = fixture.nativeElement as HTMLElement;
+    const root = document.documentElement;
+    const originalTheme = root.getAttribute('data-jp-theme');
+    const outerHost = document.body.appendChild(document.createElement('div'));
+    const outerRoot = outerHost.attachShadow({ mode: 'open' });
+    const innerHost = outerRoot.appendChild(document.createElement('div'));
+    innerHost.attachShadow({ mode: 'open' }).append(chart);
+
+    // JSDOM does not compute CSS custom property inheritance across shadow roots.
+    const getStyle = window.getComputedStyle.bind(window);
+    let token = '#FFC857';
+    const style = jest
+      .spyOn(window, 'getComputedStyle')
+      .mockImplementation((element, pseudo) => {
+        const computed = getStyle(element, pseudo);
+        if (element === chart)
+          computed.setProperty('--jp-color-chart-series-1', token);
+        return computed;
+      });
+    const seriesColor = () =>
+      mockCreate.mock.calls.at(-1)?.[1].data.datasets[0].backgroundColor;
+
+    try {
+      root.setAttribute('data-jp-theme', 'dark');
+      await render(fixture);
+      expect(seriesColor()).toBe('#FFC857');
+
+      token = '#825400';
+      root.setAttribute('data-jp-theme', 'light');
+      await render(fixture);
+      expect(seriesColor()).toBe('#825400');
+
+      token = '#2867C7';
+      outerHost.setAttribute('data-jp-accent', 'cobalt');
+      await render(fixture);
+      expect(seriesColor()).toBe('#2867C7');
+    } finally {
+      fixture.destroy();
+      outerHost.remove();
+      style.mockRestore();
+      if (originalTheme === null) root.removeAttribute('data-jp-theme');
+      else root.setAttribute('data-jp-theme', originalTheme);
+    }
+  });
+
   it('opens the full table in forced colors and restores rendering when the mode ends', async () => {
     let change: (() => void) | undefined;
     const media = {

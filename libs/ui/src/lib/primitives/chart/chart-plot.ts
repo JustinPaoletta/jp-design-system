@@ -40,11 +40,7 @@ export function injectChartPlot<T extends ChartType, D = DefaultDataPoint<T>>(
     const win = host.ownerDocument.defaultView;
     if (!win) return;
     const observer = new win.MutationObserver(invalidate);
-    for (
-      let element: HTMLElement | null = host;
-      element;
-      element = element.parentElement
-    ) {
+    for (let element: Element | null = host; element; ) {
       observer.observe(element, {
         attributes: true,
         attributeFilter: [
@@ -56,6 +52,10 @@ export function injectChartPlot<T extends ChartType, D = DefaultDataPoint<T>>(
           'style',
         ],
       });
+      const root = element.getRootNode();
+      element =
+        element.parentElement ??
+        (root instanceof win.ShadowRoot ? root.host : null);
     }
     const media = win.matchMedia?.('(forced-colors: active)');
     const updateForcedColors = () => forcedColors.set(media?.matches ?? false);
