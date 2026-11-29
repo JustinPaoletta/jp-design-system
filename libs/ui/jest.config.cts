@@ -3,6 +3,8 @@ module.exports = {
   preset: '../../jest.preset.js',
   setupFilesAfterEnv: ['<rootDir>/src/test-setup.ts'],
   coverageDirectory: '../../coverage/libs/ui',
+  // The isolated package consumer exercises the testing entry point in browsers.
+  coveragePathIgnorePatterns: ['/node_modules/', '<rootDir>/testing/'],
   coverageThreshold: {
     global: {
       statements: 90,

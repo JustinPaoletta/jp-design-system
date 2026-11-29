@@ -4,10 +4,16 @@
   "license": "MIT",
   "sideEffects": false,
   "peerDependencies": {
+    "@angular/cdk": "^22.2.1",
     "@angular/common": "^22.2.1",
     "@angular/core": "^22.2.1",
     "@angular/forms": "^22.2.1",
     "rxjs": "^7.8.0"
+  },
+  "peerDependenciesMeta": {
+    "@angular/cdk": {
+      "optional": true
+    }
   },
   "dependencies": {
     "tslib": "^2.3.0",
