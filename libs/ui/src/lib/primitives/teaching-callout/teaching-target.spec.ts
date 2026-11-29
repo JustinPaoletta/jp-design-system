@@ -2,6 +2,7 @@ import { watchTeachingTarget } from './teaching-target';
 
 describe('watchTeachingTarget', () => {
   let anchor: HTMLElement;
+  let container: HTMLElement;
   let stop: () => void;
   let callback: IntersectionObserverCallback;
   const observe = jest.fn();
@@ -23,7 +24,9 @@ describe('watchTeachingTarget', () => {
     ) as unknown as typeof IntersectionObserver;
     anchor = document.createElement('button');
     anchor.id = 'unique-anchor';
-    document.body.append(anchor);
+    container = document.createElement('div');
+    container.append(anchor);
+    document.body.append(container);
     jest
       .spyOn(anchor, 'getBoundingClientRect')
       .mockReturnValue(new DOMRect(30, 40, 50, 30));
@@ -31,7 +34,7 @@ describe('watchTeachingTarget', () => {
 
   afterEach(() => {
     stop?.();
-    anchor.remove();
+    container.remove();
     window.IntersectionObserver = originalIntersection;
     if (originalViewport)
       Object.defineProperty(window, 'visualViewport', originalViewport);
@@ -94,6 +97,26 @@ describe('watchTeachingTarget', () => {
     deliver(anchor, new DOMRect(30, 40, 50, 30));
     viewport.offsetTop = 140;
     viewport.dispatchEvent(new Event('scroll'));
+    expect(publish.mock.calls).toEqual([[anchor], [null]]);
+  });
+
+  it('rejects a target inside a transparent ancestor', () => {
+    container.style.opacity = '0';
+
+    const publish = jest.fn();
+    stop = watchTeachingTarget(document, window, anchor.id, publish);
+    expect(publish).toHaveBeenCalledWith(null);
+    expect(observe).not.toHaveBeenCalled();
+  });
+
+  it('falls back when an ancestor becomes transparent while the target is open', async () => {
+    const publish = jest.fn();
+    stop = watchTeachingTarget(document, window, anchor.id, publish);
+    deliver(anchor, new DOMRect(30, 40, 50, 30));
+
+    container.style.opacity = '0';
+    await Promise.resolve();
+
     expect(publish.mock.calls).toEqual([[anchor], [null]]);
   });
 

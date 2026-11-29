@@ -85,6 +85,17 @@ export function watchTeachingTarget(
       fallback();
       return;
     }
+    // Opacity is composited across ancestors but is not inherited.
+    for (
+      let ancestor = candidate.parentElement;
+      ancestor;
+      ancestor = ancestor.parentElement
+    ) {
+      if (win.getComputedStyle(ancestor).opacity === '0') {
+        fallback();
+        return;
+      }
+    }
     if (target === candidate) return;
     target = candidate;
     if (intersection) {
