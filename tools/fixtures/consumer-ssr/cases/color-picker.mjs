@@ -56,6 +56,6 @@ export async function check(page) {
     return [...new FormData(form).entries()];
   });
   expect(afterReset).toEqual([]);
-  await expect(value).toBeEmpty();
   await expect(trigger).toHaveText(/No color selected/);
+  await expect(value).toBeEmpty();
 }
