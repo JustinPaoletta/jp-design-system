@@ -64,6 +64,71 @@ When focus is inside the closing list, it returns to the overflow button.
 Illustration examples use local files and retain the initials fallback for failed images.
 See the [illustration source record](../apps/showcase/public/example-illustrations/README.md).
 
+## Ratings
+
+Use [`JpRating`](../libs/ui/src/lib/primitives/rating/rating.stories.ts) to collect a score.
+Use [`JpRatingDisplay`](../libs/ui/src/lib/primitives/rating/rating-display.stories.ts) to show a score or average.
+Both components use the original JP star glyph and the current theme, accent, and density.
+
+### jp-rating
+
+Bind `jp-rating` to an Angular form control that holds a whole number from `1` through `max`, or `null`.
+The view shows empty stars when the form value is `null` or outside the supported scale.
+The control uses a native radio group with one tab stop.
+Supply a visible `label` when possible.
+
+| Input         | Type                        | Default                        | Behavior                                                                  |
+| ------------- | --------------------------- | ------------------------------ | ------------------------------------------------------------------------- |
+| `label`       | string                      | empty                          | Names the group with a visible legend.                                    |
+| `ariaLabel`   | string                      | `Rating`                       | Names the group when the legend is empty.                                 |
+| `id`          | string                      | generated                      | Sets the group ID and the prefix for its label, options, hint, and error. |
+| `name`        | string                      | generated                      | Sets the native radio name and the `FormData` key.                        |
+| `max`         | number                      | `5`                            | Sets the number of stars from `2` through `10`.                           |
+| `clearable`   | boolean                     | `false`                        | Adds a clear button for an optional rating.                               |
+| `clearLabel`  | string                      | `Clear rating`                 | Sets the clear button text.                                               |
+| `optionLabel` | `(value: number) => string` | `1 star`, `2 stars`, and so on | Names each radio option.                                                  |
+| `readonly`    | boolean                     | `false`                        | Keeps the group focusable and prevents changes.                           |
+| `disabled`    | boolean                     | `false`                        | Disables the radios and clear button.                                     |
+| `required`    | boolean                     | `false`                        | Requires a selection in the editable group.                               |
+| `hint`        | string                      | empty                          | Describes the group.                                                      |
+| `error`       | string                      | empty                          | Marks the group invalid and replaces the hint.                            |
+| `invalid`     | boolean                     | `false`                        | Marks the group invalid.                                                  |
+
+A finite `max` value is truncated to a whole number and limited to the supported scale.
+A non-finite `max` uses `5`.
+Give each rating a different name if you set more than one name in the same form.
+The selected radio supplies its score as a string to `FormData`.
+An empty or disabled rating has no entry.
+
+Tab enters the group at the selected star or at the first star if the rating is empty.
+Use Space to select the focused star.
+Use the arrow keys to move focus and select with wraparound.
+In a right-to-left layout, the horizontal arrow keys follow the direction of the stars.
+Home selects the first star and End selects the last star.
+The clear button sets the value to `null` and moves focus to the first star.
+
+### jp-rating-display
+
+The display has no tab stop.
+It exposes one accessible name with the value and maximum.
+A fractional value fills part of a star from the start edge of the writing direction.
+
+| Input       | Type             | Default | Behavior                                                             |
+| ----------- | ---------------- | ------- | -------------------------------------------------------------------- |
+| `value`     | number or `null` | `null`  | Shows an empty rating for `null` or a non-finite value.              |
+| `max`       | number           | `5`     | Uses the same scale limits as `jp-rating`.                           |
+| `label`     | string           | empty   | Adds context to the accessible name.                                 |
+| `valueText` | string           | empty   | Replaces the visible value text and its part of the accessible name. |
+
+The display limits a finite value to the range from `0` through `max`.
+It shows “Not rated” for an empty value and a numeric score for zero.
+The default score text uses number formatting from Angular's `LOCALE_ID`.
+Supply `valueText` to translate the full score phrase.
+
+```html
+<jp-rating label="Ballpark experience" name="ballpark" [formControl]="score" clearable /> <jp-rating-display label="Fan rating" [value]="3.5" />
+```
+
 ## Structured content
 
 | Export               | Contract                                                                                                                                                                                                                          |
@@ -263,6 +328,60 @@ Use `valueText` and application-formatted timeline labels for numbers and dates 
 Chromium, Firefox and WebKit tests exercise wizard recovery, native slider keys, range boundaries, nested completion and overflow focus. They include WCAG 2.1 A/AA checks for closed, open and error states. Clipboard denial/retry uses a controlled boundary in browser
 tests; manual permission behavior remains browser-owned. Manual screen-reader
 and physical touch-device inspection remain pending.
+
+## Formatted number field
+
+Use `JpFormattedNumberField` for decimal, currency, and percent entry.
+Import it from `@jp-design-system/ui`.
+Use `FormControl<string | null>` or `ngModel`.
+
+| Input                              | Behavior                                                                                                       |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `format`                           | `decimal`, `currency`, or `percent`. The default is `decimal`.                                                 |
+| `locale`                           | The number locale. The default is the Angular `LOCALE_ID`.                                                     |
+| `currency`                         | Set a three-letter currency code for currency format.                                                          |
+| `min`, `max`                       | Inclusive bounds in model units. Supply decimal strings or `null`.                                             |
+| `minimumFractionDigits`            | Display padding from 0 to 100. Currency uses its usual precision by default. Decimal and percent default to 0. |
+| `maximumFractionDigits`            | Optional limit in display units. The default `null` permits any precision.                                     |
+| `label`, `ariaLabel`               | Set a visible label or give the field an accessible name.                                                      |
+| `id`, `name`                       | Set the native field ID or the name for `FormData`.                                                            |
+| `hint`, `error`, `ariaDescribedBy` | Add a hint, error, or external description.                                                                    |
+| `required`, `readonly`, `disabled` | These inputs default to false.                                                                                 |
+| `size`                             | `sm`, `md`, or `lg`. The default is `md`.                                                                      |
+
+On input, the field emits an ASCII decimal string with a period as the decimal separator.
+It removes redundant leading and trailing zeros. Negative zero becomes `"0"`.
+If the application writes a decimal string, the field normalizes it for display and `FormData`.
+The value in the Angular form comes from the application until the user edits the field.
+
+With percent format, the model holds a ratio.
+For example, `"0.125"` appears as `12.5%` with locale `en-US`.
+The field preserves every significant digit.
+
+Enter plain digits with the locale decimal separator, or paste a value in the current format.
+Use the locale grouping pattern when you enter group separators.
+The field also accepts ASCII digits in a locale with other digits.
+On focus, the field removes group separators and currency or percent symbols from a formatted value.
+On blur, the field formats a valid value and keeps invalid text available for correction.
+
+Empty or incomplete text gives `null` to the form.
+Invalid text also sets the Angular `formattedNumber` error.
+
+Bounds and the maximum precision apply without rounding.
+The precision limit counts digits after redundant trailing zeros are removed.
+If a value exceeds a limit, the exact value stays in the Angular model for validation.
+Check `formattedNumber.reason` for `format`, `min`, `max`, `precision`, or `configuration`.
+The component uses `JP_MESSAGES.forms` for built-in error messages.
+
+If the field has a name, `FormData` contains one canonical value for a valid entry.
+Empty, invalid, and disabled fields give no entry.
+A valid read-only field still gives its value.
+A reset clears the draft and restores the Angular reset value.
+A native form without an Angular control resets the field to empty.
+
+```html
+<jp-formatted-number-field label="Invoice total" name="total" locale="de-DE" format="currency" currency="EUR" min="0" [maximumFractionDigits]="3" [formControl]="total" />
+```
 
 ## Third batch — everyday workflows
 

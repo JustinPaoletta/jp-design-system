@@ -152,6 +152,33 @@ export function inspectEvidence(classes, rows, findFile) {
   return { counts, findings, inventory };
 }
 
+export function inspectTestingEvidence(classes, markdown) {
+  const section = markdown
+    .split(/^## /m)
+    .find((text) => text.startsWith('Testing entry point\n'));
+  const findings = [];
+  const documented = new Map();
+  const exported = new Set(classes.map(({ name }) => name));
+  for (const [, name, level] of (section ?? '').matchAll(
+    /^\|\s*`(\w+)`\s*\|\s*(\w+)\s*\|/gm,
+  )) {
+    if (documented.has(name))
+      findings.push(`${name}: duplicate testing maturity row`);
+    if (!exported.has(name))
+      findings.push(`${name}: testing harness is not public`);
+    documented.set(name, level);
+  }
+  const inventory = classes.map(({ name, source }) => {
+    const level = documented.get(name);
+    if (level !== 'preview')
+      findings.push(`${name}: missing preview testing maturity`);
+    return { name, source, level: level ?? 'unrecorded' };
+  });
+  if (!inventory.length)
+    findings.push('The testing entry point has no public harnesses');
+  return { inventory, findings };
+}
+
 export function auditRepository(base = root) {
   const classes = publicClasses(path.join(base, 'libs/ui/src/index.ts'));
   const markdown = readFileSync(
@@ -206,6 +233,26 @@ export function auditRepository(base = root) {
     ...row,
     source: path.relative(base, row.source),
   }));
+  const testingRoot = path.join(base, 'libs/ui/testing');
+  const testingPackage = JSON.parse(
+    readFileSync(path.join(testingRoot, 'ng-package.json'), 'utf8'),
+  );
+  const testing = inspectTestingEvidence(
+    publicClasses(path.join(testingRoot, testingPackage.lib.entryFile)),
+    markdown,
+  );
+  const evidence = 'tools/fixtures/consumer/harnesses.ts';
+  if (!existsSync(path.join(base, evidence)))
+    testing.findings.push(
+      'The testing entry point lacks an installed consumer fixture',
+    );
+  result.testingInventory = testing.inventory.map((row) => ({
+    ...row,
+    source: path.relative(base, row.source),
+    evidence,
+    promotionApproved: false,
+  }));
+  result.findings.push(...testing.findings);
   return result;
 }
 
@@ -221,6 +268,9 @@ if (
   );
   console.log(
     `API evidence: ${result.inventory.length} classes; ${JSON.stringify(result.counts)}`,
+  );
+  console.log(
+    `Testing API evidence: ${result.testingInventory.length} harnesses`,
   );
   for (const finding of result.findings) console.error(finding);
   console.log(

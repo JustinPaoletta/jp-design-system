@@ -1,0 +1,21 @@
+@use '../input/input' with (
+  $with-text-actions: false
+);
+
+:host {
+  min-inline-size: 0;
+}
+
+.jp-input__control {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (forced-colors: active) {
+  .jp-input__row:has(input[aria-invalid='true']) {
+    border-style: dashed;
+  }
+
+  .jp-input__row:has(input:focus-visible) {
+    outline-color: Highlight;
+  }
+}

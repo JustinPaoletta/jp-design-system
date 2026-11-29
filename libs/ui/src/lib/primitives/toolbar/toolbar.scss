@@ -1,0 +1,113 @@
+@use '../shared/interaction';
+
+:host {
+  position: relative;
+  display: block;
+  min-inline-size: 0;
+}
+
+.jp-toolbar,
+.jp-toolbar__size-row {
+  display: flex;
+  gap: var(--jp-space-xs);
+}
+
+.jp-toolbar {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.jp-toolbar--measured {
+  flex-wrap: nowrap;
+}
+
+.jp-toolbar__control {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--jp-space-xs);
+  min-inline-size: 24px;
+  max-inline-size: 100%;
+  min-block-size: max(24px, var(--jp-size-control-md));
+  margin: 0;
+  padding: var(--jp-space-xs) var(--jp-space-sm);
+  border: 1px solid var(--jp-color-button-secondary-border);
+  border-radius: var(--jp-radius-md);
+  background: var(--jp-color-button-secondary-bg);
+  color: var(--jp-color-button-secondary-fg);
+  font-family: var(--jp-font-family-base);
+  font-size: var(--jp-font-size-body-sm);
+  font-weight: var(--jp-font-weight-medium);
+  line-height: var(--jp-font-line-height-tight);
+  letter-spacing: var(--jp-font-letter-spacing-normal);
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  --jp-hover-bg: var(--jp-color-button-secondary-bg-hover);
+}
+
+.jp-toolbar__control:focus-visible {
+  outline: 2px solid var(--jp-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.jp-toolbar__control:disabled {
+  color: var(--jp-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.jp-toolbar__control[aria-pressed='true'],
+.jp-toolbar__more[aria-expanded='true'] {
+  border-color: var(--jp-color-border-strong);
+  background: var(--jp-color-button-secondary-bg-pressed);
+}
+
+jp-dropdown-menu {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.jp-toolbar__menu-item {
+  gap: var(--jp-space-xs);
+  overflow-wrap: anywhere;
+}
+
+.jp-toolbar__mark {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--jp-size-icon-sm);
+}
+
+jp-icon,
+.jp-toolbar__mark {
+  flex: none;
+}
+
+.jp-toolbar__measurement {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0;
+  inline-size: 100%;
+  block-size: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.jp-toolbar__size-row {
+  inline-size: max-content;
+}
+
+.jp-toolbar__size-row > .jp-toolbar__control {
+  flex: none;
+}
+
+@include interaction.pressable('button.jp-toolbar__control');
+@include interaction.hover('button.jp-toolbar__control');
+
+@media (forced-colors: active) {
+  .jp-toolbar__control:focus-visible {
+    outline-color: Highlight;
+  }
+}

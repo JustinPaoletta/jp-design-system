@@ -1,0 +1,37 @@
+<ng-template #content>
+  <div class="jp-teaching-callout__body"><ng-content /></div>
+</ng-template>
+
+@if (modal()) {
+<jp-dialog
+  [open]="true"
+  [title]="title()"
+  [closeLabel]="dismissLabel()"
+  (openChange)="dismiss()"
+>
+  <ng-container [ngTemplateOutlet]="content" />
+</jp-dialog>
+} @else {
+<section
+  #panel
+  class="jp-teaching-callout__panel"
+  [hidden]="!anchor()"
+  [attr.inert]="anchor() ? null : ''"
+  [attr.role]="anchor() ? 'dialog' : null"
+  [attr.aria-labelledby]="titleId"
+>
+  <fieldset class="jp-teaching-callout__fields" [disabled]="!anchor()">
+    <header class="jp-teaching-callout__header">
+      <h2 #heading [id]="titleId" tabindex="-1">{{ title() }}</h2>
+      <jp-icon-button
+        size="sm"
+        [ariaLabel]="dismissLabel()"
+        (click)="dismiss()"
+      >
+        <jp-icon name="close" size="sm" />
+      </jp-icon-button>
+    </header>
+    <ng-container [ngTemplateOutlet]="content" />
+  </fieldset>
+</section>
+}
