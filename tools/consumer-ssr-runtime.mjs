@@ -122,6 +122,18 @@ async function checkBrowser(browser, url, probes, checks, diagnostics, name) {
     );
     await expectProbes(rawPage, probes);
     await expectIdRelationships(rawPage);
+    const shell = rawPage.locator('jp-ssr-shell');
+    const sidebar = shell.locator('.jp-app-shell__sidebar');
+    await expect(sidebar).toBeVisible();
+    await rawPage.setViewportSize({ width: 390, height: 800 });
+    await expect(sidebar).toBeHidden();
+    await shell.locator('.jp-app-shell__menu-toggle').focus();
+    await rawPage.keyboard.press('Tab');
+    expect(
+      await sidebar.evaluate((element) =>
+        element.contains(element.ownerDocument.activeElement),
+      ),
+    ).toBe(false);
   } catch (error) {
     await writeFile(
       path.join(diagnostics, `${name}-raw.html`),
