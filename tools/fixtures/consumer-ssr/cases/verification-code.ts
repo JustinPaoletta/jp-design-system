@@ -26,6 +26,7 @@ import { JpVerificationCodeInput } from '@jp-design-system/ui';
         (completed)="recordCompletion($event)"
       />
       <jp-verification-code-input label="Test backup code" readonly />
+      <button type="reset">Reset test form</button>
     </form>
   `,
 })
