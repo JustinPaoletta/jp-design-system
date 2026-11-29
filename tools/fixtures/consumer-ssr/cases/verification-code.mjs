@@ -79,4 +79,8 @@ export async function check(page) {
   await clear.click();
   await expect(code).toHaveValue('');
   await expect(form).toHaveAttribute('data-completions', '3');
+  await form.evaluate((element) => element.reset());
+  await expect(code).toHaveValue('000123');
+  await expect(form).toHaveAttribute('data-code', '000123');
+  await expect(form).toHaveAttribute('data-completions', '3');
 }

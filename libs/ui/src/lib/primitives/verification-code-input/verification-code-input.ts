@@ -4,17 +4,24 @@ import {
   Component,
   computed,
   effect,
+  ElementRef,
   forwardRef,
+  inject,
+  Injector,
   input,
   output,
   signal,
   untracked,
+  viewChild,
 } from '@angular/core';
 import {
   type AbstractControl,
   type ControlValueAccessor,
+  FormControlDirective,
   NG_VALIDATORS,
   NG_VALUE_ACCESSOR,
+  NgControl,
+  NgModel,
   type ValidationErrors,
   type Validator,
 } from '@angular/forms';
@@ -51,6 +58,7 @@ function digitsOnly(value: string): string {
     '[attr.id]': 'null',
     '[class.jp-input--sm]': 'size() === "sm"',
     '[class.jp-input--lg]': 'size() === "lg"',
+    '(document:reset)': 'onFormReset($event)',
   },
   providers: [
     {
@@ -85,6 +93,8 @@ export class JpVerificationCodeInput
   });
   readonly completed = output<string>();
 
+  private readonly injector = inject(Injector);
+  private readonly control = viewChild<ElementRef<HTMLInputElement>>('control');
   private readonly generatedId = injectGeneratedId(
     'jp-verification-code-input',
   );
@@ -194,5 +204,27 @@ export class JpVerificationCodeInput
 
   protected onBlur(): void {
     this.onTouched();
+  }
+
+  protected onFormReset(event: Event): void {
+    const input = this.control()?.nativeElement;
+    if (!input?.form || input.form !== event.target || event.defaultPrevented)
+      return;
+
+    const directive = this.injector.get(NgControl, null, { self: true });
+    if (!directive) {
+      this.writeValue(input.defaultValue);
+      return;
+    }
+
+    // Angular form directives reset registered controls at the form.
+    if (
+      directive instanceof FormControlDirective ||
+      (directive instanceof NgModel &&
+        (!directive.formDirective || directive.options?.standalone))
+    )
+      directive.control.reset();
+    // The browser reads the native input's default after this event.
+    input.defaultValue = this.value();
   }
 }
