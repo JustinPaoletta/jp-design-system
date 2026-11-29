@@ -21,6 +21,7 @@ import {
   JpDropdownTrigger,
 } from '../dropdown-menu/dropdown-menu';
 import { JpIcon, type JpIconName } from '../icon/icon';
+import { getActiveElement } from '../shared/focus-trap';
 import type { JpMenuAction } from '../split-button/split-button';
 
 export interface JpToolbarAction extends JpMenuAction {
@@ -274,7 +275,7 @@ export class JpToolbar {
   private captureFocus(previousActions: readonly JpToolbarAction[]): void {
     if (this.focusToRestore()) return;
     const frame = this.frame().nativeElement;
-    const active = frame.ownerDocument.activeElement;
+    const active = getActiveElement(frame);
     if (!active || !frame.contains(active)) return;
 
     const control =
@@ -291,7 +292,8 @@ export class JpToolbar {
 
   private restoreFocus(control: ToolbarControl, index: number): void {
     const frame = this.frame().nativeElement;
-    const { activeElement, body } = frame.ownerDocument;
+    const activeElement = getActiveElement(frame);
+    const { body } = frame.ownerDocument;
     if (
       activeElement &&
       activeElement !== body &&

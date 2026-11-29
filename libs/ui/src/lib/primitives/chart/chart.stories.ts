@@ -50,6 +50,11 @@ export const Stacked: Story = {
 export const LightTheme: Story = {
   args: { type: 'line' },
   globals: { theme: 'light', accent: 'cobalt', density: 'compact' },
+  parameters: {
+    // Theme attributes belong to the document root. Give this Docs example its
+    // own document so it can use a different theme from the other examples.
+    docs: { story: { inline: false, height: '29rem' } },
+  },
   play: async ({ canvasElement }) => {
     const root = canvasElement.ownerDocument.documentElement;
     await expect(root).toHaveAttribute('data-jp-theme', 'light');

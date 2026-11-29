@@ -1,4 +1,5 @@
 import {
+  afterRenderEffect,
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
@@ -33,7 +34,6 @@ import { normalizeRatingMax } from './rating-scale';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[attr.id]': 'null',
-    '(document:reset)': 'onFormReset($event)',
   },
   providers: [
     {
@@ -69,6 +69,7 @@ export class JpRating implements ControlValueAccessor {
     viewChild<ElementRef<HTMLButtonElement>>('clearButton');
   private readonly formDisabled = signal(false);
   private readonly modelValue = signal<number | null>(null);
+  private revision = 0;
   private onChange: (value: number | null) => void = () => undefined;
   private onTouched: () => void = () => undefined;
 
@@ -112,7 +113,19 @@ export class JpRating implements ControlValueAccessor {
       this.value() !== null,
   );
 
+  constructor() {
+    afterRenderEffect((onCleanup) => {
+      const root = this.radios()[0]?.nativeElement.getRootNode();
+      if (!root) return;
+      // Native reset bubbles within the form's root and cannot cross Shadow DOM.
+      const reset = (event: Event) => this.onFormReset(event);
+      root.addEventListener('reset', reset, true);
+      onCleanup(() => root.removeEventListener('reset', reset, true));
+    });
+  }
+
   writeValue(value: number | null): void {
+    this.revision++;
     this.modelValue.set(value);
     this.syncCheckedRadios();
   }
@@ -137,7 +150,9 @@ export class JpRating implements ControlValueAccessor {
   }
 
   protected select(value: number): void {
-    if (this.isDisabled() || this.readonly() || this.value() === value) return;
+    if (this.isDisabled() || this.readonly()) return;
+    this.revision++;
+    if (this.value() === value) return;
     this.modelValue.set(value);
     this.onChange(value);
   }
@@ -218,12 +233,25 @@ export class JpRating implements ControlValueAccessor {
     if (!root.contains(event.relatedTarget as Node | null)) this.onTouched();
   }
 
-  protected onFormReset(event: Event): void {
+  private onFormReset(event: Event): void {
     const radio = this.radios()[0]?.nativeElement;
-    if (!radio?.form || radio.form !== event.target) return;
+    const form = radio?.form;
+    if (!form || form !== event.target) return;
+    const revision = this.revision;
 
     const synchronize = () => {
-      if (event.defaultPrevented || this.destroyRef.destroyed) return;
+      if (
+        event.defaultPrevented ||
+        this.destroyRef.destroyed ||
+        this.radios()[0]?.nativeElement.form !== form
+      )
+        return;
+
+      // A newer edit or Angular form write takes precedence over native reset.
+      if (this.revision !== revision) {
+        this.syncCheckedRadios();
+        return;
+      }
 
       const directive = this.injector.get(NgControl, null, { self: true });
       if (!directive) this.writeValue(null);

@@ -48,6 +48,20 @@ describe('JpToolbar', () => {
     fixture.detectChanges();
   }
 
+  function inShadowRoot(check: (shadow: ShadowRoot) => void): void {
+    const parent = required(root.parentElement, 'fixture parent');
+    const host = document.createElement('div');
+    parent.append(host);
+    const shadow = host.attachShadow({ mode: 'open' });
+    shadow.append(root);
+    try {
+      check(shadow);
+    } finally {
+      parent.append(root);
+      host.remove();
+    }
+  }
+
   beforeEach(async () => {
     available = 0;
     disconnect.mockReset();
@@ -238,6 +252,47 @@ describe('JpToolbar', () => {
     fixture.componentRef.setInput('actions', actions);
     fixture.detectChanges();
     expect(visible().map((button) => button.tabIndex)).toEqual([0, -1, -1, -1]);
+  });
+
+  it('restores focus after actions move in and out of overflow in a shadow root', () => {
+    inShadowRoot((shadow) => {
+      resize(300);
+      visible()[2].focus();
+      resize(160);
+      const more = required(trigger(), 'More button');
+      expect(shadow.activeElement).toBe(more);
+
+      more.click();
+      fixture.detectChanges();
+      expect(shadow.activeElement).toBe(menuItems()[1]);
+      resize(300);
+      expect(shadow.activeElement).toBe(visible()[2]);
+    });
+  });
+
+  it('accepts pointer selection and restores Escape focus inside a shadow root', () => {
+    inShadowRoot((shadow) => {
+      resize(160);
+      const more = required(trigger(), 'More button');
+      more.click();
+      fixture.detectChanges();
+      const item = menuItems()[1];
+      item.dispatchEvent(
+        new MouseEvent('pointerdown', { bubbles: true, composed: true }),
+      );
+      fixture.detectChanges();
+      expect(menu().hidden).toBe(false);
+      item.click();
+      fixture.detectChanges();
+      expect(selection).toHaveBeenCalledWith('pin');
+
+      more.click();
+      fixture.detectChanges();
+      expect(shadow.activeElement).toBe(item);
+      key(item, 'Escape');
+      expect(menu().hidden).toBe(true);
+      expect(shadow.activeElement).toBe(more);
+    });
   });
 
   it('returns focus to More for native Tab navigation when leaving the menu', () => {

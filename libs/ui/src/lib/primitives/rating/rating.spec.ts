@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  signal,
+  ViewEncapsulation,
+} from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { JpRating } from './rating';
@@ -57,10 +62,15 @@ class ResetHost {
   });
 }
 
-async function mountResetHost() {
-  await TestBed.configureTestingModule({
+async function mountResetHost(shadow = false) {
+  TestBed.configureTestingModule({
     imports: [ResetHost],
-  }).compileComponents();
+  });
+  if (shadow)
+    TestBed.overrideComponent(ResetHost, {
+      set: { encapsulation: ViewEncapsulation.ShadowDom },
+    });
+  await TestBed.compileComponents();
   const fixture = TestBed.createComponent(ResetHost);
   fixture.detectChanges();
   return fixture;
@@ -152,6 +162,63 @@ describe('JpRating', () => {
       'standalone-score': '5',
     });
     expect(fixture.componentInstance.standalone.value).toBe(5);
+  });
+
+  it('synchronizes native and Angular reset inside a shadow root', async () => {
+    const fixture = await mountResetHost(true);
+    const root: ShadowRoot = fixture.nativeElement.shadowRoot;
+    const [form, groupForm] = Array.from(root.querySelectorAll('form'));
+    for (const rating of root.querySelectorAll('jp-rating')) {
+      rating.querySelectorAll('input')[4].click();
+    }
+    fixture.detectChanges();
+    expect(new FormData(form).get('native-score')).toBe('5');
+
+    form.addEventListener('reset', (event) => event.preventDefault(), {
+      once: true,
+    });
+    form.reset();
+    await fixture.whenStable();
+    expect(new FormData(form).get('native-score')).toBe('5');
+
+    form.reset();
+    groupForm.reset();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(Object.fromEntries(new FormData(form))).toEqual({
+      'standalone-score': '2',
+    });
+    expect(new FormData(groupForm).get('grouped-score')).toBe('3');
+    expect(fixture.componentInstance.standalone.value).toBe(2);
+    expect(
+      form.querySelector('jp-rating')?.querySelectorAll('.filled'),
+    ).toHaveLength(0);
+  });
+
+  it('keeps Angular writes and native edits made after a reset', async () => {
+    const fixture = await mountResetHost();
+    const root: HTMLElement = fixture.nativeElement;
+    const form = root.querySelector('form');
+    if (!form) throw new Error('Rating reset fixture form missing');
+    const native = form.querySelector('jp-rating');
+    if (!native) throw new Error('Native rating fixture missing');
+    const [first, , third] = native.querySelectorAll('input');
+    first.click();
+    fixture.detectChanges();
+
+    form.reset();
+    fixture.componentInstance.standalone.setValue(4);
+    third.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(Object.fromEntries(new FormData(form))).toEqual({
+      'native-score': '3',
+      'standalone-score': '4',
+    });
+    expect(fixture.componentInstance.standalone.value).toBe(4);
+    expect(native.querySelectorAll('.filled')).toHaveLength(3);
   });
 
   it('keeps writes, resets and guarded values in sync with the rendered selection', async () => {

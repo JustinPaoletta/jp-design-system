@@ -1,4 +1,5 @@
 import {
+  afterRenderEffect,
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
@@ -59,7 +60,6 @@ function digitsOnly(value: string): string {
     '[attr.id]': 'null',
     '[class.jp-input--sm]': 'size() === "sm"',
     '[class.jp-input--lg]': 'size() === "lg"',
-    '(document:reset)': 'onFormReset($event)',
   },
   providers: [
     {
@@ -101,6 +101,7 @@ export class JpVerificationCodeInput
     'jp-verification-code-input',
   );
   private readonly formDisabled = signal(false);
+  private editRevision = 0;
   private onChange: (value: string) => void = () => undefined;
   private onTouched: () => void = () => undefined;
   private validatorChanged: () => void = () => undefined;
@@ -134,9 +135,18 @@ export class JpVerificationCodeInput
       this.required();
       untracked(this.validatorChanged);
     });
+    afterRenderEffect((onCleanup) => {
+      const root = this.control()?.nativeElement.getRootNode();
+      if (!root) return;
+      // Native reset bubbles within the form's root and cannot cross Shadow DOM.
+      const reset = (event: Event) => this.onFormReset(event);
+      root.addEventListener('reset', reset, true);
+      onCleanup(() => root.removeEventListener('reset', reset, true));
+    });
   }
 
   writeValue(value: unknown): void {
+    this.editRevision++;
     this.value.set(typeof value === 'string' ? value : '');
   }
 
@@ -184,8 +194,9 @@ export class JpVerificationCodeInput
 
     const raw = control.value;
     const formatted = raw.replace(/[\s\u002d\u2010\u2011]/g, '');
-    const value =
-      digitsOnly(formatted) === formatted ? formatted : this.value();
+    const validEdit = digitsOnly(formatted) === formatted;
+    const value = validEdit ? formatted : this.value();
+    if (validEdit) this.editRevision++;
     if (raw !== value) {
       const { selectionStart, selectionEnd, selectionDirection } = control;
       control.value = value;
@@ -208,10 +219,11 @@ export class JpVerificationCodeInput
     this.onTouched();
   }
 
-  protected onFormReset(event: Event): void {
+  private onFormReset(event: Event): void {
     const input = this.control()?.nativeElement;
     const form = input?.form;
     if (!form || form !== event.target || event.defaultPrevented) return;
+    const revision = this.editRevision;
 
     const synchronize = () => {
       if (
@@ -222,19 +234,23 @@ export class JpVerificationCodeInput
         return;
 
       const directive = this.injector.get(NgControl, null, { self: true });
-      if (!directive) {
-        this.writeValue(input.value);
-        return;
+      if (revision === this.editRevision) {
+        if (!directive) {
+          this.writeValue(input.value);
+          return;
+        }
+
+        // Angular form directives reset registered controls at the form.
+        if (
+          directive instanceof FormControlDirective ||
+          (directive instanceof NgModel &&
+            (!directive.formDirective || directive.options?.standalone))
+        )
+          directive.control.reset();
       }
 
-      // Angular form directives reset registered controls at the form.
-      if (
-        directive instanceof FormControlDirective ||
-        (directive instanceof NgModel &&
-          (!directive.formDirective || directive.options?.standalone))
-      )
-        directive.control.reset();
-      input.value = this.value();
+      // Preserve newer writes and restore the native field after the reset.
+      if (input.value !== this.value()) input.value = this.value();
     };
 
     queueMicrotask(() => {

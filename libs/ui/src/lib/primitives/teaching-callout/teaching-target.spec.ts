@@ -120,6 +120,17 @@ describe('watchTeachingTarget', () => {
     expect(publish.mock.calls).toEqual([[anchor], [null]]);
   });
 
+  it('checks the final opacity of an ancestor when its transition ends', () => {
+    const publish = jest.fn();
+    stop = watchTeachingTarget(document, window, anchor.id, publish);
+    deliver(anchor, new DOMRect(30, 40, 50, 30));
+
+    container.style.opacity = '0';
+    container.dispatchEvent(new Event('transitionend', { bubbles: true }));
+
+    expect(publish.mock.calls).toEqual([[anchor], [null]]);
+  });
+
   it.each([
     'hidden',
     'inert',
