@@ -1,0 +1,16 @@
+{
+  "color": {
+    "accent": {
+      "soft": { "value": "{primitive.color.accent.cobalt.600}" },
+      "muted": { "value": "{primitive.color.accent.cobalt.700}" },
+      "solid": { "value": "{primitive.color.accent.cobalt.600}" },
+      "strong": { "value": "{primitive.color.accent.cobalt.700}" },
+      "contrast": { "value": "{primitive.color.neutral.0}" },
+      "focus": { "value": "{primitive.color.accent.cobalt.600}" }
+    },
+    "chart": {
+      "series-1": { "value": "{primitive.color.accent.cobalt.600}" },
+      "series-2": { "value": "{primitive.color.accent.neon.800}" }
+    }
+  }
+}

@@ -7,9 +7,9 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { injectGeneratedId } from '../shared/generated-id';
 import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { type JpChoiceOption } from '../shared/selection-types';
-let nextGroupId = 0;
 @Component({
   selector: 'jp-segmented-control',
   providers: [
@@ -35,7 +35,7 @@ export class JpSegmentedControl implements ControlValueAccessor {
   readonly hint = input('');
   readonly error = input('');
   readonly id = input('');
-  private readonly generatedId = `jp-segmented-${++nextGroupId}`;
+  private readonly generatedId = injectGeneratedId('jp-segmented');
   readonly resolvedId = computed(() => this.id() || this.generatedId);
   readonly describedBy = computed(
     () =>

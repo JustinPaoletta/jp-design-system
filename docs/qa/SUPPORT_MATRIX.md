@@ -159,5 +159,6 @@ the settled theme.
 Workflow, product-tool, hierarchy, scheduling, interaction, analytics and
 advanced-layout specs extend the original route/state table above. The
 [verification reference](VERIFICATION.md) links the current evidence and limits.
-Native picker dialogs, physical touch, screen readers and SSR remain outside the recorded evidence;
-forced-colors emulation now has the limited coverage described above.
+Native picker dialogs, physical touch and screen readers remain outside this evidence.
+See [Distribution](../DISTRIBUTION.md#server-rendering-and-hydration) for the SSR fixture.
+Forced-colors emulation has the coverage described above.

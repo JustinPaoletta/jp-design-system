@@ -1,8 +1,7 @@
 # Everyday workflow components
 
-Thirteen preview components and `JpAnnouncer` supply the workflow APIs described here.
+Import these preview APIs from `@jp-design-system/ui`.
 Showcase `/workflows` loads on demand and has a link from `/product-tools`.
-Import these APIs from `@jp-design-system/ui`.
 
 ## Commands and context actions
 
@@ -164,6 +163,109 @@ readonly time = new FormControl('09:00');
 <jp-date-range-picker label="Event dates" [formControl]="dates" min="2026-10-01" max="2026-10-31" required /> <jp-time-picker label="Start time" [formControl]="time" min="09:00" max="17:00" [step]="900" />
 ```
 
+## Colors
+
+`JpColorPicker` uses the `jp-color-picker` selector.
+It accepts opaque sRGB colors in `#RRGGBB` format, with six hexadecimal digits after the number sign.
+Its Angular form value is `string | null`.
+Apply writes a changed color in uppercase, or `null` for an empty optional field.
+
+| Input                  | Behavior                                                                                                    |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `label`                | Required. Names the visible field and its popup.                                                            |
+| `id`                   | Gives the trigger an explicit ID. The component generates an ID when this input is empty.                   |
+| `name`                 | Includes a valid applied color in native form data. Empty and disabled values are omitted.                  |
+| `hint`, `error`        | Show instructions or an error below the trigger. An error takes precedence.                                 |
+| `required`             | An empty form value gives a `required` error. Defaults to false.                                            |
+| `disabled`, `readonly` | Prevent edits and close the popup. Defaults to false. A read-only field still gives its value in form data. |
+| `presets`              | A list of `JpColorPreset` objects with `label` and `value`. Defaults to an empty list.                      |
+| `labels`               | Optional `Partial<JpColorPickerLabels>` overrides for built-in English text.                                |
+
+Preset labels must contain text. Preset values must use six hexadecimal digits.
+For duplicate colors, the first valid preset label is used.
+The component shows the preset labels and a check mark for the selected preset.
+
+Open the popup to enter a hex value, choose a preset, or adjust hue, saturation, and lightness.
+Hue ranges from 0 to 359 degrees. Saturation and lightness range from 0 to 100 percent.
+Hex entry accepts upper or lower case and ignores leading and trailing space.
+A hex value with the wrong format disables Apply and shows an error at the text field.
+An invalid value supplied by the application gives an Angular `colorHex` error.
+
+The hex field, presets and sliders change the draft in the popup.
+Apply updates the form value. It does not submit the form.
+Cancel, Escape and interaction outside the field discard the draft.
+A form reset or a new value supplied by the application also discards the draft.
+The reopened popup starts with the applied value.
+
+| Action                              | Result                                             |
+| ----------------------------------- | -------------------------------------------------- |
+| Enter or Space on the trigger       | The popup opens and focus moves to the hex field.  |
+| Tab or Shift+Tab                    | Focus moves between controls or leaves the field.  |
+| Arrow keys, Home or End on a slider | The slider changes its draft value.                |
+| Apply, Cancel or Escape             | The popup closes and focus returns to the trigger. |
+
+Use the hex field for exact values.
+The picker exchanges opaque sRGB colors only.
+Physical touch and assistive-technology inspections remain open.
+
+```ts
+readonly color = new FormControl<string | null>('#C69A54');
+readonly presets: readonly JpColorPreset[] = [
+  { label: 'Infield gold', value: '#C69A54' },
+  { label: 'Dugout blue', value: '#164BA0' },
+];
+```
+
+```html
+<jp-color-picker label="Jersey color" name="jerseyColor" [formControl]="color" [presets]="presets" />
+```
+
+## Verification code entry
+
+Use `JpVerificationCodeInput` for a code of four to eight digits.
+The field accepts digits `0` through `9`.
+The Angular form value is a string and keeps leading zeros.
+The application verifies the code and controls submission.
+
+| Input                  | Default or behavior                                               |
+| ---------------------- | ----------------------------------------------------------------- |
+| `length`               | `6`. An invalid setting uses `6`.                                 |
+| `label`, `ariaLabel`   | Give the field an accessible name with `label` or `ariaLabel`.    |
+| `hint`, `error`        | `error` replaces the hint and sets `aria-invalid`.                |
+| `ariaDescribedBy`      | Adds external description IDs.                                    |
+| `id`, `name`           | Set the native field ID and form name. The field generates an ID. |
+| `required`, `invalid`  | Both default to `false`.                                          |
+| `disabled`, `readonly` | Both default to `false`.                                          |
+| `size`                 | `md`. Accepts `sm`, `md` and `lg`.                                |
+
+The native text field uses `inputmode="numeric"` and `autocomplete="one-time-code"`.
+Tab moves through the field once.
+The field keeps digit order from left to right in right-to-left layouts.
+The field removes spaces and hyphens from a paste.
+If an edit contains other characters, the field keeps the previous value.
+The field keeps extra digits so the user can correct the length.
+
+An optional empty value is valid.
+A required empty value gives the Angular error `required`.
+A value with too few or too many digits gives `verificationCodeLength` with `requiredLength` and `actualLength`.
+A form value with a different format gives `verificationCodeFormat`.
+Changes to `required` or `length` request Angular validation again.
+
+`completed` emits the string when a user edit changes the value to a code of the configured length.
+Programmatic writes and resets update the field value quietly.
+A native form reset restores the default value of a plain field.
+If the field uses an Angular form control, a form reset applies that control's reset value.
+Supply `name` to include the value in native `FormData`.
+Browser support determines whether the device offers a code suggestion.
+
+```ts
+readonly code = new FormControl('', { nonNullable: true });
+```
+
+```html
+<jp-verification-code-input label="Verification code" hint="Enter the code from the message." name="code" [formControl]="code" required />
+```
+
 ## File selection and upload queue
 
 `JpFileUpload` must have a label and accepts `items: JpUploadItem[]`.
@@ -247,6 +349,40 @@ It accepts alternatives as `JpMenuAction[]` and emits `actionSelected` for their
 The separate menu trigger uses the existing dropdown behavior, including disabled actions, Escape and focus restoration.
 Without alternatives, the menu trigger is disabled.
 
+## Toolbar
+
+`JpToolbar` groups horizontal actions in `jp-toolbar`.
+It gives the toolbar one Tab stop when an enabled control is available.
+See the [Toolbar stories](../libs/ui/src/lib/primitives/toolbar/toolbar.stories.ts).
+
+| Input or output  | Type                         | Use                                                            |
+| ---------------- | ---------------------------- | -------------------------------------------------------------- |
+| `label`          | string                       | Required accessible name for the toolbar.                      |
+| `actions`        | `readonly JpToolbarAction[]` | Ordered actions. The default is an empty array.                |
+| `moreLabel`      | string                       | Label for the control and menu. The default is `More actions`. |
+| `actionSelected` | string                       | The ID of the enabled action that the user selects.            |
+
+Give each action a unique, stable `id` and a `label`.
+Use `icon` for an optional `JpIconName`.
+Set `disabled` to prevent selection of an action.
+Set `pressed` to `true` or `false` to make an action a toggle.
+Update `pressed` in the application when the user changes the toggle.
+
+The toolbar keeps the order of its actions.
+When space is limited, the last actions move into `More actions`.
+On the server, all actions can wrap to more than one line.
+The browser measures the toolbar before it moves actions into the menu.
+
+Use Left Arrow and Right Arrow to move between enabled controls.
+The arrows follow the displayed order in left-to-right and right-to-left layouts.
+Use Home and End to move to the first and last controls.
+When focus is in `More actions`, use Up Arrow and Down Arrow to move between actions.
+Escape closes the menu and returns focus to `More actions`.
+Tab and Shift+Tab close the menu and move focus out of the toolbar.
+
+When a focused action moves into the menu, focus moves to `More actions`.
+When an action with menu focus moves back to the toolbar, that action receives focus.
+
 ## Inline editing and announcements
 
 `JpInlineEdit` has a controlled string `value`/`valueChange`.
@@ -292,6 +428,56 @@ The target must exist and be focusable or accept tabindex.
 
 Showcase includes a component example.
 In an application shell, place the link at the start of the page before navigation.
+
+## Onboarding
+
+`JpTeachingCallout` displays a named panel next to an element on the current page.
+Project the callout text and actions into the component.
+The application controls the `open` value.
+
+| Input or output | Type                  | Default or behavior                                                          |
+| --------------- | --------------------- | ---------------------------------------------------------------------------- |
+| `open`          | `boolean`             | `false`                                                                      |
+| `targetId`      | `string`              | Required. Supply the exact HTML element ID without `#`.                      |
+| `title`         | `string`              | Required. Names the panel.                                                   |
+| `opener`        | `HTMLElement \| null` | Captures the focused element at open when the input is `null`.               |
+| `dismissLabel`  | `string`              | `JP_MESSAGES.onboarding.dismiss`                                             |
+| `visitId`       | `string \| undefined` | Uses `targetId` when omitted. Supply a different value to start a new visit. |
+| `openChange`    | `boolean`             | Emits `false` when the user dismisses the panel.                             |
+
+Use a unique ID for each target.
+The callout uses `JpDialog` when the target is missing, hidden, offscreen or has a duplicate ID.
+If a visible target becomes unavailable, the current step moves to the modal.
+The modal stays open until the user leaves the visit or the application closes the callout.
+The component checks target visibility again for each new visit.
+
+Focus starts at the anchored panel heading. Tab can move to other controls on the page.
+In the modal, focus starts at Dismiss and Tab stays inside.
+Escape dismisses the topmost registered overlay.
+When the callout closes, focus returns to the opener if it is still available.
+Set `opener` when application code starts the tour or when a pointer click leaves focus elsewhere.
+
+`JpOnboardingTour` uses the callout for a sequence of steps on the same page.
+Supply `steps` as an array of `JpOnboardingStep` values.
+Each step has a stable, unique `id`, a `targetId`, a `title` and an optional `description`.
+The application owns start, resume and persistence through `activeStepId`.
+
+```html
+<button #starter type="button" (click)="activeStepId = 'lineup'">Start tour</button>
+<h2 id="lineup-target">Starting lineup</h2>
+<jp-onboarding-tour [steps]="steps" [opener]="starter" [(activeStepId)]="activeStepId" (tourEnded)="recordOutcome($event)" />
+```
+
+The tour stays closed when `activeStepId` is `null` or unknown, or when step IDs are empty or repeated.
+Previous and Next emit the adjacent ID through `activeStepIdChange`.
+Finish, Skip tour and Dismiss request a `null` active step.
+They emit `tourEnded` with `{ stepId, reason }` and the reason `finished`, `skipped` or `dismissed`.
+An application input change closes the tour without a `tourEnded` event.
+The optional `opener` takes the same value as on `JpTeachingCallout`.
+
+Translate tour action labels and the progress sentence with `JP_MESSAGES.onboarding`.
+Supply translated titles and descriptions in `steps`.
+Server rendering keeps the initial callout shell hidden. The browser measures the target after the initial render.
 
 All these APIs remain preview.
 See [verification and inspection limits](qa/VERIFICATION.md) for browser, assistive-technology, SSR and hydration support.

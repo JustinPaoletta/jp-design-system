@@ -15,6 +15,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { injectGeneratedId } from '../shared/generated-id';
 import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { JP_MESSAGES } from '../../i18n';
 import { JpChip } from '../chip/chip';
@@ -25,7 +26,6 @@ import {
   positionOverlay,
   registerOverlay,
 } from '../shared/overlay-manager';
-let nextMultiId = 0;
 @Component({
   selector: 'jp-multi-select',
   providers: [
@@ -54,7 +54,7 @@ export class JpMultiSelect implements ControlValueAccessor {
   private readonly field = viewChild<ElementRef<HTMLElement>>('field');
   private overlayCleanup?: () => void;
   private readonly cvaDisabled = signal(false);
-  private readonly generatedId = `jp-multi-select-${++nextMultiId}`;
+  private readonly generatedId = injectGeneratedId('jp-multi-select');
   private onChange: (values: readonly string[]) => void = () => undefined;
   private onTouched: () => void = () => undefined;
   readonly options = input.required<readonly JpChoiceOption[]>();

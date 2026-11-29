@@ -7,8 +7,9 @@ application state and component compositions outside Storybook.
 npm exec -- nx run showcase:serve
 ```
 
-Open http://localhost:4200 (`/` redirects to `/assistant`). Theme controls
-set `data-jp-accent` and `data-jp-density` on `<html>`.
+Open http://localhost:4200 (`/` redirects to `/assistant`).
+On `/controls`, open Preview settings to switch the document theme.
+Use `data-jp-accent` and `data-jp-density` on `<html>` to change the accent and density.
 
 | Routes                                                                             | Demonstrations                                                                                                   |
 | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |

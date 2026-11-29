@@ -1,31 +1,32 @@
-@if (open()) {
 <dialog
   #panel
   class="jp-dialog__panel"
   [class.jp-dialog__panel--start]="placement() === 'start'"
   [class.jp-dialog__panel--end]="placement() === 'end'"
   [class.jp-dialog__panel--bottom]="placement() === 'bottom'"
-  role="dialog"
-  aria-modal="true"
+  [attr.role]="open() ? 'dialog' : null"
+  [attr.aria-modal]="open() ? 'true' : null"
   [attr.aria-labelledby]="titleId"
-  [jpFocusTrap]="true"
+  [attr.inert]="open() ? null : ''"
+  [jpFocusTrap]="open()"
   (pointerdown)="onBackdropPointer($event)"
   (cancel)="onNativeCancel($event)"
 >
-  <div class="jp-dialog__header">
-    <h2 class="jp-dialog__title" [id]="titleId">{{ title() }}</h2>
-    <button
-      type="button"
-      class="jp-dialog__close"
-      [attr.aria-label]="closeLabel()"
-      (click)="close()"
-    >
-      <jp-icon name="close" size="sm" />
-    </button>
-  </div>
-  <div class="jp-dialog__body">
-    <ng-content />
-  </div>
-  <ng-content select="[jpDialogActions]" />
+  <fieldset class="jp-dialog__fields" [disabled]="!open()">
+    <div class="jp-dialog__header">
+      <h2 class="jp-dialog__title" [id]="titleId">{{ title() }}</h2>
+      <button
+        type="button"
+        class="jp-dialog__close"
+        [attr.aria-label]="closeLabel()"
+        (click)="close()"
+      >
+        <jp-icon name="close" size="sm" />
+      </button>
+    </div>
+    <div class="jp-dialog__body">
+      <ng-content />
+    </div>
+    <ng-content select="[jpDialogActions]" />
+  </fieldset>
 </dialog>
-}

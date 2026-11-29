@@ -9,6 +9,7 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { injectGeneratedId } from '../shared/generated-id';
 import {
   FormsModule,
   type AbstractControl,
@@ -22,7 +23,6 @@ import { JP_MESSAGES } from '../../i18n';
 import { JpDatePicker } from '../date-picker/date-picker';
 import { dateErrors } from '../shared/temporal-value';
 export type JpDateRangeValue = readonly [string, string];
-let nextRange = 0;
 @Component({
   selector: 'jp-date-range-picker',
   imports: [FormsModule, JpDatePicker],
@@ -45,7 +45,7 @@ let nextRange = 0;
 })
 export class JpDateRangePicker implements ControlValueAccessor, Validator {
   private readonly messages = inject(JP_MESSAGES);
-  private readonly generatedId = 'jp-date-range-' + ++nextRange;
+  private readonly generatedId = injectGeneratedId('jp-date-range');
   readonly label = input.required<string>();
   readonly id = input('');
   readonly startLabel = input(this.messages.dates.start);

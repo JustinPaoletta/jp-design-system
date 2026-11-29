@@ -8,6 +8,7 @@ import {
   numberAttribute,
   signal,
 } from '@angular/core';
+import { injectGeneratedId } from '../shared/generated-id';
 import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import {
   type JpControlSize,
@@ -17,8 +18,6 @@ import {
   controlSizeToCssVar,
   createStringUnionTransform,
 } from '../shared/token-maps';
-
-let nextTextareaId = 0;
 
 @Component({
   selector: 'jp-textarea',
@@ -42,7 +41,7 @@ let nextTextareaId = 0;
   },
 })
 export class JpTextarea implements ControlValueAccessor {
-  private readonly generatedId = `jp-textarea-${++nextTextareaId}`;
+  private readonly generatedId = injectGeneratedId('jp-textarea');
   private readonly cvaDisabled = signal(false);
   private onChange: (value: string) => void = () => undefined;
   private onTouched: () => void = () => undefined;

@@ -10,6 +10,7 @@ import {
   input,
   output,
 } from '@angular/core';
+import { injectGeneratedId } from '../shared/generated-id';
 
 import {
   claimOverlayEvent,
@@ -70,7 +71,7 @@ export class JpPopover {
   readonly open = input(false, { transform: booleanAttribute });
   readonly openChange = output<boolean>();
 
-  readonly contentId = `jp-popover-${Math.random().toString(36).slice(2, 9)}`;
+  readonly contentId = injectGeneratedId('jp-popover');
 
   constructor() {
     this.destroyRef.onDestroy(() => this.overlayCleanup?.());

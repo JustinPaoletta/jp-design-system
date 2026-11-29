@@ -1,0 +1,11 @@
+@use '../input/input' with (
+  $with-text-actions: false
+);
+
+:host {
+  min-inline-size: 0;
+}
+
+.jp-input__control {
+  font-variant-numeric: tabular-nums;
+}

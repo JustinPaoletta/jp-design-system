@@ -50,14 +50,14 @@ a break. Adding a new export is not a break.
 ### Tokens
 
 The styling contract is the semantic custom properties documented in
-`libs/tokens/README.md`, switched with `data-jp-accent` (`gold` | `neon` | `cobalt`) and
-`data-jp-density` (`default` | `compact`).
+`libs/tokens/README.md`. Use `data-jp-theme` (`dark` | `light`) on `<html>`.
+Use `data-jp-accent` (`gold` | `neon` | `cobalt`) and `data-jp-density` (`default` | `compact`)
+on the applicable container.
 
 Breaking:
 
 - Remove or rename a documented semantic custom property.
-- Change `data-jp-accent` or `data-jp-density` accepted values, or the default
-  accent (`gold`) or density (`default`).
+- Change an accepted value or default for theme, accent or density.
 - Change the meaning of a semantic group: success, warning, error, and info
   must stay distinct from accent (principle 9). Heading levels must keep
   one token per `h1`–`h6`.
@@ -83,7 +83,7 @@ These style changes are still breaks:
   tone, size, elevation, placement).
 - Focus indicator, selected state, or invalid state disappears, or becomes
   color-only.
-- Contrast drops below WCAG AA on the dark theme.
+- Contrast drops below WCAG AA on a supported theme.
 - The shell breakpoint, assistant dock, or table overflow model changes without
   a docs update and a major or pre-1.0 minor bump.
 

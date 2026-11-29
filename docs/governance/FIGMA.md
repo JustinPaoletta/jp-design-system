@@ -36,13 +36,12 @@ Use these until a designer owner exists:
 | Component API, states, keyboard | [PRIMITIVES.md](../PRIMITIVES.md) and Storybook (`npm exec -- nx run ui:storybook`, http://localhost:4400) |
 | What is safe to depend on       | [MATURITY.md](./MATURITY.md)                                                                               |
 | Visual rules                    | [DESIGN_PRINCIPLES.md](../DESIGN_PRINCIPLES.md)                                                            |
-| Tokens, accent, density         | `libs/tokens/README.md`, `tokens.css`, `data-jp-accent`, `data-jp-density`                                 |
+| Tokens                          | `libs/tokens/README.md`, `tokens.css`, `data-jp-theme`, `data-jp-accent`, `data-jp-density`                |
 | Product compositions            | [Recipes](../consumers/RECIPES.md) and the composition stories                                             |
 | Click-through checks            | [MANUAL_QA.md](../../MANUAL_QA.md)                                                                         |
 
-Accent values in code: `gold` (default), `neon` and `cobalt`. Density: `default` and
-`compact`. The theme is dark-first. The Storybook light stage is a mat behind
-the page, not a light component theme.
+The default appearance uses `dark`, `gold` and `default` density.
+Each accent and density also works with `light`.
 
 ---
 
@@ -56,8 +55,7 @@ assigned, the kit has to match the implementation that already exists:
 - Variables for semantic tokens only: color, space, type, radius, elevation,
   motion, and z-index. Primitive palettes stay source data, matching the lint
   rule that `libs/ui` does not use them directly.
-- Modes for accent (`gold`, `neon`, `cobalt`) and density (`default`, `compact`). No
-  light mode until code has one.
+- Modes for theme (`dark`, `light`), accent (`gold`, `neon`, `cobalt`) and density (`default`, `compact`).
 - Component names that match selectors (`jp-button`, `jp-dialog`, `jp-app-shell`).
 - Properties that match public inputs and documented defaults.
 - States that the stories already show: default, disabled, invalid, loading,

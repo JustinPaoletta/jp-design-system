@@ -11,65 +11,57 @@ const normalizePath = (value) => value.split(path.sep).join('/');
 const fromFile = (needle) => (token) =>
   normalizePath(token.filePath ?? '').endsWith(needle);
 
+const primitives = `${TOKEN_ROOT}/primitives/**/*.json`;
+const lightRoot = 'html[data-jp-theme="light"]';
+
+function accentVariant(family, light = false) {
+  const name = light ? `accent.light.${family}` : `accent.${family}`;
+  const accent = `[data-jp-accent="${family}"]`;
+  let selector = family === 'gold' ? `:root, ${accent}` : accent;
+  if (light) {
+    const root = family === 'gold' ? lightRoot : `${lightRoot}${accent}`;
+    selector = `${root},\n${lightRoot} ${accent}`;
+  }
+  return {
+    source: [primitives, `${TOKEN_ROOT}/semantic/${name}.json`],
+    transformGroup: 'css',
+    destination: `${name.replaceAll('.', '-')}.css`,
+    format: 'css/variables',
+    options: { selector },
+    filter: fromFile(`/semantic/${name}.json`),
+  };
+}
+
 const variants = {
   base: {
-    source: [
-      `${TOKEN_ROOT}/primitives/**/*.json`,
-      `${TOKEN_ROOT}/semantic/base.json`,
-    ],
+    source: [primitives, `${TOKEN_ROOT}/semantic/base.json`],
     transformGroup: 'css',
     destination: 'base.css',
     format: 'css/variables',
     options: {
       selector: ':root',
-      // Emit var() references so accent-derived semantic tokens (focus ring,
-      // nav indicator, primary button, etc.) follow [data-jp-accent] swaps at
-      // runtime instead of baking in the neon values.
+      // Retain references so aliases use the active values in their scope.
       outputReferences: true,
     },
   },
-  accentGold: {
-    source: [
-      `${TOKEN_ROOT}/primitives/**/*.json`,
-      `${TOKEN_ROOT}/semantic/accent.gold.json`,
-    ],
+  accentGold: accentVariant('gold'),
+  accentNeon: accentVariant('neon'),
+  accentCobalt: accentVariant('cobalt'),
+  themeLight: {
+    include: [primitives, `${TOKEN_ROOT}/semantic/base.json`],
+    source: [`${TOKEN_ROOT}/semantic/theme.light.json`],
     transformGroup: 'css',
-    destination: 'accent-gold.css',
+    destination: 'theme-light.css',
     format: 'css/variables',
-    options: {
-      selector: ':root, [data-jp-accent="gold"]',
-    },
-    filter: fromFile('/semantic/accent.gold.json'),
+    options: { selector: lightRoot },
+    filter: fromFile('/semantic/theme.light.json'),
   },
-  accentNeon: {
-    source: [
-      `${TOKEN_ROOT}/primitives/**/*.json`,
-      `${TOKEN_ROOT}/semantic/accent.neon.json`,
-    ],
-    transformGroup: 'css',
-    destination: 'accent-neon.css',
-    format: 'css/variables',
-    options: {
-      selector: '[data-jp-accent="neon"]',
-    },
-    filter: fromFile('/semantic/accent.neon.json'),
-  },
-  accentCobalt: {
-    source: [
-      `${TOKEN_ROOT}/primitives/**/*.json`,
-      `${TOKEN_ROOT}/semantic/accent.cobalt.json`,
-    ],
-    transformGroup: 'css',
-    destination: 'accent-cobalt.css',
-    format: 'css/variables',
-    options: {
-      selector: '[data-jp-accent="cobalt"]',
-    },
-    filter: fromFile('/semantic/accent.cobalt.json'),
-  },
+  accentLightGold: accentVariant('gold', true),
+  accentLightNeon: accentVariant('neon', true),
+  accentLightCobalt: accentVariant('cobalt', true),
   compact: {
     source: [
-      `${TOKEN_ROOT}/primitives/**/*.json`,
+      primitives,
       `${TOKEN_ROOT}/semantic/base.json`,
       `${TOKEN_ROOT}/modes/density.compact.json`,
     ],
@@ -92,6 +84,7 @@ if (!selected) {
 }
 
 export default {
+  include: selected.include,
   source: selected.source,
   platforms: {
     jp: {

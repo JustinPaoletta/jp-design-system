@@ -9,6 +9,28 @@ function setup(alt = 'Workspace diagram') {
   return fixture;
 }
 describe('JpMedia', () => {
+  it.each([
+    [32, 'loaded'],
+    [0, 'failed'],
+  ] as const)(
+    'recovers a completed image with width %s without another event',
+    (naturalWidth, phase) => {
+      const complete = jest
+        .spyOn(HTMLImageElement.prototype, 'complete', 'get')
+        .mockReturnValue(true);
+      const width = jest
+        .spyOn(HTMLImageElement.prototype, 'naturalWidth', 'get')
+        .mockReturnValue(naturalWidth);
+      try {
+        const fixture = setup();
+        expect(fixture.componentInstance.phase()).toBe(phase);
+      } finally {
+        complete.mockRestore();
+        width.mockRestore();
+      }
+    },
+  );
+
   it('renders native responsive image attributes, captions and loading state', () => {
     const fixture = setup();
     const root = fixture.nativeElement as HTMLElement;
