@@ -1,0 +1,7 @@
+[
+  {
+    "name": "JpVerificationCodeInput",
+    "selector": "jp-ssr-verification-code input[name='testCode']",
+    "attribute": { "name": "autocomplete", "value": "one-time-code" }
+  }
+]

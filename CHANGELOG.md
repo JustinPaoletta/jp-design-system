@@ -7,12 +7,20 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+- Add preview rating input and fractional rating display components.
+
 - Add an opt-in light theme for all accents and densities. Add theme controls to Storybook and Showcase.
 - Add a preview toolbar with keyboard navigation and a menu for actions that exceed the available width.
+- Add the preview formatted number field with localized decimal, currency, and percent entry. Preserve exact values in Angular forms and native form data.
 - Update Storybook, Nx and Angular CLI to correct development dependency vulnerabilities.
 - Apply a scoped Vite patch. Reject development dependency advisories in the required CI audit.
 - Add 30 original `JpIcon` glyphs and a Storybook catalog. Mirror start and end glyphs in right-to-left layouts.
 - Add Angular server rendering and hydration checks for the installed UI and token packages.
+- Add the preview `JpColorPicker` form control with named presets, hex input, and hue, saturation and lightness sliders.
+- Add preview `JpVerificationCodeInput` for numeric codes with Angular forms, native autocomplete and formatted paste.
+- Add `JpTeachingCallout` and `JpOnboardingTour`. Use a modal dialog when a step target is unavailable.
+- Add stacked bars, doughnut charts and scatter charts. Include native data tables and keep Chart.js loading in the browser.
+- Add optional Angular CDK harnesses through the preview `@jp-design-system/ui/testing` entry point.
 
 ## [0.1.0-rc.1] - 2026-10-25
 

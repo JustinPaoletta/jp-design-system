@@ -455,6 +455,18 @@
       "series-4": {
         "value": "{color.text.muted}"
       },
+      "series-5": {
+        "value": "{color.state.success.border}"
+      },
+      "series-6": {
+        "value": "{color.state.error.border}"
+      },
+      "series-7": {
+        "value": "#c6a8e2"
+      },
+      "series-8": {
+        "value": "#e39464"
+      },
       "axis": {
         "value": "{color.text.secondary}"
       },

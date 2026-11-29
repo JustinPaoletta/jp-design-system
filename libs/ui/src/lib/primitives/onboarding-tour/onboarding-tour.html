@@ -1,0 +1,33 @@
+<jp-teaching-callout
+  [open]="!!step()"
+  [targetId]="step()?.targetId ?? ''"
+  [title]="step()?.title ?? ''"
+  [visitId]="step()?.id"
+  [opener]="opener()"
+  (openChange)="end('dismissed')"
+>
+  @if (step(); as current) {
+  <p class="jp-onboarding-tour__progress" aria-live="polite">
+    {{ progress() }}
+  </p>
+  @if (current.description; as description) {
+  <p class="jp-onboarding-tour__description">{{ description }}</p>
+  }
+  <div class="jp-onboarding-tour__actions">
+    <jp-button size="sm" variant="ghost" (click)="end('skipped')"
+      >{{ messages.skip }}</jp-button
+    >
+    @if (index() > 0) {
+    <jp-button size="sm" variant="secondary" (click)="move(-1)"
+      >{{ messages.previous }}</jp-button
+    >
+    } @if (hasNext()) {
+    <jp-button size="sm" (click)="move(1)">{{ messages.next }}</jp-button>
+    } @else {
+    <jp-button size="sm" (click)="end('finished')"
+      >{{ messages.finish }}</jp-button
+    >
+    }
+  </div>
+  }
+</jp-teaching-callout>

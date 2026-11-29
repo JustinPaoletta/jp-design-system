@@ -121,6 +121,41 @@ describe('native overlay lifecycle and viewport placement', () => {
     globalThis.ResizeObserver = originalObserver;
   });
 
+  it('tracks an anchor that moves without resizing', () => {
+    const originalObserver = window.IntersectionObserver;
+    const observers: {
+      notify: IntersectionObserverCallback;
+      disconnect: jest.Mock;
+    }[] = [];
+    window.IntersectionObserver = jest.fn().mockImplementation((notify) => {
+      const disconnect = jest.fn();
+      observers.push({ notify, disconnect });
+      return { disconnect, observe: jest.fn() };
+    });
+    const { panel, anchor, remove } = elements();
+    jest
+      .mocked(anchor.getBoundingClientRect)
+      .mockReturnValue(new DOMRect(120, 120, 20, 20));
+    const cleanup = positionOverlay(panel, anchor, 'bottom', [], true);
+    try {
+      expect(panel.style.top).toBe('144px');
+      jest
+        .mocked(anchor.getBoundingClientRect)
+        .mockReturnValue(new DOMRect(120, 180, 20, 20));
+      observers[0].notify(
+        [{ intersectionRatio: 0 } as IntersectionObserverEntry],
+        {} as IntersectionObserver,
+      );
+      expect(panel.style.top).toBe('204px');
+      expect(observers[0].disconnect).toHaveBeenCalled();
+    } finally {
+      cleanup();
+      remove();
+      window.IntersectionObserver = originalObserver;
+    }
+    expect(observers[1].disconnect).toHaveBeenCalled();
+  });
+
   function elements() {
     const panel = document.createElement('div'),
       anchor = document.createElement('button');
