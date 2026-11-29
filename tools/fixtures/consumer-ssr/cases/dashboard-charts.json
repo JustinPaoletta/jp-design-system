@@ -1,0 +1,12 @@
+[
+  {
+    "name": "JpDoughnutChart",
+    "selector": "jp-ssr-dashboard-charts jp-doughnut-chart tbody tr:last-child th",
+    "text": "Splitter"
+  },
+  {
+    "name": "JpScatterChart",
+    "selector": "jp-ssr-dashboard-charts jp-scatter-chart tbody tr:last-child td:last-child",
+    "text": "-3.5"
+  }
+]

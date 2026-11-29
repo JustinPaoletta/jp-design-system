@@ -1,26 +1,28 @@
 import {
-  afterNextRender,
-  afterRenderEffect,
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   computed,
-  DestroyRef,
   ElementRef,
   inject,
   input,
   model,
   output,
-  signal,
   viewChild,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import type { Chart, ChartConfiguration } from 'chart.js';
+import type { ChartConfiguration } from 'chart.js';
 import { JP_MESSAGES } from '../../i18n';
 import { JpButton } from '../button/button';
 import { JpSelect } from '../select/select';
 import { JpIcon } from '../icon/icon';
+import { createChartFormatter } from './chart-data';
+import {
+  CHART_POINT_STYLES,
+  injectChartPlot,
+  type ChartColor,
+} from './chart-plot';
 export interface JpChartSeries {
   id: string;
   label: string;
@@ -36,14 +38,13 @@ export interface JpChartSeries {
 })
 export class JpChart {
   readonly messages = inject(JP_MESSAGES).chart;
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private readonly destroyRef = inject(DestroyRef);
   readonly canvas = viewChild<ElementRef<HTMLCanvasElement>>('canvas');
   readonly id = input.required<string>();
   readonly label = input.required<string>();
   readonly description = input('');
   readonly controlsCollapsed = input(false, { transform: booleanAttribute });
   readonly type = input<'bar' | 'line'>('bar');
+  readonly stacked = input(false, { transform: booleanAttribute });
   readonly labels = input<readonly string[]>([]);
   readonly categoryOptions = computed(() =>
     this.labels().map((label, index) => ({ value: String(index), label })),
@@ -58,12 +59,12 @@ export class JpChart {
   readonly retry = output<void>();
   readonly hiddenSeries = model<readonly string[]>([]);
   readonly activeIndex = model(0);
-  readonly engineError = signal(false);
-  readonly rendered = signal(false);
-  readonly forcedColors = signal(false);
-  private readonly themeRevision = signal(0);
-  private generation = 0;
-  private chart: Chart<'bar' | 'line'> | null = null;
+  private readonly plot = injectChartPlot(this.canvas, (color) =>
+    this.configure(color),
+  );
+  readonly engineError = this.plot.engineError;
+  readonly rendered = this.plot.rendered;
+  readonly forcedColors = this.plot.forcedColors;
   readonly invalid = computed(() => {
     const labels = this.labels(),
       series = this.series();
@@ -83,13 +84,9 @@ export class JpChart {
       )
     );
   });
-  readonly formatter = computed(() => {
-    try {
-      return new Intl.NumberFormat(this.locale(), this.formatOptions());
-    } catch {
-      return new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
-    }
-  });
+  readonly formatter = computed(() =>
+    createChartFormatter(this.locale(), this.formatOptions()),
+  );
   readonly visible = computed(() =>
     this.series().filter((s) => !this.hiddenSeries().includes(s.id)),
   );
@@ -104,154 +101,77 @@ export class JpChart {
       ),
     ),
   );
-  constructor() {
-    afterNextRender(() => {
-      const win = this.host.nativeElement.ownerDocument.defaultView;
-      if (!win) return;
-      const observer = new win.MutationObserver(() =>
-        this.themeRevision.update((n) => n + 1),
-      );
-      for (
-        let element: HTMLElement | null = this.host.nativeElement;
-        element;
-        element = element.parentElement
-      )
-        observer.observe(element, {
-          attributes: true,
-          attributeFilter: [
-            'data-jp-theme',
-            'data-jp-accent',
-            'data-jp-density',
-            'dir',
-            'class',
-            'style',
-          ],
-        });
-      const forced = win.matchMedia?.('(forced-colors: active)');
-      const update = () => {
-        this.forcedColors.set(forced?.matches ?? false);
-        this.themeRevision.update((n) => n + 1);
-      };
-      update();
-      forced?.addEventListener('change', update);
-      this.destroyRef.onDestroy(() => {
-        observer.disconnect();
-        forced?.removeEventListener('change', update);
-        this.chart?.destroy();
-        this.generation++;
-      });
-    });
-    afterRenderEffect(() => {
-      this.themeRevision();
-      const canvas = this.canvas()?.nativeElement;
-      const labels = [...this.labels()],
-        series = this.visible(),
-        type = this.type(),
-        formatter = this.formatter();
-      const inactive =
-        !!this.error() || this.invalid() || !labels.length || !series.length;
-      const generation = ++this.generation;
-      this.chart?.destroy();
-      this.chart = null;
-      this.rendered.set(false);
-      if (canvas && !inactive) {
-        this.engineError.set(false);
-        void import('chart.js')
-          .then((engine) => {
-            if (generation !== this.generation || this.destroyRef.destroyed)
-              return;
-            engine.Chart.register(
-              engine.BarController,
-              engine.LineController,
-              engine.BarElement,
-              engine.LineElement,
-              engine.PointElement,
-              engine.CategoryScale,
-              engine.LinearScale,
-              engine.Tooltip,
-              engine.Filler,
-            );
-            const style =
-              this.host.nativeElement.ownerDocument.defaultView?.getComputedStyle(
-                this.host.nativeElement,
-              );
-            const color = (name: string) =>
-              style?.getPropertyValue('--jp-color-chart-' + name).trim() ||
-              'currentColor';
-            const allSeries = this.series();
-            const config: ChartConfiguration<'bar' | 'line'> = {
-              type,
-              data: {
-                labels,
-                datasets: series.map((s) => {
-                  const i = allSeries.findIndex((v) => v.id === s.id);
-                  const seriesColor = color('series-' + (i + 1));
-                  return {
-                    label: s.label,
-                    data: [...s.values],
-                    backgroundColor:
-                      type === 'line' && /^#[\da-f]{6}$/i.test(seriesColor)
-                        ? seriesColor + '0c'
-                        : seriesColor,
-                    fill: type === 'line',
-                    borderColor: color('series-' + (i + 1)),
-                    borderWidth: type === 'line' ? 2 : 0,
-                    borderRadius: type === 'bar' ? 4 : 0,
-                    borderDash: i ? [i * 3, 3] : [],
-                    pointStyle: (
-                      ['circle', 'rect', 'triangle', 'rectRot'] as const
-                    )[i],
-                    pointRadius: type === 'line' ? 2 : 4,
-                    tension: 0,
-                  };
-                }),
-              },
-              options: {
-                animation: false,
-                responsive: true,
-                maintainAspectRatio: false,
-                locale: formatter.resolvedOptions().locale,
-                plugins: {
-                  tooltip: {
-                    callbacks: {
-                      label: (context) =>
-                        (context.dataset.label ?? '') +
-                        ': ' +
-                        formatter.format(context.parsed.y ?? 0),
-                    },
-                  },
-                },
-                scales: {
-                  x: {
-                    ticks: { color: color('axis') },
-                    grid: { display: false },
-                  },
-                  y: {
-                    beginAtZero: true,
-                    ticks: {
-                      color: color('axis'),
-                      maxTicksLimit: 6,
-                      precision:
-                        formatter.resolvedOptions().style === 'decimal' &&
-                        formatter.resolvedOptions().maximumFractionDigits === 0
-                          ? 0
-                          : undefined,
-                      callback: (value) => formatter.format(Number(value)),
-                    },
-                    grid: { color: color('grid') },
-                  },
-                },
-              },
-            };
-            this.chart = new engine.Chart(canvas, config);
-            this.rendered.set(true);
-          })
-          .catch(() => {
-            if (generation === this.generation && !this.destroyRef.destroyed)
-              this.engineError.set(true);
-          });
-      }
-    });
+  private configure(color: ChartColor): ChartConfiguration<'bar' | 'line'> {
+    const labels = [...this.labels()];
+    const allSeries = this.series();
+    const series = this.visible();
+    const type = this.type();
+    const stacked = type === 'bar' && this.stacked();
+    const formatter = this.formatter();
+    return {
+      type,
+      data: {
+        labels,
+        datasets: series.map((s) => {
+          const i = allSeries.findIndex((v) => v.id === s.id);
+          const seriesColor = color('chart-series-' + (i + 1));
+          return {
+            label: s.label,
+            data: [...s.values],
+            backgroundColor:
+              type === 'line' && /^#[\da-f]{6}$/i.test(seriesColor)
+                ? seriesColor + '0c'
+                : seriesColor,
+            fill: type === 'line',
+            borderColor: color('chart-series-' + (i + 1)),
+            borderWidth: type === 'line' ? 2 : 0,
+            borderRadius: type === 'bar' ? 4 : 0,
+            borderDash: i ? [i * 3, 3] : [],
+            pointStyle: CHART_POINT_STYLES[i],
+            pointRadius: type === 'line' ? 2 : 4,
+            tension: 0,
+          };
+        }),
+      },
+      options: {
+        animation: false,
+        responsive: true,
+        maintainAspectRatio: false,
+        locale: formatter.resolvedOptions().locale,
+        plugins: {
+          tooltip: {
+            callbacks: {
+              label: (context) =>
+                (context.dataset.label ?? '') +
+                ': ' +
+                formatter.format(context.parsed.y ?? 0),
+            },
+          },
+        },
+        scales: {
+          x: {
+            stacked,
+            ticks: { color: color('chart-axis') },
+            grid: { display: false },
+          },
+          y: {
+            stacked,
+            beginAtZero: true,
+            ticks: {
+              color: color('chart-axis'),
+              maxTicksLimit: 6,
+              precision:
+                formatter.resolvedOptions().style === 'decimal' &&
+                formatter.resolvedOptions().maximumFractionDigits === 0
+                  ? 0
+                  : undefined,
+              callback: (value) => formatter.format(Number(value)),
+            },
+            grid: { color: color('chart-grid') },
+          },
+        },
+      },
+    };
   }
   format(value: number | null | undefined): string {
     return value === null || value === undefined

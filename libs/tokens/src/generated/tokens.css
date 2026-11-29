@@ -132,6 +132,8 @@
   --jp-primitive-z-90: 90;
   --jp-primitive-z-100: 100;
   --jp-color-shell-scrim: rgba(7, 11, 19, 0.72);
+  --jp-color-chart-series-7: #c6a8e2;
+  --jp-color-chart-series-8: #e39464;
   --jp-size-control-xs: 1.5rem;
   --jp-size-control-sm: 2rem;
   --jp-size-control-md: 2.5rem;
@@ -349,6 +351,8 @@
   --jp-color-chart-series-1: var(--jp-color-accent-muted);
   --jp-color-chart-series-3: var(--jp-color-text-primary);
   --jp-color-chart-series-4: var(--jp-color-text-muted);
+  --jp-color-chart-series-5: var(--jp-color-state-success-border);
+  --jp-color-chart-series-6: var(--jp-color-state-error-border);
   --jp-color-chart-axis: var(--jp-color-text-secondary);
   --jp-color-chart-grid: var(--jp-color-border-default);
   --jp-font-label-sm: var(--jp-font-weight-medium) var(--jp-font-size-caption)/var(--jp-font-line-height-normal) var(--jp-font-family-base);
@@ -426,6 +430,8 @@ html[data-jp-theme="light"] {
   --jp-color-field-border-hover: #4c5a65;
   --jp-color-selection-track: #697782;
   --jp-color-selection-thumb: #ffffff;
+  --jp-color-chart-series-7: #734896;
+  --jp-color-chart-series-8: #a34f2b;
   --jp-color-chart-grid: #bdc7d0;
   --jp-elevation-overlay: 0 4px 16px rgba(0, 0, 0, 0.24);
 }

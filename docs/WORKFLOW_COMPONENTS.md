@@ -429,5 +429,55 @@ The target must exist and be focusable or accept tabindex.
 Showcase includes a component example.
 In an application shell, place the link at the start of the page before navigation.
 
+## Onboarding
+
+`JpTeachingCallout` displays a named panel next to an element on the current page.
+Project the callout text and actions into the component.
+The application controls the `open` value.
+
+| Input or output | Type                  | Default or behavior                                                          |
+| --------------- | --------------------- | ---------------------------------------------------------------------------- |
+| `open`          | `boolean`             | `false`                                                                      |
+| `targetId`      | `string`              | Required. Supply the exact HTML element ID without `#`.                      |
+| `title`         | `string`              | Required. Names the panel.                                                   |
+| `opener`        | `HTMLElement \| null` | Captures the focused element at open when the input is `null`.               |
+| `dismissLabel`  | `string`              | `JP_MESSAGES.onboarding.dismiss`                                             |
+| `visitId`       | `string \| undefined` | Uses `targetId` when omitted. Supply a different value to start a new visit. |
+| `openChange`    | `boolean`             | Emits `false` when the user dismisses the panel.                             |
+
+Use a unique ID for each target.
+The callout uses `JpDialog` when the target is missing, hidden, offscreen or has a duplicate ID.
+If a visible target becomes unavailable, the current step moves to the modal.
+The modal stays open until the user leaves the visit or the application closes the callout.
+The component checks target visibility again for each new visit.
+
+Focus starts at the anchored panel heading. Tab can move to other controls on the page.
+In the modal, focus starts at Dismiss and Tab stays inside.
+Escape dismisses the topmost registered overlay.
+When the callout closes, focus returns to the opener if it is still available.
+Set `opener` when application code starts the tour or when a pointer click leaves focus elsewhere.
+
+`JpOnboardingTour` uses the callout for a sequence of steps on the same page.
+Supply `steps` as an array of `JpOnboardingStep` values.
+Each step has a stable, unique `id`, a `targetId`, a `title` and an optional `description`.
+The application owns start, resume and persistence through `activeStepId`.
+
+```html
+<button #starter type="button" (click)="activeStepId = 'lineup'">Start tour</button>
+<h2 id="lineup-target">Starting lineup</h2>
+<jp-onboarding-tour [steps]="steps" [opener]="starter" [(activeStepId)]="activeStepId" (tourEnded)="recordOutcome($event)" />
+```
+
+The tour stays closed when `activeStepId` is `null` or unknown, or when step IDs are empty or repeated.
+Previous and Next emit the adjacent ID through `activeStepIdChange`.
+Finish, Skip tour and Dismiss request a `null` active step.
+They emit `tourEnded` with `{ stepId, reason }` and the reason `finished`, `skipped` or `dismissed`.
+An application input change closes the tour without a `tourEnded` event.
+The optional `opener` takes the same value as on `JpTeachingCallout`.
+
+Translate tour action labels and the progress sentence with `JP_MESSAGES.onboarding`.
+Supply translated titles and descriptions in `steps`.
+Server rendering keeps the initial callout shell hidden. The browser measures the target after the initial render.
+
 All these APIs remain preview.
 See [verification and inspection limits](qa/VERIFICATION.md) for browser, assistive-technology, SSR and hydration support.
