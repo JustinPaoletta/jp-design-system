@@ -235,7 +235,7 @@ describe('JpScatterChart', () => {
 
     // JSDOM does not compute CSS custom property inheritance across shadow roots.
     const getStyle = window.getComputedStyle.bind(window);
-    let token = '#FFC857';
+    let token = 'gold';
     const style = jest
       .spyOn(window, 'getComputedStyle')
       .mockImplementation((element, pseudo) => {
@@ -250,17 +250,17 @@ describe('JpScatterChart', () => {
     try {
       root.setAttribute('data-jp-theme', 'dark');
       await render(fixture);
-      expect(seriesColor()).toBe('#FFC857');
+      expect(seriesColor()).toBe('gold');
 
-      token = '#825400';
+      token = 'sienna';
       root.setAttribute('data-jp-theme', 'light');
       await render(fixture);
-      expect(seriesColor()).toBe('#825400');
+      expect(seriesColor()).toBe('sienna');
 
-      token = '#2867C7';
+      token = 'royalblue';
       outerHost.setAttribute('data-jp-accent', 'cobalt');
       await render(fixture);
-      expect(seriesColor()).toBe('#2867C7');
+      expect(seriesColor()).toBe('royalblue');
     } finally {
       fixture.destroy();
       outerHost.remove();
