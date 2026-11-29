@@ -1,0 +1,15 @@
+<span class="stars" aria-hidden="true">
+  @for (fill of fills(); track $index) {
+  <span class="star">
+    <svg viewBox="0 0 16 16" focusable="false">
+      <path [attr.d]="starPath" />
+    </svg>
+    <span class="fill" [style.inline-size.%]="fill">
+      <svg viewBox="0 0 16 16" focusable="false">
+        <path [attr.d]="starPath" />
+      </svg>
+    </span>
+  </span>
+  }
+</span>
+<span class="summary">{{ summary() }}</span>

@@ -6,6 +6,8 @@ const mockDestroy = jest.fn();
 jest.mock('chart.js', () => ({
   Chart: class {
     static register = jest.fn();
+    static getChart = jest.fn();
+    ctx = {};
     constructor(canvas: unknown, config: unknown) {
       mockCreate(canvas, config);
     }
@@ -46,6 +48,8 @@ describe('JpChart', () => {
     const f = await setup();
     const config = mockCreate.mock.calls.at(-1)?.[1];
     expect(config.options.animation).toBe(false);
+    expect(config.options.scales.x.stacked).toBe(false);
+    expect(config.options.scales.y.stacked).toBe(false);
     expect(config.options.scales.y.ticks.precision).toBeUndefined();
     expect(config.data.datasets).toHaveLength(2);
     expect(
@@ -55,6 +59,44 @@ describe('JpChart', () => {
     expect(f.nativeElement.textContent).toContain('No value');
     f.destroy();
     expect(mockDestroy).toHaveBeenCalled();
+  });
+  it('stacks only bars and preserves signed and missing source values', async () => {
+    const f = await setup();
+    f.componentRef.setInput('series', [
+      { id: 'one', label: 'One', values: [10, null] },
+      { id: 'two', label: 'Two', values: [-20, 30] },
+    ]);
+    f.componentRef.setInput('stacked', true);
+    f.detectChanges();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await f.whenStable();
+    const config = mockCreate.mock.calls.at(-1)?.[1];
+    expect(config.options.scales.x.stacked).toBe(true);
+    expect(config.options.scales.y.stacked).toBe(true);
+    expect(
+      config.data.datasets.map(({ data }: { data: unknown }) => data),
+    ).toEqual([
+      [10, null],
+      [-20, 30],
+    ]);
+    expect(f.nativeElement.querySelector('tbody').textContent).toContain('-20');
+    expect(f.nativeElement.querySelector('tbody').textContent).toContain(
+      'No value',
+    );
+
+    f.componentInstance.toggle('two');
+    f.detectChanges();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await f.whenStable();
+    expect(mockCreate.mock.calls.at(-1)?.[1].data.datasets).toHaveLength(1);
+    expect(f.nativeElement.querySelector('tbody').textContent).toContain('-20');
+    f.componentRef.setInput('type', 'line');
+    f.detectChanges();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await f.whenStable();
+    expect(mockCreate.mock.calls.at(-1)?.[1].options.scales.y.stacked).toBe(
+      false,
+    );
   });
   it('keeps compact inspection controls in the native data disclosure', async () => {
     const f = await setup();

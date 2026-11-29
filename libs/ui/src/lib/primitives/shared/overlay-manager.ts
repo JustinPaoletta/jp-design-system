@@ -24,12 +24,64 @@ export function claimOverlayEvent(
   return true;
 }
 
+/** Observe position changes that do not resize the anchor or the panel. */
+function observeAnchorMovement(
+  anchor: HTMLElement,
+  win: Window & typeof globalThis,
+  update: () => void,
+): () => void {
+  if (typeof win.IntersectionObserver !== 'function') return () => undefined;
+  let observer: IntersectionObserver | undefined;
+
+  function observe(bounds: DOMRect, threshold: number): void {
+    const current = new win.IntersectionObserver(
+      ([entry]) => {
+        if (!entry || observer !== current) return;
+        const next = anchor.getBoundingClientRect();
+        if (
+          next.left !== bounds.left ||
+          next.top !== bounds.top ||
+          next.width !== bounds.width ||
+          next.height !== bounds.height
+        ) {
+          update();
+          observe(next, 1);
+        } else if (threshold === 1 && entry.intersectionRatio < 1) {
+          // A partially clipped target starts below the full-visibility threshold.
+          observe(bounds, Math.max(entry.intersectionRatio, Number.EPSILON));
+        }
+      },
+      {
+        rootMargin: [
+          -Math.floor(bounds.top),
+          -Math.floor(win.innerWidth - bounds.right),
+          -Math.floor(win.innerHeight - bounds.bottom),
+          -Math.floor(bounds.left),
+        ]
+          .map((inset) => `${inset}px`)
+          .join(' '),
+        threshold,
+      },
+    );
+    observer?.disconnect();
+    observer = current;
+    current.observe(anchor);
+  }
+
+  observe(anchor.getBoundingClientRect(), 1);
+  return () => {
+    observer?.disconnect();
+    observer = undefined;
+  };
+}
+
 /** Native top layer escapes overflow/transform ancestors without reparenting Angular views. */
 export function positionOverlay(
   panel: HTMLElement,
   anchor: HTMLElement,
   placement: 'top' | 'bottom' | 'left' | 'right' = 'bottom',
   resizeTargets: readonly Element[] = [],
+  trackAnchorMovement = false,
 ): () => void {
   const doc = panel.ownerDocument;
   const win = doc.defaultView;
@@ -164,6 +216,9 @@ export function positionOverlay(
     if (!event.composedPath().includes(panel)) update();
   };
   update();
+  const stopMovement = trackAnchorMovement
+    ? observeAnchorMovement(anchor, win, update)
+    : undefined;
   win.addEventListener('resize', update);
   doc.addEventListener('scroll', onScroll, true);
   win.visualViewport?.addEventListener('resize', update);
@@ -184,6 +239,7 @@ export function positionOverlay(
     win.visualViewport?.removeEventListener('resize', update);
     win.visualViewport?.removeEventListener('scroll', update);
     observer?.disconnect();
+    stopMovement?.();
     if (nativeOpen && panel.isConnected) {
       try {
         panel.hidePopover?.();

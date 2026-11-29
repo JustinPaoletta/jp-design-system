@@ -37,6 +37,50 @@ p {
   block-size: var(--jp-chart-plot-height, 20rem);
   min-inline-size: 0;
 }
+.doughnut-plot {
+  justify-self: center;
+  inline-size: min(100%, var(--jp-chart-plot-height, 20rem));
+  block-size: auto;
+  aspect-ratio: 1;
+}
+.chart-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jp-space-xs) var(--jp-space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--jp-color-text-secondary);
+  font-size: var(--jp-font-size-caption);
+}
+.chart-key li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--jp-space-xs);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.chart-key__mark {
+  flex: none;
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  border-radius: var(--jp-radius-full);
+}
+.chart-key__mark[data-shape='rect'] {
+  border-radius: 0;
+}
+.chart-key__mark[data-shape='triangle'] {
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.chart-key__mark[data-shape='rectRot'] {
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.chart-value {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
 .legend,
 dl {
   display: flex;
@@ -147,7 +191,8 @@ summary:focus-visible,
   outline-offset: 2px;
 }
 @media (forced-colors: active) {
-  .plot {
+  .plot,
+  .chart-key {
     display: none;
   }
   .swatch {

@@ -62,10 +62,10 @@ Public **classes** (components, directives, services) from `libs/ui/src/index.ts
 | Maturity     | Classes |
 | ------------ | ------: |
 | stable       |      36 |
-| preview      |      78 |
+| preview      |      86 |
 | experimental |       0 |
 | deprecated   |       1 |
-| **Total**    | **115** |
+| **Total**    | **123** |
 
 Token package design entries (`libs/tokens/package.distribution.json`):
 
@@ -139,20 +139,22 @@ under `primitives/shared/`.
 
 Each row has a spec and a story. The gap is why it is not `stable`.
 
-| Export               | Spec                    | Story                      | Why preview                                                                                                                                                                                                                                                                                                                                                             |
-| -------------------- | ----------------------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `JpAppShell`         | `app-shell.spec.ts`     | `app-shell.stories.ts`     | Chrome strings come from `JP_MESSAGES`. The mobile query is the literal `(max-width: 48rem)` in `app-shell.ts`, parallel to `--jp-layout-shell-mobile-max`, not read from the token. Each instance generates its own `sidebarId`. Multiple mobile shells still need consumer inspection. Slots `[jpAppShellSidebar]` and `[jpAppShellMain]` are selectors, not classes. |
-| `JpDialog`           | `dialog.spec.ts`        | `dialog.stories.ts`        | Native `<dialog>` and `showModal()`. The spec covers backdrop dismissal, the `cancel` event, and `showModal` races. [PRIMITIVES.md](../PRIMITIVES.md) states that browsers without the native top layer use a fallback and that full clipping and inert parity is not claimed. `titleId` is `Math.random()` and there is no id input.                                   |
-| `JpDialogActions`    | `dialog.spec.ts`        | `dialog.stories.ts`        | Slot directive `[jpDialogActions]`. Same support boundary as `JpDialog`.                                                                                                                                                                                                                                                                                                |
-| `JpPopover`          | `popover.spec.ts`       | `popover.stories.ts`       | Positioning goes through `positionOverlay`, which uses `popover="manual"` for native opening. Fallback removes that attribute when `showPopover` is missing or fails. Same parity limit as dialog. `contentId` is `Math.random()`.                                                                                                                                      |
-| `JpPopoverTrigger`   | `popover.spec.ts`       | `popover.stories.ts`       | `[jpPopoverTrigger]`.                                                                                                                                                                                                                                                                                                                                                   |
-| `JpPopoverContent`   | `popover.spec.ts`       | `popover.stories.ts`       | `[jpPopoverContent]` with `role="region"`.                                                                                                                                                                                                                                                                                                                              |
-| `JpDropdownMenu`     | `dropdown-menu.spec.ts` | `dropdown-menu.stories.ts` | Same native popover positioning. `menuId` is `Math.random()`.                                                                                                                                                                                                                                                                                                           |
-| `JpDropdownTrigger`  | `dropdown-menu.spec.ts` | `dropdown-menu.stories.ts` | `[jpDropdownTrigger]`, `aria-haspopup="menu"`.                                                                                                                                                                                                                                                                                                                          |
-| `JpDropdownMenuItem` | `dropdown-menu.spec.ts` | `dropdown-menu.stories.ts` | `button[jpDropdownMenuItem]`. Enter and Space use native button activation.                                                                                                                                                                                                                                                                                             |
-| `JpTooltip`          | `tooltip.spec.ts`       | `tooltip.stories.ts`       | Same `positionOverlay` path. Shows on pointer enter and focus; Escape dismisses. `aria-describedby` is added while open. Id uses an incrementing counter. Also uses `JP_TOOLTIP_PLACEMENTS` and `JpTooltipPlacement` (defined in `primitive-types.ts`, maturity follows this row).                                                                                      |
-| `JpCombobox`         | `combobox.spec.ts`      | `combobox.stories.ts`      | List popup uses `positionOverlay`. Filtering is local; the app owns async loading. `open`, `query`, and `activeIndex` are not inputs. Placeholder, loading, and empty strings are inputs. Also exports `JpComboboxOption`.                                                                                                                                              |
-| `JpChip`             | `chip.spec.ts`          | `chip.stories.ts`          | Removable filter. The remove name is `JP_MESSAGES.chip.remove`. Also exports `JP_CHIP_SIZES` and `JpChipSize`. Documented in [PRIMITIVES.md](../PRIMITIVES.md#jp-chip). Showcase filters still use toolbar buttons; consumer inspection and promotion remain open.                                                                                                      |
+| Export               | Spec                       | Story                         | Why preview                                                                                                                                                                                                                                                                                                                                                             |
+| -------------------- | -------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `JpAppShell`         | `app-shell.spec.ts`        | `app-shell.stories.ts`        | Chrome strings come from `JP_MESSAGES`. The mobile query is the literal `(max-width: 48rem)` in `app-shell.ts`, parallel to `--jp-layout-shell-mobile-max`, not read from the token. Each instance generates its own `sidebarId`. Multiple mobile shells still need consumer inspection. Slots `[jpAppShellSidebar]` and `[jpAppShellMain]` are selectors, not classes. |
+| `JpDialog`           | `dialog.spec.ts`           | `dialog.stories.ts`           | Native `<dialog>` and `showModal()`. The spec covers backdrop dismissal, the `cancel` event, and `showModal` races. [PRIMITIVES.md](../PRIMITIVES.md) states that browsers without the native top layer use a fallback and that full clipping and inert parity is not claimed. `titleId` is `Math.random()` and there is no id input.                                   |
+| `JpDialogActions`    | `dialog.spec.ts`           | `dialog.stories.ts`           | Slot directive `[jpDialogActions]`. Same support boundary as `JpDialog`.                                                                                                                                                                                                                                                                                                |
+| `JpPopover`          | `popover.spec.ts`          | `popover.stories.ts`          | Positioning goes through `positionOverlay`, which uses `popover="manual"` for native opening. Fallback removes that attribute when `showPopover` is missing or fails. Same parity limit as dialog. `contentId` is `Math.random()`.                                                                                                                                      |
+| `JpPopoverTrigger`   | `popover.spec.ts`          | `popover.stories.ts`          | `[jpPopoverTrigger]`.                                                                                                                                                                                                                                                                                                                                                   |
+| `JpPopoverContent`   | `popover.spec.ts`          | `popover.stories.ts`          | `[jpPopoverContent]` with `role="region"`.                                                                                                                                                                                                                                                                                                                              |
+| `JpDropdownMenu`     | `dropdown-menu.spec.ts`    | `dropdown-menu.stories.ts`    | Same native popover positioning. `menuId` is `Math.random()`.                                                                                                                                                                                                                                                                                                           |
+| `JpDropdownTrigger`  | `dropdown-menu.spec.ts`    | `dropdown-menu.stories.ts`    | `[jpDropdownTrigger]`, `aria-haspopup="menu"`.                                                                                                                                                                                                                                                                                                                          |
+| `JpDropdownMenuItem` | `dropdown-menu.spec.ts`    | `dropdown-menu.stories.ts`    | `button[jpDropdownMenuItem]`. Enter and Space use native button activation.                                                                                                                                                                                                                                                                                             |
+| `JpTooltip`          | `tooltip.spec.ts`          | `tooltip.stories.ts`          | Same `positionOverlay` path. Shows on pointer enter and focus; Escape dismisses. `aria-describedby` is added while open. Id uses an incrementing counter. Also uses `JP_TOOLTIP_PLACEMENTS` and `JpTooltipPlacement` (defined in `primitive-types.ts`, maturity follows this row).                                                                                      |
+| `JpCombobox`         | `combobox.spec.ts`         | `combobox.stories.ts`         | List popup uses `positionOverlay`. Filtering is local; the app owns async loading. `open`, `query`, and `activeIndex` are not inputs. Placeholder, loading, and empty strings are inputs. Also exports `JpComboboxOption`.                                                                                                                                              |
+| `JpChip`             | `chip.spec.ts`             | `chip.stories.ts`             | Removable filter. The remove name is `JP_MESSAGES.chip.remove`. Also exports `JP_CHIP_SIZES` and `JpChipSize`. Documented in [PRIMITIVES.md](../PRIMITIVES.md#jp-chip). Showcase filters still use toolbar buttons; consumer inspection and promotion remain open.                                                                                                      |
+| `JpTeachingCallout`  | `teaching-callout.spec.ts` | `teaching-callout.stories.ts` | Missing, offscreen and unavailable targets use `JpDialog`. Manual screen-reader inspection remains open. [API guide](../WORKFLOW_COMPONENTS.md#onboarding).                                                                                                                                                                                                             |
+| `JpOnboardingTour`   | `onboarding-tour.spec.ts`  | `onboarding-tour.stories.ts`  | On-page steps. The application owns activation and persistence. Manual screen-reader inspection remains open. [API guide](../WORKFLOW_COMPONENTS.md#onboarding).                                                                                                                                                                                                        |
 
 ---
 
@@ -299,6 +301,14 @@ Clipboard permission behavior, physical touch, and manual assistive-technology
 inspection remain open. The [API guide](../COMPONENT_EXPANSION.md#product-tools-second-batch)
 records all contracts and limits.
 
+The [rating controls](../COMPONENT_EXPANSION.md#ratings) are preview APIs.
+Manual screen-reader, Windows contrast theme, and product inspection remain open.
+
+| Export            | Spec                     | Story                       | Why preview                                                                                  |
+| ----------------- | ------------------------ | --------------------------- | -------------------------------------------------------------------------------------------- |
+| `JpRating`        | `rating.spec.ts`         | `rating.stories.ts`         | Native radio form control. Manual keyboard and assistive-technology inspection remains open. |
+| `JpRatingDisplay` | `rating-display.spec.ts` | `rating-display.stories.ts` | Fractional display. Manual screen-reader and contrast inspection remains open.               |
+
 ## Everyday workflows preview inventory
 
 These workflow classes are preview APIs owned by JP maintainers:
@@ -308,10 +318,18 @@ These workflow classes are preview APIs owned by JP maintainers:
 - `JpToggleButton`, `JpSplitButton`, `JpInlineEdit`, `JpSkipLink`
 - `JpLiveAnnouncer` and the `JpAnnouncer` service
 - `JpToolbar` and its `JpToolbarAction` type
+- `JpColorPicker`
+- `JpVerificationCodeInput`
+
+`JpColorPreset` and `JpColorPickerLabels` share the picker maturity.
+The picker supports opaque sRGB hex and needs manual assistive-technology and touch inspection.
 
 See the [API guide](../WORKFLOW_COMPONENTS.md) and
 [test evidence](../qa/VERIFICATION.md). These ratings do not approve a release
 or a change to stable APIs.
+
+Physical code autofill and manual assistive-technology inspection remain open
+for `JpVerificationCodeInput`. See [verification code entry](../WORKFLOW_COMPONENTS.md#verification-code-entry).
 
 ## Advanced layout and data preview inventory
 
@@ -325,10 +343,9 @@ remain open.
 ## Larger feature preview inventory
 
 `JpTreeView`, `JpTreeTable`, `JpSchedulingCalendar`, `JpReorder`, `JpCarousel`,
-`JpChart`, and `JpVirtualTable`, plus supporting `JpReorderContent` and
+`JpChart`, `JpDoughnutChart`, `JpScatterChart`, and `JpVirtualTable`, plus supporting `JpReorderContent` and
 `JpCarouselSlide`, are preview APIs owned by JP maintainers. Their exported
-interfaces/helpers share preview status. The summary includes earlier expansion
-batches and all nine new classes; no maturity promotion is implied.
+interfaces and helpers share preview status.
 
 Contracts: [hierarchy](../HIERARCHY_COMPONENTS.md),
 [scheduling](../SCHEDULING_CALENDAR.md), [interactions](../INTERACTION_COMPONENTS.md),
@@ -345,6 +362,41 @@ See the [formatted number field API](../COMPONENT_EXPANSION.md#formatted-number-
 | `JpFormattedNumberField` | `formatted-number-field.spec.ts` | `formatted-number-field.stories.ts` | JP maintainers need feedback from a consuming application and manual checks with assistive technology and mobile keyboards. |
 
 `JpFormattedNumberFormat` shares the maturity of `JpFormattedNumberField`.
+
+## Testing entry point
+
+Import these harnesses from `@jp-design-system/ui/testing`.
+The primary summary counts classes from `@jp-design-system/ui`.
+Review the harnesses in a consumer test suite before promotion.
+
+| Harness                          | Maturity | Purpose                                        |
+| -------------------------------- | -------- | ---------------------------------------------- |
+| `JpButtonHarness`                | preview  | Use a text button.                             |
+| `JpIconButtonHarness`            | preview  | Use an icon button.                            |
+| `JpInputHarness`                 | preview  | Edit a text field.                             |
+| `JpTextareaHarness`              | preview  | Edit multiline text.                           |
+| `JpSelectHarness`                | preview  | Choose an option.                              |
+| `JpCheckboxHarness`              | preview  | Check or clear a checkbox.                     |
+| `JpSwitchHarness`                | preview  | Change a switch state.                         |
+| `JpRadioGroupHarness`            | preview  | Choose a radio option.                         |
+| `JpComboboxHarness`              | preview  | Type a query and choose an option.             |
+| `JpDialogHarness`                | preview  | Inspect or dismiss a dialog.                   |
+| `JpDropdownMenuHarness`          | preview  | Open a menu and select an action.              |
+| `JpTableHarness`                 | preview  | Read headers and rows. Sort a column.          |
+| `JpTabsHarness`                  | preview  | Choose a tab.                                  |
+| `JpDatePickerHarness`            | preview  | Select a date.                                 |
+| `JpDateRangePickerHarness`       | preview  | Select a date range.                           |
+| `JpToolbarHarness`               | preview  | Use an action in the toolbar or its More menu. |
+| `JpFormattedNumberFieldHarness`  | preview  | Edit the localized text of a number field.     |
+| `JpColorPickerHarness`           | preview  | Edit a color and apply or cancel the change.   |
+| `JpVerificationCodeInputHarness` | preview  | Enter a code and read its text.                |
+| `JpRatingHarness`                | preview  | Choose or clear a rating.                      |
+| `JpRatingDisplayHarness`         | preview  | Inspect the displayed rating.                  |
+| `JpTeachingCalloutHarness`       | preview  | Inspect or dismiss a callout.                  |
+| `JpOnboardingTourHarness`        | preview  | Navigate an active on-page tour.               |
+| `JpChartHarness`                 | preview  | Open and read the accessible chart data table. |
+
+See the [testing guide](../consumers/TESTING.md) and the [package fixture](../../tools/fixtures/consumer/harnesses.ts).
 
 ## Inventory check
 
