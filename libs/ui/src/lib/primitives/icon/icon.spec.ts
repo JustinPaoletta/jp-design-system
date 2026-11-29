@@ -14,13 +14,15 @@ describe('JpIcon', () => {
 
   it('renders the path for each registered name', async () => {
     const fixture = await mount('check');
-    const path = fixture.nativeElement.querySelector('path') as SVGPathElement;
+    const svg = fixture.nativeElement.querySelector('svg') as SVGSVGElement;
     const renderedPaths: Record<string, string | null> = {};
 
     for (const name of Object.keys(JP_ICON_PATHS)) {
       fixture.componentRef.setInput('name', name);
       fixture.detectChanges();
-      renderedPaths[name] = path.getAttribute('d');
+      renderedPaths[name] = Array.from(svg.querySelectorAll('path'), (path) =>
+        path.getAttribute('d'),
+      ).join(' ');
     }
     expect(renderedPaths).toEqual(JP_ICON_PATHS);
   });
@@ -93,20 +95,21 @@ describe('JpIcon', () => {
       fixture.componentRef.setInput('name', name);
       fixture.componentRef.setInput('variant', 'solid');
       fixture.detectChanges();
-      expect(svg.querySelectorAll('path')).toHaveLength(1);
-      expect(svg.querySelector('path')?.getAttribute('fill')).toBe(
-        'currentColor',
-      );
-      expect(svg.querySelector('path')?.getAttribute('d')).not.toBe(
-        JP_ICON_PATHS[name],
-      );
+      const silhouette = Array.from(svg.querySelectorAll('path'));
+      expect(silhouette.length).toBeGreaterThan(0);
+      expect(
+        silhouette.every(
+          (path) =>
+            path.getAttribute('fill') === 'currentColor' &&
+            path.getAttribute('stroke') === 'none',
+        ),
+      ).toBe(true);
 
       fixture.componentRef.setInput('variant', 'two-tone');
       fixture.detectChanges();
-      const paths = svg.querySelectorAll('path');
-      expect(paths).toHaveLength(2);
-      expect(paths[1].classList.contains('secondary-tone')).toBe(true);
-      expect(paths[1].getAttribute('d')).toBeTruthy();
+      expect(
+        svg.querySelector('.secondary-tone')?.getAttribute('d'),
+      ).toBeTruthy();
     }
   });
 
@@ -118,15 +121,16 @@ describe('JpIcon', () => {
     fixture.componentRef.setInput('accentColor', overrideColor);
     fixture.detectChanges();
     expect(svg.getAttribute('stroke-width')).toBe('1.65');
-    expect(svg.querySelector('path')?.getAttribute('d')).not.toBe(
-      JP_ICON_PATHS.calendar,
-    );
-    expect(svg.querySelector('.secondary-tone')).toBeNull();
+    const page = svg.querySelector('g[opacity]');
+    expect(page?.getAttribute('opacity')).toBe('0.14');
+    expect(page?.getAttribute('fill')).toBe('currentColor');
+    expect(page?.getAttribute('stroke')).toBe('none');
+    expect(svg.querySelector('[stroke-opacity], .secondary-tone')).toBeNull();
+    expect(svg.hasAttribute('opacity')).toBe(false);
+    expect(svg.querySelectorAll(':scope > path').length).toBeGreaterThan(0);
     fixture.componentRef.setInput('name', 'arrow-start');
     fixture.detectChanges();
-    expect(svg.querySelector('path')?.getAttribute('d')).toBe(
-      JP_ICON_PATHS['arrow-start'],
-    );
+    expect(svg.querySelector('g[opacity]')).toBeNull();
 
     fixture.componentRef.setInput('variant', 'two-tone');
     fixture.detectChanges();
@@ -135,15 +139,19 @@ describe('JpIcon', () => {
     expect(secondary?.style.getPropertyValue('--jp-icon-tone-override')).toBe(
       overrideColor,
     );
+    fixture.componentRef.setInput('name', 'calendar');
+    fixture.detectChanges();
     expect(
       svg
-        .querySelector<SVGPathElement>('path')
+        .querySelector<SVGPathElement>('path:not(.secondary-tone)')
         ?.style.getPropertyValue('--jp-icon-tone-override'),
     ).toBe('');
     fixture.componentRef.setInput('accentColor', null);
     fixture.detectChanges();
-    expect(secondary?.style.getPropertyValue('--jp-icon-tone-override')).toBe(
-      '',
-    );
+    expect(
+      svg
+        .querySelector<SVGPathElement>('.secondary-tone')
+        ?.style.getPropertyValue('--jp-icon-tone-override'),
+    ).toBe('');
   });
 });

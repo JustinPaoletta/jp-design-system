@@ -214,13 +214,14 @@ export const CatalogSearch: Story = {
 
 export const CatalogGeometry: Story = {
   tags: ['!dev', '!autodocs'],
-  render: () => ({
-    props: { iconNames, variants },
+  args: { size: 'sm' },
+  render: ({ size }) => ({
+    props: { iconNames, variants, size },
     template: `
       @for (variant of variants; track variant) {
         <div>
           @for (name of iconNames; track name) {
-            <jp-icon [name]="name" [variant]="variant" size="sm" [attr.data-name]="name" />
+            <jp-icon [name]="name" [variant]="variant" [size]="size" [attr.data-name]="name" />
           }
         </div>
       }
@@ -234,9 +235,8 @@ export const CatalogGeometry: Story = {
 
     const invalid = icons.filter((svg) => {
       const paths = Array.from(svg.querySelectorAll('path'));
-      const expected = svg.dataset['variant'] === 'two-tone' ? 2 : 1;
       return (
-        paths.length !== expected ||
+        !paths.length ||
         paths.some((path) => {
           const { x, y, width, height } = path.getBBox();
           const style = getComputedStyle(path);

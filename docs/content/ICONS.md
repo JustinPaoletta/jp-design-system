@@ -40,12 +40,12 @@ The primary color comes from `currentColor`.
 
 ## Variants and color
 
-| Value          | Appearance                                                  |
-| -------------- | ----------------------------------------------------------- |
-| `outline`      | Uses the original outline paths. This is the default.       |
-| `soft-outline` | Uses a slightly wider stroke with rounded ends and corners. |
-| `solid`        | Uses a filled shape.                                        |
-| `two-tone`     | Uses the primary color and a second tone.                   |
+| Value          | Appearance                                                                  |
+| -------------- | --------------------------------------------------------------------------- |
+| `outline`      | Uses a 1.5-unit stroke. This is the default.                                |
+| `soft-outline` | Uses a 1.65-unit stroke. Enclosed bodies use a primary fill at 14% opacity. |
+| `solid`        | Uses a filled shape with transparent openings where necessary.              |
+| `two-tone`     | Uses the accent for a detail or a complete sign.                            |
 
 Use `accentColor` to set a CSS color for one two-tone icon.
 Omit `accentColor` or pass `null` to use the active theme accent.
