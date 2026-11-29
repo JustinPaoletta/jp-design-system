@@ -499,6 +499,7 @@ describe('JpFormattedNumberField', () => {
     expect(standalone.componentInstance.amount.value).toBeNull();
     expect(standalone.componentInstance.amount.invalid).toBe(true);
     deferredForm.reset();
+    await standalone.whenStable();
     expect(deferred.value).toBe('5');
     expect(new FormData(deferredForm).get('amount')).toBe('5');
 
@@ -510,10 +511,47 @@ describe('JpFormattedNumberField', () => {
       once: true,
     });
     nativeForm.reset();
+    await standalone.whenStable();
     expect(new FormData(nativeForm).get('amount')).toBe('100');
     nativeForm.reset();
+    await standalone.whenStable();
     expect(new FormData(nativeForm).has('amount')).toBe(false);
     expect(plain.value).toBe('');
     expect(unnamed.value).toBe('');
+  });
+
+  it('keeps the edited values when a window listener cancels a native reset', async () => {
+    const standalone = TestBed.createComponent(StandaloneHost);
+    standalone.detectChanges();
+    await standalone.whenStable();
+    const [deferredForm, nativeForm] =
+      standalone.nativeElement.querySelectorAll(
+        'form',
+      ) as NodeListOf<HTMLFormElement>;
+    const deferred = deferredForm.querySelector(
+      'input[type="text"]',
+    ) as HTMLInputElement;
+    const plain = nativeForm.querySelector(
+      'input[type="text"]',
+    ) as HTMLInputElement;
+    deferred.focus();
+    typeValue(deferred, '7.5');
+    deferred.blur();
+    typeValue(plain, '100');
+
+    const cancel = (event: Event) => event.preventDefault();
+    window.addEventListener('reset', cancel);
+    try {
+      deferredForm.reset();
+      nativeForm.reset();
+      await standalone.whenStable();
+      expect(standalone.componentInstance.amount.value).toBe('7.5');
+      expect(deferred.value).toBe('7.5');
+      expect(new FormData(deferredForm).get('amount')).toBe('7.5');
+      expect(plain.value).toBe('100');
+      expect(new FormData(nativeForm).get('amount')).toBe('100');
+    } finally {
+      window.removeEventListener('reset', cancel);
+    }
   });
 });

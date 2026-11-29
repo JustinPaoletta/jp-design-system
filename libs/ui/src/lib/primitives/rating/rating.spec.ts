@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { JpRating } from './rating';
 
 @Component({
@@ -38,6 +38,34 @@ class Host {
   readonly error = signal('');
 }
 
+@Component({
+  imports: [JpRating, ReactiveFormsModule],
+  template: `
+    <form>
+      <jp-rating name="native-score" clearable />
+      <jp-rating name="standalone-score" [formControl]="standalone" />
+    </form>
+    <form [formGroup]="group">
+      <jp-rating name="grouped-score" formControlName="score" />
+    </form>
+  `,
+})
+class ResetHost {
+  readonly standalone = new FormControl(2, { nonNullable: true });
+  readonly group = new FormGroup({
+    score: new FormControl(3, { nonNullable: true }),
+  });
+}
+
+async function mountResetHost() {
+  await TestBed.configureTestingModule({
+    imports: [ResetHost],
+  }).compileComponents();
+  const fixture = TestBed.createComponent(ResetHost);
+  fixture.detectChanges();
+  return fixture;
+}
+
 async function mount() {
   await TestBed.configureTestingModule({ imports: [Host] }).compileComponents();
   const fixture = TestBed.createComponent(Host);
@@ -72,6 +100,60 @@ function press(radio: HTMLInputElement, key: string) {
 }
 
 describe('JpRating', () => {
+  it('keeps native reset, Angular reset values and checked stars in sync', async () => {
+    const fixture = await mountResetHost();
+    const root: HTMLElement = fixture.nativeElement;
+    const [form, groupForm] = Array.from(root.querySelectorAll('form'));
+    for (const rating of root.querySelectorAll('jp-rating')) {
+      rating.querySelectorAll('input')[4].click();
+    }
+    fixture.detectChanges();
+    expect(Object.fromEntries(new FormData(form))).toEqual({
+      'native-score': '5',
+      'standalone-score': '5',
+    });
+    expect(new FormData(groupForm).get('grouped-score')).toBe('5');
+
+    form.reset();
+    groupForm.reset();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(Object.fromEntries(new FormData(form))).toEqual({
+      'standalone-score': '2',
+    });
+    expect(new FormData(groupForm).get('grouped-score')).toBe('3');
+    expect(fixture.componentInstance.standalone.value).toBe(2);
+    expect(fixture.componentInstance.group.value.score).toBe(3);
+    const plain = form.querySelector('jp-rating');
+    expect(plain?.querySelectorAll('.filled')).toHaveLength(0);
+    expect(plain?.querySelector('input')?.tabIndex).toBe(0);
+    expect(plain?.querySelector('button')?.disabled).toBe(true);
+  });
+
+  it('keeps the checked state when a later native reset listener cancels it', async () => {
+    const fixture = await mountResetHost();
+    const root: HTMLElement = fixture.nativeElement;
+    const form = root.querySelector('form');
+    if (!form) throw new Error('Rating reset fixture form missing');
+    for (const rating of form.querySelectorAll('jp-rating')) {
+      rating.querySelectorAll('input')[4].click();
+    }
+    fixture.detectChanges();
+    window.addEventListener('reset', (event) => event.preventDefault(), {
+      once: true,
+    });
+    form.reset();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(Object.fromEntries(new FormData(form))).toEqual({
+      'native-score': '5',
+      'standalone-score': '5',
+    });
+    expect(fixture.componentInstance.standalone.value).toBe(5);
+  });
+
   it('keeps writes, resets and guarded values in sync with the rendered selection', async () => {
     const { fixture, host, batting, radios, clear } = await mount();
     const changes = jest.fn();

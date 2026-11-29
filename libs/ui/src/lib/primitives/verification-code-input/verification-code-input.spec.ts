@@ -30,6 +30,31 @@ class VerificationForm {
   readonly completions: string[] = [];
 }
 
+@Component({
+  imports: [JpVerificationCodeInput, ReactiveFormsModule],
+  template: `
+    <form>
+      <jp-verification-code-input
+        label="Plain code"
+        name="code"
+        (completed)="completions.push($event)"
+      />
+    </form>
+    <form>
+      <jp-verification-code-input
+        label="Standalone code"
+        name="code"
+        [formControl]="code"
+        (completed)="completions.push($event)"
+      />
+    </form>
+  `,
+})
+class NativeResetForms {
+  readonly code = new FormControl('000111', { nonNullable: true });
+  readonly completions: string[] = [];
+}
+
 function mountForm() {
   const fixture = TestBed.createComponent(VerificationForm);
   fixture.detectChanges();
@@ -160,6 +185,59 @@ describe('JpVerificationCodeInput', () => {
     expect(input.value).toBe('');
     expect(host.code.valid).toBe(true);
     expect(host.completions).toEqual([]);
+  });
+
+  it('keeps plain and standalone fields synchronized with native form resets', async () => {
+    const fixture = TestBed.createComponent(NativeResetForms);
+    fixture.detectChanges();
+    const [plainForm, standaloneForm] = (
+      fixture.nativeElement as HTMLElement
+    ).querySelectorAll('form');
+    const input = plainForm.querySelector('input') as HTMLInputElement;
+    const standalone = standaloneForm.querySelector(
+      'input',
+    ) as HTMLInputElement;
+    const { code, completions } = fixture.componentInstance;
+
+    edit(input, '001234');
+    plainForm.addEventListener('reset', (event) => event.preventDefault(), {
+      once: true,
+    });
+    plainForm.reset();
+    await Promise.resolve();
+    expect(input.value).toBe('001234');
+    edit(input, '001234');
+    expect(completions).toEqual(['001234']);
+
+    window.addEventListener('reset', (event) => event.preventDefault(), {
+      once: true,
+    });
+    plainForm.reset();
+    await Promise.resolve();
+    expect(input.value).toBe('001234');
+    edit(input, '001234');
+    expect(completions).toEqual(['001234']);
+
+    plainForm.reset();
+    await Promise.resolve();
+    expect(input.value).toBe('');
+    expect(completions).toEqual(['001234']);
+    edit(input, '001234');
+    expect(completions).toEqual(['001234', '001234']);
+
+    edit(standalone, '005678');
+    window.addEventListener('reset', (event) => event.preventDefault(), {
+      once: true,
+    });
+    standaloneForm.reset();
+    await Promise.resolve();
+    expect(code.value).toBe('005678');
+    expect(standalone.value).toBe('005678');
+    standaloneForm.reset();
+    await Promise.resolve();
+    expect(code.value).toBe('000111');
+    expect(new FormData(standaloneForm).get('code')).toBe('000111');
+    expect(completions).toEqual(['001234', '001234', '005678']);
   });
 
   it('revalidates changes to length and required without completing the existing value', () => {

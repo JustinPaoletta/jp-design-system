@@ -79,4 +79,25 @@ export async function check(page) {
   await clear.click();
   await expect(code).toHaveValue('');
   await expect(form).toHaveAttribute('data-completions', '3');
+  await form.evaluate((element) => element.reset());
+  await expect(code).toHaveValue('000123');
+  await expect(form).toHaveAttribute('data-code', '000123');
+  await expect(form).toHaveAttribute('data-completions', '3');
+
+  await code.fill('005678');
+  await expect(form).toHaveAttribute('data-completions', '4');
+  await page.evaluate(() => {
+    window.addEventListener('reset', (event) => event.preventDefault(), {
+      once: true,
+    });
+  });
+  const reset = form.getByRole('button', { name: 'Reset test form' });
+  await reset.click();
+  await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 0)));
+  await expect(code).toHaveValue('005678');
+  await expect(form).toHaveAttribute('data-code', '005678');
+  await reset.click();
+  await expect(code).toHaveValue('000123');
+  await expect(form).toHaveAttribute('data-code', '000123');
+  await expect(form).toHaveAttribute('data-completions', '4');
 }
