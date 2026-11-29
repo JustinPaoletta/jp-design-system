@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  signal,
+  ViewEncapsulation,
+} from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { JpVerificationCodeInput } from './verification-code-input';
@@ -54,6 +59,26 @@ class NativeResetForms {
   readonly code = new FormControl('000111', { nonNullable: true });
   readonly completions: string[] = [];
 }
+
+@Component({
+  imports: [JpVerificationCodeInput, ReactiveFormsModule],
+  encapsulation: ViewEncapsulation.ShadowDom,
+  template: `
+    <form>
+      <jp-verification-code-input
+        label="Plain code"
+        name="code"
+        (completed)="completions.push($event)"
+      />
+      <jp-verification-code-input
+        label="Standalone code"
+        name="standalone"
+        [formControl]="code"
+      />
+    </form>
+  `,
+})
+class ShadowResetForm extends NativeResetForms {}
 
 function mountForm() {
   const fixture = TestBed.createComponent(VerificationForm);
@@ -238,6 +263,58 @@ describe('JpVerificationCodeInput', () => {
     expect(code.value).toBe('000111');
     expect(new FormData(standaloneForm).get('code')).toBe('000111');
     expect(completions).toEqual(['001234', '001234', '005678']);
+  });
+
+  it('keeps a write or user edit made after a native reset', async () => {
+    const fixture = TestBed.createComponent(NativeResetForms);
+    fixture.detectChanges();
+    const [plainForm, standaloneForm] = (
+      fixture.nativeElement as HTMLElement
+    ).querySelectorAll('form');
+    const plain = plainForm.querySelector('input') as HTMLInputElement;
+    const standalone = standaloneForm.querySelector(
+      'input',
+    ) as HTMLInputElement;
+    const { code } = fixture.componentInstance;
+
+    edit(standalone, '555555');
+    standaloneForm.reset();
+    code.setValue('000222');
+    await Promise.resolve();
+    fixture.detectChanges();
+    expect(code.value).toBe('000222');
+    expect(new FormData(standaloneForm).get('code')).toBe('000222');
+
+    edit(plain, '001234');
+    plainForm.reset();
+    edit(plain, '006789');
+    await Promise.resolve();
+    fixture.detectChanges();
+    expect(new FormData(plainForm).get('code')).toBe('006789');
+    edit(plain, '00678x9');
+    expect(plain.value).toBe('006789');
+  });
+
+  it('observes native reset events from a form inside Shadow DOM', async () => {
+    const fixture = TestBed.createComponent(ShadowResetForm);
+    fixture.detectChanges();
+    const form = (
+      fixture.nativeElement as HTMLElement
+    ).shadowRoot?.querySelector('form');
+    if (!form) throw new Error('Expected a form inside the shadow root.');
+    const [plain, standalone] = form.querySelectorAll('input');
+    const { code, completions } = fixture.componentInstance;
+
+    edit(plain, '123456');
+    edit(standalone, '555555');
+    fixture.detectChanges();
+    form.reset();
+    await Promise.resolve();
+    fixture.detectChanges();
+    expect(code.value).toBe('000111');
+    expect(new FormData(form).get('standalone')).toBe('000111');
+    edit(plain, '123456');
+    expect(completions).toEqual(['123456', '123456']);
   });
 
   it('revalidates changes to length and required without completing the existing value', () => {

@@ -28,10 +28,12 @@
   @if (name()) {
   <input
     #backing
-    type="hidden"
+    type="checkbox"
+    hidden
     [attr.name]="name()"
     [value]="submittedValue() ?? ''"
-    [disabled]="submittedValue() === null"
+    [checked]="submittedValue() !== null"
+    [disabled]="isDisabled()"
   />
   } @if (fieldError()) {
   <p class="jp-input__error" [id]="resolvedId() + '-error'" role="alert">
