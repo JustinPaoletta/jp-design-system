@@ -69,7 +69,9 @@ assistant service is `providedIn: 'root'`. Place one `jp-assistant-panel`.
 
 ## Themes
 
-The system is dark-first. `tokens.css` sets semantic colors on `:root`.
+The dark theme is the default. `tokens.css` sets its semantic colors on `:root`.
+Set `data-jp-theme="light"` on `<html>` to select the light palette.
+An explicit `data-jp-theme` value also sets the browser color scheme.
 Accent families are `gold` (the default, including when the attribute is
 absent), `neon` and `cobalt` (`data-jp-accent="cobalt"`). Accent colors primary
 actions, focus and selection.
@@ -77,8 +79,8 @@ actions, focus and selection.
 Active navigation uses a background change. The accent is not a page background.
 Semantic success, warning, error, and info stay independent of the accent.
 
-There is no light component theme. The Storybook light stage is a mat behind
-the story page. Docs in Storybook stay on a dark stage.
+Use the Storybook Theme control to change the story colors.
+The Stage control changes the Canvas background. Storybook Docs use a dark stage.
 
 ## Density
 

@@ -1,4 +1,5 @@
 import {
+  afterNextRender,
   afterRenderEffect,
   booleanAttribute,
   ChangeDetectionStrategy,
@@ -8,16 +9,15 @@ import {
   ElementRef,
   inject,
   input,
-  OnInit,
   output,
   signal,
   viewChild,
 } from '@angular/core';
+import { injectGeneratedId } from '../shared/generated-id';
 import { JP_MESSAGES } from '../../i18n';
 import { getFocusableElements } from '../shared/focus-trap';
 
 const SHELL_MOBILE_MEDIA = '(max-width: 48rem)';
-let nextShellId = 0;
 
 @Component({
   selector: 'jp-app-shell',
@@ -31,7 +31,8 @@ let nextShellId = 0;
     '(document:keydown)': 'onDocumentKeydown($event)',
   },
 })
-export class JpAppShell implements OnInit {
+export class JpAppShell {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly messages = inject(JP_MESSAGES);
   private readonly destroyRef = inject(DestroyRef);
 
@@ -42,9 +43,8 @@ export class JpAppShell implements OnInit {
 
   private previousFocus: HTMLElement | null = null;
   private lastMobileNavOpen = false;
-  private mobileMediaQuery: MediaQueryList | null = null;
 
-  readonly sidebarId = `jp-app-shell-sidebar-${++nextShellId}`;
+  readonly sidebarId = injectGeneratedId('jp-app-shell-sidebar');
   readonly isMobileViewport = signal(false);
 
   readonly sidebarCollapsed = input(false, { transform: booleanAttribute });
@@ -63,13 +63,15 @@ export class JpAppShell implements OnInit {
   );
 
   constructor() {
+    afterNextRender(() => this.observeViewport());
     afterRenderEffect(() => {
       const open = this.mobileNavOpen();
       const mobile = this.isMobileViewport();
 
       if (open && mobile && !this.lastMobileNavOpen) {
         if (!this.previousFocus) {
-          this.previousFocus = document.activeElement as HTMLElement | null;
+          this.previousFocus = this.host.nativeElement.ownerDocument
+            .activeElement as HTMLElement | null;
         }
         this.focusFirstInSidebar();
       }
@@ -85,16 +87,11 @@ export class JpAppShell implements OnInit {
     });
   }
 
-  ngOnInit(): void {
-    if (
-      typeof window === 'undefined' ||
-      typeof window.matchMedia !== 'function'
-    ) {
-      return;
-    }
-
-    this.mobileMediaQuery = window.matchMedia(SHELL_MOBILE_MEDIA);
-    this.isMobileViewport.set(this.mobileMediaQuery.matches);
+  private observeViewport(): void {
+    const win = this.host.nativeElement.ownerDocument.defaultView;
+    const query = win?.matchMedia?.(SHELL_MOBILE_MEDIA);
+    if (!query) return;
+    this.isMobileViewport.set(query.matches);
 
     const onChange = (event: MediaQueryListEvent) => {
       this.isMobileViewport.set(event.matches);
@@ -102,11 +99,10 @@ export class JpAppShell implements OnInit {
         this.mobileNavOpenChange.emit(false);
       }
     };
-
-    this.mobileMediaQuery.addEventListener('change', onChange);
-    this.destroyRef.onDestroy(() => {
-      this.mobileMediaQuery?.removeEventListener('change', onChange);
-    });
+    query.addEventListener('change', onChange);
+    this.destroyRef.onDestroy(() =>
+      query.removeEventListener('change', onChange),
+    );
   }
 
   toggleSidebar(): void {
@@ -153,7 +149,7 @@ export class JpAppShell implements OnInit {
 
     const first = focusables[0];
     const last = focusables[focusables.length - 1];
-    const active = document.activeElement;
+    const active = this.host.nativeElement.ownerDocument.activeElement;
 
     if (event.shiftKey && active === first) {
       event.preventDefault();

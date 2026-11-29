@@ -7,9 +7,8 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { injectGeneratedId } from '../shared/generated-id';
 import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-
-let nextSwitchId = 0;
 
 @Component({
   selector: 'jp-switch',
@@ -31,7 +30,7 @@ let nextSwitchId = 0;
   },
 })
 export class JpSwitch implements ControlValueAccessor {
-  private readonly generatedId = `jp-switch-${++nextSwitchId}`;
+  private readonly generatedId = injectGeneratedId('jp-switch');
   private readonly cvaDisabled = signal(false);
   private onChange: (value: boolean) => void = () => undefined;
   private onTouched: () => void = () => undefined;

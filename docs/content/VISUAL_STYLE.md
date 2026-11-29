@@ -1,7 +1,8 @@
 # Visual style
 
 Use the supplied October 2026 dashboard references for the component appearance.
-The system uses charcoal surfaces and a warm gold accent.
+The default theme uses charcoal surfaces and a warm gold accent.
+The light theme uses pale surfaces and dark text.
 
 ## Surfaces and controls
 
@@ -153,7 +154,7 @@ See the [Storybook reload report](../qa/STORYBOOK_RELOAD_REGRESSION.md).
 
 The default accent is `gold`.
 The `neon` and `cobalt` accents remain available through `data-jp-accent`.
-All accents use the same surface, corner and shadow tokens.
+All accents in a theme use the same surface, corner and shadow tokens.
 Storybook examples must follow the theme toolbar.
 Do not force an accent in a story unless that story tests the specific accent.
 

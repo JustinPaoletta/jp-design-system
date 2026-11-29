@@ -11,6 +11,8 @@
   --jp-primitive-color-accent-neon-500: #22c7bd;
   --jp-primitive-color-accent-neon-600: #149f98;
   --jp-primitive-color-accent-neon-700: #0d7c78;
+  --jp-primitive-color-accent-neon-800: #09615d;
+  --jp-primitive-color-accent-neon-900: #064e49;
   --jp-primitive-color-accent-cobalt-100: #dbe8ff;
   --jp-primitive-color-accent-cobalt-200: #b8d0ff;
   --jp-primitive-color-accent-cobalt-300: #8db2ff;
@@ -25,7 +27,10 @@
   --jp-primitive-color-accent-gold-500: #cda852;
   --jp-primitive-color-accent-gold-600: #bf9847;
   --jp-primitive-color-accent-gold-700: #8b6c32;
+  --jp-primitive-color-accent-gold-800: #77551d;
+  --jp-primitive-color-accent-gold-900: #624515;
   --jp-primitive-color-neutral-0: #ffffff;
+  --jp-primitive-color-neutral-25: #f8fafb;
   --jp-primitive-color-neutral-50: #f1f4f6;
   --jp-primitive-color-neutral-100: #dce2e7;
   --jp-primitive-color-neutral-200: #bdc7d0;
@@ -49,10 +54,12 @@
   --jp-primitive-color-state-warning-300: #f7c980;
   --jp-primitive-color-state-warning-500: #c98c31;
   --jp-primitive-color-state-warning-700: #8f5f1f;
+  --jp-primitive-color-state-warning-800: #7d501a;
   --jp-primitive-color-state-error-100: #ffe0e0;
   --jp-primitive-color-state-error-300: #f29b9b;
   --jp-primitive-color-state-error-500: #cf4d4d;
   --jp-primitive-color-state-error-700: #9b2f2f;
+  --jp-primitive-color-state-error-800: #792429;
   --jp-primitive-color-state-info-100: #dce8ff;
   --jp-primitive-color-state-info-300: #9cbaf7;
   --jp-primitive-color-state-info-500: #4b79d6;
@@ -125,6 +132,8 @@
   --jp-primitive-z-90: 90;
   --jp-primitive-z-100: 100;
   --jp-color-shell-scrim: rgba(7, 11, 19, 0.72);
+  --jp-color-chart-series-7: #c6a8e2;
+  --jp-color-chart-series-8: #e39464;
   --jp-size-control-xs: 1.5rem;
   --jp-size-control-sm: 2rem;
   --jp-size-control-md: 2.5rem;
@@ -342,6 +351,8 @@
   --jp-color-chart-series-1: var(--jp-color-accent-muted);
   --jp-color-chart-series-3: var(--jp-color-text-primary);
   --jp-color-chart-series-4: var(--jp-color-text-muted);
+  --jp-color-chart-series-5: var(--jp-color-state-success-border);
+  --jp-color-chart-series-6: var(--jp-color-state-error-border);
   --jp-color-chart-axis: var(--jp-color-text-secondary);
   --jp-color-chart-grid: var(--jp-color-border-default);
   --jp-font-label-sm: var(--jp-font-weight-medium) var(--jp-font-size-caption)/var(--jp-font-line-height-normal) var(--jp-font-family-base);
@@ -385,6 +396,82 @@
   --jp-color-chart-series-2: #7cffe9;
 }
 
+html[data-jp-theme="light"] {
+  --jp-color-code-keyword: #77551d;
+  --jp-color-code-string: #1f6f4a;
+  --jp-color-code-number: #3158a8;
+  --jp-color-surface-canvas: #f1f4f6;
+  --jp-color-surface-sunken: #f1f4f6;
+  --jp-color-surface-subtle: #f8fafb;
+  --jp-color-surface-raised: #ffffff;
+  --jp-color-surface-emphasis: #dce2e7;
+  --jp-color-surface-overlay: #ffffff;
+  --jp-color-text-primary: #0b1117;
+  --jp-color-text-secondary: #34414c;
+  --jp-color-text-muted: #4c5a65;
+  --jp-color-text-disabled: #697782;
+  --jp-color-border-subtle: #dce2e7;
+  --jp-color-border-default: #697782;
+  --jp-color-border-strong: #4c5a65;
+  --jp-color-shell-scrim: rgba(11, 17, 23, 0.48);
+  --jp-color-nav-item-bg-active: #dce2e7;
+  --jp-color-state-success-border: #1f6f4a;
+  --jp-color-state-success-text: #1f6f4a;
+  --jp-color-state-warning-border: #7d501a;
+  --jp-color-state-warning-text: #7d501a;
+  --jp-color-state-warning-strong: #7d501a;
+  --jp-color-state-error-border: #9b2f2f;
+  --jp-color-state-error-text: #9b2f2f;
+  --jp-color-state-info-border: #2d4f96;
+  --jp-color-state-info-text: #2d4f96;
+  --jp-color-button-destructive-bg-hover: #792429;
+  --jp-color-button-destructive-fg: #ffffff;
+  --jp-color-button-destructive-bg-pressed: #792429;
+  --jp-color-field-border-hover: #4c5a65;
+  --jp-color-selection-track: #697782;
+  --jp-color-selection-thumb: #ffffff;
+  --jp-color-chart-series-7: #734896;
+  --jp-color-chart-series-8: #a34f2b;
+  --jp-color-chart-grid: #bdc7d0;
+  --jp-elevation-overlay: 0 4px 16px rgba(0, 0, 0, 0.24);
+}
+
+html[data-jp-theme="light"],
+html[data-jp-theme="light"] [data-jp-accent="gold"] {
+  --jp-color-accent-soft: #77551d;
+  --jp-color-accent-muted: #77551d;
+  --jp-color-accent-solid: #77551d;
+  --jp-color-accent-strong: #624515;
+  --jp-color-accent-contrast: #ffffff;
+  --jp-color-accent-focus: #77551d;
+  --jp-color-chart-series-1: #77551d;
+  --jp-color-chart-series-2: #3158a8;
+}
+
+html[data-jp-theme="light"][data-jp-accent="neon"],
+html[data-jp-theme="light"] [data-jp-accent="neon"] {
+  --jp-color-accent-soft: #09615d;
+  --jp-color-accent-muted: #09615d;
+  --jp-color-accent-solid: #09615d;
+  --jp-color-accent-strong: #064e49;
+  --jp-color-accent-contrast: #ffffff;
+  --jp-color-accent-focus: #09615d;
+  --jp-color-chart-series-1: #09615d;
+  --jp-color-chart-series-2: #3158a8;
+}
+
+html[data-jp-theme="light"][data-jp-accent="cobalt"],
+html[data-jp-theme="light"] [data-jp-accent="cobalt"] {
+  --jp-color-accent-soft: #3158a8;
+  --jp-color-accent-muted: #223f7c;
+  --jp-color-accent-solid: #3158a8;
+  --jp-color-accent-strong: #223f7c;
+  --jp-color-accent-contrast: #ffffff;
+  --jp-color-accent-focus: #3158a8;
+  --jp-color-chart-series-1: #3158a8;
+  --jp-color-chart-series-2: #09615d;
+}
+
 [data-jp-density="compact"] {
   --jp-space-2xs: 0.125rem;
   --jp-space-xs: 0.25rem;
@@ -399,4 +486,30 @@
   --jp-size-control-md: 2rem;
   --jp-size-control-lg: 2.5rem;
   --jp-size-control-xl: 3rem;
+}
+
+[data-jp-accent="gold"],
+[data-jp-accent="neon"],
+[data-jp-accent="cobalt"] {
+  --jp-color-border-interactive: var(--jp-color-accent-solid);
+  --jp-color-nav-item-indicator: var(--jp-color-accent-muted);
+  --jp-color-focus-ring: var(--jp-color-accent-focus);
+  --jp-color-button-primary-bg: var(--jp-color-accent-solid);
+  --jp-color-button-primary-bg-hover: var(--jp-color-accent-strong);
+  --jp-color-button-primary-fg: var(--jp-color-accent-contrast);
+  --jp-color-button-primary-bg-pressed: var(--jp-color-accent-strong);
+  --jp-color-selection-track-checked: var(--jp-color-accent-solid);
+  --jp-color-selection-checkbox-bg-checked: var(--jp-color-accent-solid);
+  --jp-color-selection-checkbox-fg: var(--jp-color-accent-contrast);
+  --jp-color-badge-accent-bg: color-mix(in srgb, var(--jp-color-accent-muted) 12%, var(--jp-color-surface-subtle));
+  --jp-color-badge-accent-fg: var(--jp-color-accent-muted);
+  --jp-color-assistant-context-fg: var(--jp-color-accent-soft);
+}
+
+html[data-jp-theme="dark"] {
+  color-scheme: dark;
+}
+
+html[data-jp-theme="light"] {
+  color-scheme: light;
 }

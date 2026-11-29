@@ -4,8 +4,8 @@ import {
   booleanAttribute,
   input,
 } from '@angular/core';
+import { injectGeneratedId } from '../shared/generated-id';
 import { JP_DISCLOSURE_GROUP } from '../disclosure/disclosure-group';
-let nextAccordionId = 0;
 @Component({
   selector: 'jp-accordion',
   providers: [
@@ -22,7 +22,7 @@ let nextAccordionId = 0;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class JpAccordion {
-  readonly generatedId = `jp-accordion-${++nextAccordionId}`;
+  readonly generatedId = injectGeneratedId('jp-accordion');
   readonly id = input('');
   readonly multiple = input(false, { transform: booleanAttribute });
   readonly label = input.required<string>();

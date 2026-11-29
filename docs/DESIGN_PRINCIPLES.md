@@ -23,7 +23,7 @@ Spacing, colors, type and motion use semantic tokens.
 
 ## 4. Dark-First Clarity
 
-JP uses a dark theme.
+JP uses the dark theme by default and has an opt-in light theme.
 Text and controls must meet the documented WCAG AA contrast target.
 Tone changes and borders separate surfaces.
 Heavy shadows are not a substitute for clear structure.

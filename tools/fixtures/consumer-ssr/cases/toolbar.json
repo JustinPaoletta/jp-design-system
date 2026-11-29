@@ -1,0 +1,7 @@
+[
+  {
+    "name": "JpToolbar",
+    "selector": "jp-ssr-toolbar jp-toolbar [role=toolbar]",
+    "text": "Copy lineup"
+  }
+]

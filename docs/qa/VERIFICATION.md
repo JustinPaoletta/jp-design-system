@@ -518,7 +518,9 @@ there is no isolated one-component tree-shaking benchmark.
 
 These October 4 automated runs did not establish VoiceOver/NVDA usability or Windows high-contrast readability.
 They also did not establish actual browser zoom, physical touch or native picker-dialog behavior.
-The October 8 actual Chrome zoom inspection has the limited scope described above. Application approval, SSR/hydration support and maturity promotion also must have separate evidence.
+The October 8 Chrome zoom inspection has the scope described above.
+The [package fixture](../DISTRIBUTION.md#server-rendering-and-hydration) covers SSR and hydration.
+Product approval and maturity promotion each require their own evidence.
 These remain in [the task list](../../COMPONENT_EXPANSION_PLAN.md),
 [maintainer handoff](READINESS.md) and
 [manual QA](../../MANUAL_QA.md).

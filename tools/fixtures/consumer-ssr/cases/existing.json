@@ -1,0 +1,402 @@
+[
+  {
+    "name": "JpAccordion",
+    "selector": "jp-ssr-existing consumer-contracts jp-accordion summary",
+    "text": "Advanced"
+  },
+  {
+    "name": "JpAvatar",
+    "selector": "jp-ssr-existing consumer-contracts main > jp-avatar [role=img]",
+    "attribute": {
+      "name": "aria-label",
+      "value": "Package Consumer"
+    }
+  },
+  {
+    "name": "JpAvatarGroup",
+    "selector": "jp-ssr-existing consumer-contracts main > jp-avatar-group [role=group]",
+    "attribute": {
+      "name": "aria-label",
+      "value": "Reviewers"
+    }
+  },
+  {
+    "name": "JpBanner",
+    "selector": "jp-ssr-existing consumer-contracts main > jp-banner",
+    "text": "Ready for integration testing"
+  },
+  {
+    "name": "JpButton",
+    "selector": "jp-ssr-existing consumer-contracts form > jp-button button",
+    "text": "Save"
+  },
+  {
+    "name": "JpButtonGroup",
+    "selector": "jp-ssr-existing consumer-contracts main > jp-button-group",
+    "text": "Save"
+  },
+  {
+    "name": "JpCard",
+    "selector": "jp-ssr-existing consumer-contracts main > jp-card",
+    "text": "Edit"
+  },
+  {
+    "name": "JpCarousel",
+    "selector": "jp-ssr-existing consumer-contracts jp-carousel [aria-roledescription=carousel]",
+    "attribute": {
+      "name": "aria-label",
+      "value": "Reference"
+    }
+  },
+  {
+    "name": "JpCarouselSlide",
+    "selector": "jp-ssr-existing consumer-contracts jp-carousel [data-slide=\"0\"] p",
+    "text": "First"
+  },
+  {
+    "name": "JpCheckbox",
+    "selector": "jp-ssr-existing consumer-contracts main > jp-checkbox",
+    "text": "Accept terms"
+  },
+  {
+    "name": "JpCheckboxGroup",
+    "selector": "jp-ssr-existing consumer-contracts jp-checkbox-group fieldset",
+    "text": "Access"
+  },
+  {
+    "name": "JpChecklist",
+    "selector": "jp-ssr-existing consumer-contracts jp-checklist fieldset",
+    "text": "Tasks"
+  },
+  {
+    "name": "JpChart",
+    "selector": "jp-ssr-existing consumer-contracts jp-chart table",
+    "text": "18"
+  },
+  {
+    "name": "JpCodeBlock",
+    "selector": "jp-ssr-existing consumer-contracts main > jp-code-block code",
+    "text": "const value = 1;"
+  },
+  {
+    "name": "JpCombobox",
+    "selector": "jp-ssr-existing consumer-contracts form > jp-combobox",
+    "text": "Owner"
+  },
+  {
+    "name": "JpCopyButton",
+    "selector": "jp-ssr-existing consumer-contracts main > jp-copy-button button",
+    "attribute": {
+      "name": "type",
+      "value": "button"
+    }
+  },
+  {
+    "name": "JpDatePicker",
+    "selector": "jp-ssr-existing consumer-contracts main > jp-date-picker label",
+    "text": "Date"
+  },
+  {
+    "name": "JpDateRangePicker",
+    "selector": "jp-ssr-existing consumer-contracts main > jp-date-range-picker",
+    "text": "Dates"
+  },
+  {
+    "name": "JpDescriptionList",
+    "selector": "jp-ssr-existing consumer-contracts jp-description-list dd",
+    "text": "us-east-1"
+  },
+  {
+    "name": "JpDisclosure",
+    "selector": "jp-ssr-existing consumer-contracts jp-disclosure details",
+    "text": "Details"
+  },
+  {
+    "name": "JpDivider",
+    "selector": "jp-ssr-existing consumer-contracts main > jp-divider [aria-hidden]",
+    "attribute": {
+      "name": "aria-hidden",
+      "value": "true"
+    }
+  },
+  {
+    "name": "JpErrorSummary",
+    "selector": "jp-ssr-existing consumer-contracts main > jp-error-summary a",
+    "text": "Enter a value"
+  },
+  {
+    "name": "JpFieldControl",
+    "selector": "jp-ssr-existing consumer-contracts jp-form-field input",
+    "attribute": {
+      "name": "id",
+      "value": "consumer-native"
+    }
+  },
+  {
+    "name": "JpFileUpload",
+    "selector": "jp-ssr-existing consumer-contracts main > jp-file-upload label",
+    "text": "Files"
+  },
+  {
+    "name": "JpFormField",
+    "selector": "jp-ssr-existing consumer-contracts jp-form-field label",
+    "text": "Native field"
+  },
+  {
+    "name": "JpFormSection",
+    "selector": "jp-ssr-existing consumer-contracts jp-form-section legend",
+    "text": "Preferences"
+  },
+  {
+    "name": "JpIcon",
+    "selector": "jp-ssr-existing consumer-contracts main > jp-icon svg[role=img]",
+    "attribute": {
+      "name": "aria-label",
+      "value": "Complete"
+    }
+  },
+  {
+    "name": "JpInlineCode",
+    "selector": "jp-ssr-existing consumer-contracts main > code[jpInlineCode]",
+    "text": "Example"
+  },
+  {
+    "name": "JpInlineEdit",
+    "selector": "jp-ssr-existing consumer-contracts main > jp-inline-edit",
+    "text": "Package consumer"
+  },
+  {
+    "name": "JpInput",
+    "selector": "jp-ssr-existing consumer-contracts form > jp-input input",
+    "attribute": {
+      "name": "value",
+      "value": "Smoke project"
+    }
+  },
+  {
+    "name": "JpKeyboardHint",
+    "selector": "jp-ssr-existing consumer-contracts main > jp-keyboard-hint",
+    "text": "Control"
+  },
+  {
+    "name": "JpLink",
+    "selector": "jp-ssr-existing consumer-contracts main > a[jpLink]",
+    "attribute": {
+      "name": "href",
+      "value": "#settings"
+    }
+  },
+  {
+    "name": "JpList",
+    "selector": "jp-ssr-existing consumer-contracts main > jp-list",
+    "text": "Package consumer"
+  },
+  {
+    "name": "JpListItemTemplate",
+    "selector": "jp-ssr-existing consumer-contracts jp-list li span",
+    "text": "Package consumer"
+  },
+  {
+    "name": "JpLiveAnnouncer",
+    "selector": "jp-ssr-existing consumer-contracts jp-live-announcer [role=alert]",
+    "attribute": {
+      "name": "aria-live",
+      "value": "assertive"
+    }
+  },
+  {
+    "name": "JpMedia",
+    "selector": "jp-ssr-existing consumer-contracts main > jp-media figcaption",
+    "text": "Package preview"
+  },
+  {
+    "name": "JpMeter",
+    "selector": "jp-ssr-existing consumer-contracts jp-meter [role=meter]",
+    "attribute": {
+      "name": "aria-valuenow",
+      "value": "40"
+    }
+  },
+  {
+    "name": "JpMultiSelect",
+    "selector": "jp-ssr-existing consumer-contracts main > jp-multi-select",
+    "text": "Members"
+  },
+  {
+    "name": "JpNotificationList",
+    "selector": "jp-ssr-existing consumer-contracts main > jp-notification-list",
+    "text": "Review"
+  },
+  {
+    "name": "JpNumberStepper",
+    "selector": "jp-ssr-existing consumer-contracts jp-number-stepper label",
+    "text": "Seats"
+  },
+  {
+    "name": "JpOverflowChip",
+    "selector": "jp-ssr-existing consumer-contracts jp-overflow-chip [role=region]",
+    "attribute": {
+      "name": "aria-label",
+      "value": "Other items"
+    }
+  },
+  {
+    "name": "JpPageHeader",
+    "selector": "jp-ssr-existing consumer-contracts jp-page-header h1",
+    "text": "Package consumer"
+  },
+  {
+    "name": "JpPasswordField",
+    "selector": "jp-ssr-existing consumer-contracts jp-password-field input",
+    "attribute": {
+      "name": "type",
+      "value": "password"
+    }
+  },
+  {
+    "name": "JpProgress",
+    "selector": "jp-ssr-existing consumer-contracts jp-progress[role=progressbar]",
+    "attribute": {
+      "name": "aria-valuenow",
+      "value": "40"
+    }
+  },
+  {
+    "name": "JpRadioGroup",
+    "selector": "jp-ssr-existing consumer-contracts form > jp-radio-group",
+    "text": "Visibility"
+  },
+  {
+    "name": "JpRangeSlider",
+    "selector": "jp-ssr-existing consumer-contracts jp-range-slider legend",
+    "text": "Budget"
+  },
+  {
+    "name": "JpReorder",
+    "selector": "jp-ssr-existing consumer-contracts jp-reorder ol",
+    "attribute": {
+      "name": "aria-label",
+      "value": "Priorities"
+    }
+  },
+  {
+    "name": "JpReorderContent",
+    "selector": "jp-ssr-existing consumer-contracts jp-reorder li[data-row=one]",
+    "text": "First"
+  },
+  {
+    "name": "JpSchedulingCalendar",
+    "selector": "jp-ssr-existing jp-scheduling-calendar section.calendar",
+    "attribute": {
+      "name": "aria-label",
+      "value": "Appointments"
+    }
+  },
+  {
+    "name": "JpSearchField",
+    "selector": "jp-ssr-existing consumer-contracts jp-search-field input",
+    "attribute": {
+      "name": "type",
+      "value": "search"
+    }
+  },
+  {
+    "name": "JpSegmentedControl",
+    "selector": "jp-ssr-existing consumer-contracts jp-segmented-control",
+    "text": "Justin"
+  },
+  {
+    "name": "JpSkipLink",
+    "selector": "jp-ssr-existing consumer-contracts jp-skip-link a",
+    "attribute": {
+      "name": "href",
+      "value": "#consumer-native"
+    }
+  },
+  {
+    "name": "JpSlider",
+    "selector": "jp-ssr-existing consumer-contracts main > jp-slider label",
+    "text": "Volume"
+  },
+  {
+    "name": "JpSpinner",
+    "selector": "jp-ssr-existing consumer-contracts main > jp-spinner [role=status]",
+    "text": "Refreshing"
+  },
+  {
+    "name": "JpSplitButton",
+    "selector": "jp-ssr-existing consumer-contracts main > jp-split-button",
+    "text": "Create"
+  },
+  {
+    "name": "JpSplitPane",
+    "selector": "jp-ssr-existing consumer-contracts jp-split-pane section[aria-label=Detail]",
+    "text": "Detail"
+  },
+  {
+    "name": "JpStatusDot",
+    "selector": "jp-ssr-existing consumer-contracts jp-status-dot [role=img]",
+    "attribute": {
+      "name": "aria-label",
+      "value": "Online"
+    }
+  },
+  {
+    "name": "JpStepper",
+    "selector": "jp-ssr-existing consumer-contracts main > jp-stepper",
+    "text": "Details"
+  },
+  {
+    "name": "JpTable",
+    "selector": "jp-ssr-existing consumer-contracts jp-table#consumer-advanced-table caption",
+    "text": "Advanced table"
+  },
+  {
+    "name": "JpTabPanel",
+    "selector": "jp-ssr-existing consumer-contracts jp-tabs [role=tabpanel] jp-table caption",
+    "text": "Project members"
+  },
+  {
+    "name": "JpTabs",
+    "selector": "jp-ssr-existing consumer-contracts jp-tabs [role=tablist]",
+    "attribute": {
+      "name": "aria-label",
+      "value": "Project details"
+    }
+  },
+  {
+    "name": "JpTimePicker",
+    "selector": "jp-ssr-existing consumer-contracts main > jp-time-picker label",
+    "text": "Time"
+  },
+  {
+    "name": "JpTimeline",
+    "selector": "jp-ssr-existing consumer-contracts main > jp-timeline",
+    "text": "Created"
+  },
+  {
+    "name": "JpToggleButton",
+    "selector": "jp-ssr-existing consumer-contracts main > jp-toggle-button",
+    "text": "Favorite"
+  },
+  {
+    "name": "JpTreeTable",
+    "selector": "jp-ssr-existing consumer-contracts jp-tree-table table caption",
+    "text": "Projects"
+  },
+  {
+    "name": "JpTreeView",
+    "selector": "jp-ssr-existing consumer-contracts jp-tree-view [role=tree]",
+    "text": "Root"
+  },
+  {
+    "name": "JpVirtualTable",
+    "selector": "jp-ssr-existing consumer-contracts jp-virtual-table table",
+    "text": "Justin"
+  },
+  {
+    "name": "JpVisuallyHidden",
+    "selector": "jp-ssr-existing consumer-contracts main > span[jpVisuallyHidden]",
+    "text": "Accessible extra context"
+  }
+]

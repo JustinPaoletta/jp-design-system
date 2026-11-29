@@ -19,7 +19,7 @@ dismiss text, shell navigation labels and assistant role names use the token.
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Core UI                  | `pagination`, `dialog`, `toast`, `table`, `tableToolbar`, `combobox`, `assistant`, `appShell`, `button`, `progress`, `breadcrumbs`, `tabs`, `chip` |
 | Forms/content/feedback   | `forms`, `banner`, `drawer`, `checklist`, `stepper`, `numberStepper`, `rangeSlider`, `timeline`, `copy`, `overflow`                                |
-| Workflows                | `actions`, `dates`, `commands`, `inlineEdit`, `upload`, `notifications`                                                                            |
+| Workflows                | `actions`, `dates`, `commands`, `inlineEdit`, `upload`, `notifications`, `onboarding`                                                              |
 | Advanced/larger features | `media`, `tree`, `calendar`, `reorder`, `carousel`, `chart`, `virtualTable`                                                                        |
 
 The source inventory avoids duplicating dozens of defaults here. API guides

@@ -19,6 +19,7 @@ import {
   JpDatePicker,
   JpDateRangePicker,
   JpTimePicker,
+  JpVerificationCodeInput,
   JpErrorSummary,
   JpInlineAlert,
   JpTable,
@@ -43,6 +44,7 @@ import { ConsumerContracts } from './contracts';
     JpDatePicker,
     JpDateRangePicker,
     JpTimePicker,
+    JpVerificationCodeInput,
     JpErrorSummary,
     JpInlineAlert,
     JpTable,
@@ -54,7 +56,13 @@ import { ConsumerContracts } from './contracts';
     <main>
       <h1>Project settings</h1>
       <jp-error-summary [errors]="errors()" />
-      <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <form
+        [formGroup]="form"
+        [attr.data-code-status]="form.controls.verificationCode.status"
+        [attr.data-code-completions]="codeCompletions()"
+        (ngSubmit)="save()"
+        novalidate
+      >
         <jp-select
           label="Club role"
           name="role"
@@ -108,6 +116,21 @@ import { ConsumerContracts } from './contracts';
           required
           [step]="900"
         />
+        <jp-verification-code-input
+          id="consumer-verification-code"
+          label="Verification code"
+          name="verificationCode"
+          formControlName="verificationCode"
+          [error]="verificationCodeError()"
+          (completed)="recordCodeCompletion($event)"
+        />
+        <jp-button
+          type="button"
+          variant="secondary"
+          (click)="form.controls.verificationCode.reset()"
+        >
+          Clear verification code
+        </jp-button>
         <jp-button
           type="submit"
           [loading]="saving()"
@@ -188,7 +211,9 @@ class ConsumerApp {
       nonNullable: true,
     }),
     time: new FormControl('09:00', { nonNullable: true }),
+    verificationCode: new FormControl('', { nonNullable: true }),
   });
+  readonly codeCompletions = signal(0);
   readonly submitted = signal(false);
   readonly roles = [
     { value: 'admin', label: 'Manager' },
@@ -210,6 +235,11 @@ class ConsumerApp {
   ]);
   readonly showContracts = false;
   private attempts = 0;
+  recordCodeCompletion(code: string) {
+    if (code === this.form.controls.verificationCode.value) {
+      this.codeCompletions.update((count) => count + 1);
+    }
+  }
   projectError() {
     return this.submitted() && this.form.controls.project.invalid
       ? 'Enter a project name.'
@@ -225,6 +255,11 @@ class ConsumerApp {
       ? 'Choose an ordered date range.'
       : '';
   }
+  verificationCodeError() {
+    return this.submitted() && this.form.controls.verificationCode.invalid
+      ? 'Enter all six digits.'
+      : '';
+  }
   async save() {
     if (this.saving()) return;
     this.submitted.set(true);
@@ -233,6 +268,10 @@ class ConsumerApp {
         { controlId: 'consumer-project', message: this.projectError() },
         { controlId: 'consumer-email', message: this.emailError() },
         { controlId: 'consumer-window-start', message: this.windowError() },
+        {
+          controlId: 'consumer-verification-code',
+          message: this.verificationCodeError(),
+        },
       ].filter((error) => error.message),
     );
     if (this.form.invalid) {

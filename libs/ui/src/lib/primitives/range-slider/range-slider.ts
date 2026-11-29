@@ -8,11 +8,11 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { injectGeneratedId } from '../shared/generated-id';
 import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { JP_MESSAGES } from '../../i18n';
 import { clampNumber, positiveStep, snapNumber } from '../shared/number-utils';
 export type JpRangeValue = readonly [number, number];
-let nextRangeId = 0;
 @Component({
   selector: 'jp-range-slider',
   templateUrl: './range-slider.html',
@@ -50,7 +50,7 @@ export class JpRangeSlider implements ControlValueAccessor {
     String(value),
   );
   readonly id = input('');
-  private readonly generatedId = `jp-range-${++nextRangeId}`;
+  private readonly generatedId = injectGeneratedId('jp-range');
   readonly resolvedId = computed(() => this.id() || this.generatedId);
   readonly value = signal<JpRangeValue | null>(null);
   readonly isDisabled = computed(() => this.disabled() || this.formDisabled());

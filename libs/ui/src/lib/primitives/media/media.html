@@ -6,6 +6,7 @@
   >
     <!-- prettier-ignore -->
     @for(imageSrc of [src()];track imageSrc){<img
+      #image
       [src]="imageSrc"
       [alt]="alt()"
       [attr.srcset]="srcset() || null"

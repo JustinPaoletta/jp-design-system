@@ -8,9 +8,11 @@ import {
   JpHeading,
   JpInput,
   JpSelect,
+  JpStack,
   JpSwitch,
   JpTextarea,
 } from '@jp-design-system/ui';
+import { injectDocumentTheme } from '../../shared/document-theme';
 
 @Component({
   selector: 'app-controls-page',
@@ -24,6 +26,7 @@ import {
     JpSelect,
     JpCheckbox,
     JpDisclosure,
+    JpStack,
     JpSwitch,
   ],
   templateUrl: './controls.page.html',
@@ -31,6 +34,7 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ControlsPage {
+  readonly theme = injectDocumentTheme();
   readonly defaults = {
     email: 'fan@rays.example',
     notes: '',

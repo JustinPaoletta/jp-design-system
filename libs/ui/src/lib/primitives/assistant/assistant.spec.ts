@@ -325,8 +325,6 @@ describe('JpAssistantPanel + trigger', () => {
     const panel = mobileFixture.debugElement.query(
       By.directive(JpAssistantPanel),
     ).componentInstance as JpAssistantPanel;
-    panel.ngOnInit();
-
     expect(panel.isMobileViewport()).toBe(true);
     expect(panel.trapFocus()).toBe(false);
 

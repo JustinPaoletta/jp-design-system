@@ -1,0 +1,158 @@
+<label class="field-label" [id]="resolvedId() + '-label'" [for]="resolvedId()">
+  {{ label() }}
+</label>
+<button
+  #trigger
+  class="trigger"
+  type="button"
+  aria-haspopup="dialog"
+  [id]="resolvedId()"
+  [attr.aria-labelledby]="resolvedId() + '-label ' + resolvedId() + '-value'"
+  [attr.aria-describedby]="fieldError() ? resolvedId() + '-error' : hint() ? resolvedId() + '-hint' : null"
+  [attr.aria-invalid]="fieldError() ? true : null"
+  [attr.aria-disabled]="readonly() || null"
+  [attr.aria-expanded]="isOpen()"
+  [attr.aria-controls]="isOpen() ? resolvedId() + '-panel' : null"
+  [disabled]="isDisabled()"
+  (click)="toggle()"
+>
+  @if (appliedHex(); as color) {
+  <span
+    class="swatch"
+    aria-hidden="true"
+    [style.background-color]="color"
+  ></span>
+  }
+  <span class="trigger-value" [id]="resolvedId() + '-value'">
+    @if (appliedHex(); as color) {
+    <bdi class="hex-value" dir="ltr">{{ color }}</bdi>
+    } @else { {{ text().empty }} }
+  </span>
+  <svg class="chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" />
+  </svg>
+</button>
+<input
+  #backing
+  type="checkbox"
+  hidden
+  [attr.name]="name() || null"
+  [attr.checked]="!browser && appliedHex() ? '' : null"
+  [checked]="!!appliedHex()"
+  [value]="appliedHex() ?? ''"
+  [disabled]="isDisabled()"
+/>
+<input
+  #resetBacking
+  type="checkbox"
+  hidden
+  [attr.name]="name() || null"
+  [disabled]="isDisabled()"
+/>
+@if (fieldError()) {
+<p class="field-error" [id]="resolvedId() + '-error'">{{ fieldError() }}</p>
+} @else if (hint()) {
+<p class="field-hint" [id]="resolvedId() + '-hint'">{{ hint() }}</p>
+} @if (isOpen()) {
+<section
+  #panel
+  class="panel"
+  role="dialog"
+  [id]="resolvedId() + '-panel'"
+  [attr.aria-labelledby]="resolvedId() + '-panel-title'"
+  (pointerdown)="onPanelPointerdown($event)"
+  (mousedown)="onPanelPointerdown($event)"
+>
+  <p class="panel-title" [id]="resolvedId() + '-panel-title'">{{ label() }}</p>
+  <div class="hex-field">
+    <label class="field-label" [for]="resolvedId() + '-hex'"
+      >{{ text().hex }}</label
+    >
+    <div class="hex-row">
+      <input
+        #hex
+        class="hex-value"
+        type="text"
+        dir="ltr"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        [id]="resolvedId() + '-hex'"
+        [attr.aria-required]="required() || null"
+        [attr.aria-invalid]="draftError() ? true : null"
+        [attr.aria-describedby]="resolvedId() + (draftError() ? '-draft-error' : '-format')"
+        [value]="draft()"
+        (input)="editHex(hex.value)"
+        (keydown)="onHexKeydown($event)"
+      />
+      @if (draftHex(); as color) {
+      <span
+        class="swatch draft-swatch"
+        aria-hidden="true"
+        [style.background-color]="color"
+      ></span>
+      }
+    </div>
+    @if (draftError()) {
+    <p class="field-error" [id]="resolvedId() + '-draft-error'">
+      {{ draftError() }}
+    </p>
+    } @else {
+    <p class="field-hint" [id]="resolvedId() + '-format'">
+      {{ text().formatHint }}
+    </p>
+    }
+  </div>
+
+  @if (availablePresets().length) {
+  <fieldset class="presets">
+    <legend class="field-label">{{ text().presets }}</legend>
+    <div class="preset-list">
+      @for (preset of availablePresets(); track preset.value) {
+      <button
+        class="preset"
+        type="button"
+        [attr.aria-pressed]="draftHex() === preset.value"
+        (click)="editHex(preset.value)"
+      >
+        <span
+          class="swatch"
+          aria-hidden="true"
+          [style.background-color]="preset.value"
+        ></span>
+        <span class="preset-label">{{ preset.label }}</span>
+        @if (draftHex() === preset.value) {
+        <span class="selection-mark" aria-hidden="true">✓</span>
+        }
+      </button>
+      }
+    </div>
+  </fieldset>
+  }
+
+  <div class="ranges">
+    @for (range of ranges(); track range.key) {
+    <jp-slider
+      [id]="resolvedId() + '-' + range.key"
+      [label]="range.label"
+      [min]="0"
+      [max]="range.max"
+      [showNumberInput]="false"
+      [valueText]="range.valueText"
+      [ngModel]="range.value"
+      [ngModelOptions]="draftModel"
+      (ngModelChange)="editChannel(range.key, $event)"
+    />
+    }
+  </div>
+
+  <div class="actions">
+    <jp-button type="button" variant="secondary" (click)="close(true)"
+      >{{ text().cancel }}</jp-button
+    >
+    <jp-button type="button" [disabled]="!!draftError()" (click)="apply()"
+      >{{ text().apply }}</jp-button
+    >
+  </div>
+</section>
+}

@@ -79,8 +79,10 @@ jobs:
         env:
           CONSUMER_BROWSERS: chromium,firefox,webkit
 
-      - name: Pack checked-out package versions
-        run: npm exec -- nx run packages:pack
+      - name: Angular SSR and hydration
+        run: npm exec -- nx run packages:ssr-smoke
+        env:
+          CONSUMER_BROWSERS: chromium,firefox,webkit
 
       - name: Upload checked archives and evidence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -90,4 +92,5 @@ jobs:
           path: |
             dist/packages/archives
             dist/packages/consumer-smoke.json
+            dist/packages/consumer-ssr.json
             dist/qa/api-readiness.json

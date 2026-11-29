@@ -1,0 +1,35 @@
+<div class="jp-input__field">
+  @if (label()) {
+  <label class="jp-input__label" [attr.for]="resolvedId()">{{ label() }}</label>
+  }
+  <div class="jp-input__row">
+    <input
+      #control
+      class="jp-input__control"
+      type="text"
+      inputmode="numeric"
+      autocomplete="one-time-code"
+      dir="ltr"
+      [attr.id]="resolvedId()"
+      [attr.name]="name() || null"
+      [attr.aria-label]="ariaLabel() || null"
+      [attr.aria-describedby]="describedBy()"
+      [attr.aria-invalid]="isInvalid() ? true : null"
+      [attr.pattern]="pattern()"
+      [required]="required()"
+      [disabled]="isDisabled()"
+      [readOnly]="readonly()"
+      [value]="value()"
+      [style.--jp-field-height]="controlHeight()"
+      (input)="onInput(control, $event)"
+      (change)="commitEdit(control)"
+      (compositionend)="commitEdit(control)"
+      (blur)="onBlur()"
+    />
+  </div>
+  @if (error()) {
+  <p class="jp-input__error" [id]="errorId()" role="alert">{{ error() }}</p>
+  } @else if (hint()) {
+  <p class="jp-input__hint" [id]="hintId()">{{ hint() }}</p>
+  }
+</div>

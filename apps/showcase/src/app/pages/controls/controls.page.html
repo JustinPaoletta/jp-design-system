@@ -81,6 +81,16 @@
   </section>
 
   <jp-disclosure class="lineup-editor__preview" title="Preview settings">
-    <jp-switch [(ngModel)]="compact" name="compact">Compact density</jp-switch>
+    <jp-stack gap="xs">
+      <jp-switch [(ngModel)]="compact" name="compact"
+        >Compact density</jp-switch
+      >
+      <jp-switch
+        [ngModel]="theme.mode() === 'light'"
+        (ngModelChange)="theme.setMode($event ? 'light' : 'dark')"
+        name="lightTheme"
+        >Light theme</jp-switch
+      >
+    </jp-stack>
   </jp-disclosure>
 </div>

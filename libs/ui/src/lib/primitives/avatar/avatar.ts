@@ -1,10 +1,13 @@
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
   effect,
+  ElementRef,
   input,
   signal,
+  viewChild,
 } from '@angular/core';
 
 @Component({
@@ -15,6 +18,7 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class JpAvatar {
+  private readonly image = viewChild<ElementRef<HTMLImageElement>>('image');
   readonly name = input.required<string>();
   readonly src = input('');
   readonly size = input<'sm' | 'md' | 'lg'>('md');
@@ -28,6 +32,12 @@ export class JpAvatar {
     );
   });
   constructor() {
+    afterNextRender(() => {
+      const image = this.image()?.nativeElement;
+      if (!image?.complete || this.loaded() || this.failed()) return;
+      if (image.naturalWidth > 0) this.onLoad(this.src());
+      else this.onError(this.src());
+    });
     effect(() => {
       this.src();
       this.failed.set(false);

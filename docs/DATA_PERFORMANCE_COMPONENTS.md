@@ -6,61 +6,90 @@ errors, persistence, and business decisions.
 
 ## Chart integration
 
-`JpChart` uses Chart.js 4.5.1 (MIT), registered with only bar/line controllers,
-category/linear scales, their elements and tooltip. The engine is dynamically
-imported after browser rendering; importing another UI component does not eagerly
-load or register it. No Angular chart wrapper, date adapter, or canvas dependency
-is required. Engine instances are destroyed on teardown and data, chart type or theme changes;
-stale asynchronous imports cannot create a chart after teardown.
+The chart components load Chart.js 4.5.1 (MIT) in the browser when they render a plot.
+They register the controllers and elements for the selected chart type.
+The server renders the native table with the chart description and data.
+Chart.js starts after hydration.
+See the [bundle integration guidance](https://www.chartjs.org/docs/latest/getting-started/integration.html)
+and [canvas accessibility guidance](https://www.chartjs.org/docs/latest/general/accessibility.html).
 
-This integration follows the official
-[bundle integration guidance](https://www.chartjs.org/docs/latest/getting-started/integration.html).
-Chart.js canvas contents must have an accessible alternative, as described in its
-[accessibility guidance](https://www.chartjs.org/docs/latest/general/accessibility.html).
+### Common inputs and states
+
+- Supply a nonempty, document-unique `id` and a `label`. You can also supply a `description`.
+- Set `locale` and `formatOptions` to format chart numbers. The default is en-US with up to two decimal places.
+  Invalid format settings use the default.
+- Set `loading` while data loads. During refresh, valid data stays available.
+  Set `error` when the application cannot supply data. Handle the `retry` output to reload it.
+- Open "View chart data" to read the native table with a keyboard or with JavaScript disabled.
+  Forced colors opens the table and hides the plot.
+- If the chart engine fails, the table stays available.
+  In the doughnut and scatter charts, select "Retry" to retry the plot.
+- Set `--jp-chart-plot-height` to change the plot height. The default is `20rem`.
+  The doughnut uses this value as its maximum diameter.
+- Use `provideJpMessages({ chart: … })` to translate built-in text.
+
+The charts disable animation. The browser reads the chart colors from semantic tokens.
+Theme changes update the canvas with the current colors.
+The chart components release the engine instance when the chart changes or Angular removes it.
+
+### Bar and line charts
+
+`JpChart` compares up to four series across 500 categories.
+Set `type` to `bar` or `line`. The default is `bar`.
+Set `stacked` to `true` to stack the values in each bar category.
+The chart stacks positive and negative values on their respective sides of zero.
 
 ```html
-<jp-chart id="delivery" label="Completed work" description="Monthly team totals." [labels]="months" [series]="teams" type="line" locale="en-US" [formatOptions]="{ maximumFractionDigits: 0 }" />
+<jp-chart id="runs-by-inning" label="Runs by inning" [labels]="innings" [series]="clubs" type="bar" stacked />
 ```
 
-- `id` is document-unique and `label` is required. `description` is optional.
-- `labels` are category strings; `series: JpChartSeries[]` contain unique `id`,
-  `label`, and one finite number or explicit `null` for each category.
-- The supported contract is up to 500 categories and four series. Mismatched
-  lengths, duplicate/blank series identifiers, invalid numbers, and unsupported
-  types show a localized diagnostic instead of silently changing the dataset.
-  Empty labels/series show an empty state. Aggregate larger datasets first.
-- `type` is `bar` or `line`. `locale` and `formatOptions` apply to ticks, tooltips,
-  inspection values and the native data table. Invalid Intl configuration falls
-  back to en-US with two maximum fraction digits.
-- `hiddenSeries`/`hiddenSeriesChange` control legend visibility. Native pressed
-  buttons toggle series; hidden series remain available in the data table.
-  When all series are hidden, the message explains how to show them again.
-- `activeIndex`/`activeIndexChange` control a `jp-select` category field. Its readout
-  exposes tooltip-equivalent formatted values to keyboard and screen-reader users.
-- `loading`, `error`, and `retry` cover consumer data states. An engine failure
-  leaves the data controls usable.
-- During refresh, valid chart data keeps its canvas and data table.
-  The legend and category control stay in position and become disabled.
-  Without valid data, loading shows a placeholder.
-- The canvas has an image label; the native details/table gives all values,
-  including explicit missing values. Forced colors automatically opens the data
-  table and suppresses the canvas.
-- Chart.js animation is always disabled. Series have consistent numbered legend
-  swatches, distinct line dashes/point shapes, and semantic series colors.
-- Semantic tokens `color.chart.series-1` through `series-4`, `axis`, and `grid`
-  come from existing accent/neutral primitives. The first two series swap across
-  gold/neon/cobalt so they remain distinct. Theme and density attributes inherited
-  from ancestors are observed to redraw with current resolved CSS values.
-- Decimal formatting with `maximumFractionDigits: 0` uses whole-number axis ticks.
-  Other number formats keep automatic tick precision.
-- Set `controlsCollapsed` to `true` to put legend and inspection controls inside "View chart data".
-  The default is `false`. Forced-colors mode opens the data disclosure.
-- Set `--jp-chart-plot-height` to change the plot height. The default is `20rem`.
-- Built-in copy is supplied through `provideJpMessages({ chart: … })`.
+- Supply category strings in `labels`. Each `JpChartSeries` needs a distinct `id`, a `label`, and `values`.
+  Give each category one finite number or `null`. The table shows `null` as "No value".
+  If the data fails validation, correct the data and supply it again.
+- Use `hiddenSeries` and `hiddenSeriesChange` to control series visibility.
+  The native table includes values for hidden series.
+  When every series is hidden, the chart gives instructions to show a series.
+- Use `activeIndex` and `activeIndexChange` to control the "Inspect category" field.
+  The field and its readout expose the selected category values.
+- Set `controlsCollapsed` to `true` to move the legend and category control inside "View chart data".
+  The default is `false`.
+  During refresh, the legend and category control stay in position and become disabled.
+- With decimal formatting and `maximumFractionDigits: 0`, the value axis uses whole-number ticks.
 
-Not included: stacked/pie/time/scatter charts, arbitrary Chart.js configuration,
-streaming, zooming, financial plotting, exporting, or hundreds of series. Those
-must have a product requirement and their own accessibility/formatting contract.
+### Doughnut charts
+
+`JpDoughnutChart` shows the parts of a total.
+Supply up to eight `JpDoughnutChartSegment` items in `segments`.
+Each item contains a distinct `id`, a `label`, and a finite, nonnegative `value`.
+
+```html
+<jp-doughnut-chart id="pitch-mix" label="Bullpen pitch mix" segmentLabel="Pitch type" valueLabel="Pitches (count)" [segments]="pitchCounts" />
+```
+
+Set `segmentLabel` and `valueLabel` to name the table columns.
+The default column names are "Segment" and "Value".
+
+The plot uses each value's share of the total. The table and tooltip show the input values.
+Zero values stay in the table. If all values are zero, the component shows "All values are zero" with the table.
+If the input is empty, the component shows "No chart data".
+
+### Scatter charts
+
+`JpScatterChart` plots pairs of numbers on two linear axes.
+Supply up to four `JpScatterChartSeries` items with up to 500 points across all series.
+Each series contains a distinct `id`, a `label`, and `points`.
+Each `JpScatterChartPoint` has finite `x` and `y` coordinates.
+Points can share coordinates. The table includes each point in input order.
+
+```html
+<jp-scatter-chart id="practice-hits" label="Batting practice" xAxisLabel="Exit velocity (mph)" yAxisLabel="Launch angle (degrees)" [series]="battedBalls" />
+```
+
+Supply `xAxisLabel` and `yAxisLabel` to name the axes and the table columns.
+Include the units in these labels when applicable.
+Each series uses a different point shape.
+If all series are empty, the component shows "No chart data".
+If the data exceeds the limits or contains invalid values, correct the data and supply it again.
 
 ## Fixed-height virtual table
 

@@ -7,6 +7,7 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { injectGeneratedId } from '../shared/generated-id';
 import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 export interface JpRadioOption {
@@ -14,7 +15,6 @@ export interface JpRadioOption {
   label: string;
   disabled?: boolean;
 }
-let nextRadioGroupId = 0;
 @Component({
   selector: 'jp-radio-group',
   templateUrl: './radio-group.html',
@@ -30,7 +30,7 @@ let nextRadioGroupId = 0;
   host: { class: 'jp-radio-group' },
 })
 export class JpRadioGroup implements ControlValueAccessor {
-  private readonly generatedId = `jp-radio-group-${++nextRadioGroupId}`;
+  private readonly generatedId = injectGeneratedId('jp-radio-group');
   readonly options = input<readonly JpRadioOption[]>([]);
   readonly label = input('');
   readonly ariaLabel = input('');

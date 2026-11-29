@@ -4,7 +4,7 @@ JP ships keyboard behavior, roles, and focus movement for its components. The ap
 
 Maturity and the open assistive-technology inspection are in [Maturity](../governance/MATURITY.md) and [Acceptance](../governance/ACCEPTANCE.md). Quality commands are in [QUALITY.md](../QUALITY.md). The Storybook click-through list is [MANUAL_QA.md](../../MANUAL_QA.md).
 
-The dark theme targets WCAG AA contrast through semantic tokens. Status uses
+Both themes target WCAG AA contrast through semantic tokens. Status uses
 tone plus text. Do not encode status with color alone in application content.
 
 ## What JP implements
@@ -44,10 +44,9 @@ clipping and inert behavior. That limit is part of
 [compatibility](../governance/COMPATIBILITY.md) and
 [maturity](../governance/MATURITY.md).
 
-Generated ids are client counters or `Math.random()` values. Server rendering
-is not a contract. Pass a stable `id` on fields, radio groups, combobox, and
-tabs when the page must have one. Dialog, popover, and dropdown ids are not
-inputs.
+Hydration reuses generated IDs from the server.
+Pass an explicit `id` on a field, radio group, combobox or tabs for application links.
+See [Support](../localization/SUPPORT.md#ssr-and-hydration) for server rendering and hydration.
 
 ## What the application owns
 

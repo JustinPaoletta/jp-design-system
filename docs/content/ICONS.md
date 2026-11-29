@@ -1,25 +1,62 @@
 # Icons
 
-`JpIcon` is a preview component containing original JP outline glyphs on a
-16-unit grid. It ships in `@jp-design-system/ui`, adds no icon font or
-third-party icon dependency, and is covered by the repository MIT license.
-Existing projection slots also accept consumer-authored inline SVG.
+`JpIcon` is a preview component in `@jp-design-system/ui`.
+It contains 100 original JP glyphs on a 16-unit grid.
+The repository MIT license applies to these glyphs.
+Projection slots also accept inline SVG from the application.
 
 ## Built-in glyphs
 
-Names: `check`, `close`, `search`, `chevron-down`, `chevron-right`, `plus`,
-`minus`, `info`, `warning`, `user`, `copy`, `external-link`, `play`, `pause`. The typed
-`JpIconName` and `JP_ICON_PATHS` exports define the inventory. See
-[the icon API](../COMPONENT_EXPANSION.md) and
-[original source](../../libs/ui/src/lib/primitives/icon/icon.ts).
+| Use                     | Names                                                                                                                                                                                     |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actions                 | `check`, `close`, `search`, `plus`, `minus`, `edit`, `trash`, `save`, `undo`, `redo`, `refresh`, `print`, `share`, `copy`, `clipboard`                                                    |
+| Controls                | `filter`, `sort`, `settings`, `sliders`, `more-horizontal`, `more-vertical`, `zoom-in`, `zoom-out`, `expand`, `minimize`                                                                  |
+| Direction               | `arrow-start`, `arrow-end`, `arrow-up`, `arrow-down`, `chevron-start`, `chevron-end`, `chevron-right`, `chevron-up`, `chevron-down`, `chevrons-start`, `chevrons-end`, `chevrons-up-down` |
+| Navigation              | `home`, `menu`, `panel-start`, `external-link`, `link`, `link-off`, `log-in`, `log-out`                                                                                                   |
+| Status and help         | `info`, `warning`, `check-circle`, `error`, `bell`, `star`, `help`, `heart`, `bookmark`, `pin`                                                                                            |
+| Media                   | `play`, `pause`, `stop`, `skip-next`, `skip-previous`, `eye`, `eye-off`, `image`, `video`, `camera`, `mic`, `volume-up`, `volume-off`                                                     |
+| Files                   | `file`, `file-add`, `file-download`, `folder`, `folder-open`, `download`, `upload`, `paperclip`                                                                                           |
+| People and access       | `user`, `users`, `lock`, `unlock`, `shield`, `key`                                                                                                                                        |
+| Communication and place | `mail`, `message`, `phone`, `globe`, `map-pin`, `calendar`, `clock`                                                                                                                       |
+| Data and layout         | `grid`, `list`, `table`, `bar-chart`, `line-chart`                                                                                                                                        |
+| Systems and appearance  | `cloud`, `code`, `terminal`, `sun`, `moon`, `monitor`                                                                                                                                     |
 
-Sizes use semantic tokens: `sm`, `md` and `lg`. The default is `lg`.
+Use `JpIconName` for a glyph name and `JP_ICON_PATHS` for the path data.
+If application code handles every `JpIconName`, add cases or entries for new names.
+See [the icon API](../COMPONENT_EXPANSION.md#foundations-and-navigation) and
+[the source](../../libs/ui/src/lib/primitives/icon/icon.ts).
+
+In Storybook, open **Primitives / Foundations / Icon / Catalog**.
+Use **Find an icon** to search by name.
+Use the `size` and `variant` controls to examine the glyphs.
+
+Sizes `sm`, `md` and `lg` use semantic tokens. The default is `lg`.
 The sizes are 16px, 20px and 24px in both densities.
 The SVG viewBox remains a 16-unit grid.
 
 Keep icons inside the control's size limits.
 Use the size tokens instead of custom dimensions.
-Colors come from `currentColor` and semantic parent tokens.
+The primary color comes from `currentColor`.
+
+## Variants and color
+
+| Value          | Appearance                                                                  |
+| -------------- | --------------------------------------------------------------------------- |
+| `outline`      | Uses a 1.5-unit stroke. This is the default.                                |
+| `soft-outline` | Uses a 1.65-unit stroke. Enclosed bodies use a primary fill at 14% opacity. |
+| `solid`        | Uses a filled shape with transparent openings where necessary.              |
+| `two-tone`     | Uses the accent for a detail or a complete sign.                            |
+
+Use `accentColor` to set a CSS color for one two-tone icon.
+Omit `accentColor` or pass `null` to use the active theme accent.
+The other variants use the primary color.
+In forced colors, both tones use the same system color.
+
+In Storybook, open **Primitives / Foundations / Icon / Playground**.
+Select a style and an icon.
+In the **Two-tone** style, choose **Custom color** to set the second tone.
+Use the color picker or enter a value in **Hex**.
+**Reset to theme** restores the theme accent for the selected icon.
 
 ```html
 <jp-button>
@@ -30,6 +67,8 @@ Colors come from `currentColor` and semantic parent tokens.
 <jp-icon-button ariaLabel="Search players">
   <jp-icon name="search" />
 </jp-icon-button>
+
+<jp-icon name="calendar" variant="two-tone" accentColor="#7CA7FF" label="Game date" />
 ```
 
 ## Accessible meaning
@@ -57,6 +96,16 @@ consumer or historical Showcase artwork.
 
 ## Direction
 
-The built-in `chevron-right` mirrors automatically under an RTL ancestor. Other glyphs do not automatically mirror. Mirror additional projected directional arrows for previous/next/back through consumer styles, for example a wrapper with `:dir(rtl) { transform: scaleX(-1); }`. Avoid double-mirroring the built-in chevron.
+These glyphs mirror under an ancestor with `dir="rtl"`.
 
-Do not mirror close, plus, minus, check, search, status symbols or brand marks. Keep sort arrows vertical. A direction change must update any directional styling along with document `dir`.
+- `arrow-start`, `arrow-end`, `chevron-start`, `chevron-end`, `chevrons-start` and `chevrons-end`.
+- `panel-start`, `log-in`, `log-out`, `undo` and `redo`.
+- `chevron-right` also mirrors for compatibility.
+
+Other glyphs keep their orientation. The `sort` arrows stay vertical.
+The `skip-next` and `skip-previous` playback controls keep their orientation.
+In Storybook, open **Primitives / Foundations / Icon / Directions** to compare the layouts.
+
+For a projected arrow that points to the start or end, set the direction with application styles.
+For example, use `:dir(rtl) { transform: scaleX(-1); }` on the projected SVG.
+Let the built-in glyphs apply their own transforms.

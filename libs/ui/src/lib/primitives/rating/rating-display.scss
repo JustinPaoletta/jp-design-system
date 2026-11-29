@@ -1,0 +1,54 @@
+@use './star';
+
+:host {
+  --jp-rating-star-size: var(--jp-size-icon-md);
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--jp-space-2xs) var(--jp-space-sm);
+  max-inline-size: 100%;
+  color: var(--jp-color-foreground-primary);
+  font-family: var(--jp-font-family-base);
+}
+
+.stars {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--jp-space-2xs);
+  min-inline-size: 0;
+  color: var(--jp-color-foreground-secondary);
+}
+
+.star {
+  position: relative;
+  flex: none;
+}
+
+svg {
+  @include star.shape;
+}
+
+.fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  overflow: hidden;
+  color: var(--jp-color-accent-solid);
+}
+
+.fill svg {
+  position: absolute;
+  inset-inline-start: 0;
+  fill: currentColor;
+}
+
+.summary {
+  font-size: var(--jp-font-size-caption);
+}
+
+@media (forced-colors: active) {
+  .stars,
+  .fill {
+    color: CanvasText;
+  }
+}

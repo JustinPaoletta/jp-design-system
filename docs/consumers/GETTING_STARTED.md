@@ -39,7 +39,7 @@ does all of the following:
    without `--offline`. The registry lookup is for Angular, RxJS, and the
    other consumer dependencies. It does not publish JP.
 4. Compiles the application with `strictTemplates` through the workspace's installed Angular build tools.
-5. Runs the built application in Chromium, Firefox and WebKit across all three accents and both densities.
+5. Runs both themes with all three accents and both densities in Chromium, Firefox and WebKit.
 
 Runtime dependencies come from the temporary application's installation.
 There are no workspace path aliases or package symlinks.
@@ -84,8 +84,8 @@ The smoke application global stylesheet is:
 Point the Angular `styles` option at that file, the way the smoke
 `angular.json` points `styles` at `src/styles.css`. Import the styles once.
 
-`tokens.css` already contains `:root` tokens, all three accent families, and the
-compact overrides. The package guide treats
+`tokens.css` contains both themes, all three accent families, and the compact overrides.
+The package guide treats
 `@jp-design-system/tokens/tokens.compact.css` as an optional second export.
 The smoke consumer imports both stylesheets.
 This is the pair used by the package check.
@@ -122,10 +122,14 @@ export class SaveComponent {}
 Deep imports from `libs/`, generated bundle filenames, and internal component
 folders are not entry points.
 
-## Accent and density
+## Theme, accent and density
 
 `JP_DEFAULT_ACCENT` is `'gold'`. Accent families are `'gold'`, `'neon'` and `'cobalt'`.
 Density modes are `'default'` and `'compact'`.
+
+The default theme is `'dark'`. Set `data-jp-theme="light"` on `<html>` to use the light theme.
+Set `data-jp-theme="dark"` to switch back and select the native dark color scheme.
+Remove `data-jp-theme` to restore the default dark palette.
 
 The smoke root binds the accent attribute:
 
@@ -146,8 +150,8 @@ attributes belong on `<html>` or on a container that wraps the JP UI.
 `data-jp-density="default"` does not select a separate block; omit the
 attribute for default density.
 
-The Storybook light stage is a preview mat behind the story page. It is not a
-light component theme. See [Layout](./LAYOUT.md).
+Use the Storybook Theme control to change the story colors.
+The Stage control changes the Canvas background. See [Layout](./LAYOUT.md).
 
 ## Forms
 

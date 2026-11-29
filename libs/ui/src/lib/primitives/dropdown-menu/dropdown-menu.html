@@ -4,6 +4,7 @@
     class="jp-dropdown-menu__panel"
     role="menu"
     [attr.id]="menuId"
+    [attr.aria-label]="menuLabel()"
     [hidden]="!open()"
   >
     <ng-content />

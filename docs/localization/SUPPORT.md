@@ -38,13 +38,20 @@ Repeated `details.name` grouping is tested in the declared Chromium/Firefox/WebK
 
 ## SSR and hydration
 
-Server rendering and hydration are outside the current contract. Browser-only
-guards avoid some crashes but do not establish hydration support. Overlays
-measure layout and manage focus after render; shell/assistant behavior reads
-`matchMedia` and document focus. Generated IDs include random values and
-module counters that are not guaranteed to match across server/client runs.
-Explicit field/tab IDs support repeated client instances and focus links;
-they do not make the whole library hydration-safe.
+The UI package supports server rendering and hydration with Angular 22.
+The package fixture uses Angular 22.2.1 and installs the UI and token archives.
+
+Add `provideClientHydration()` to the providers for the server and browser.
+Give them the same initial inputs, locale, direction and translated messages.
+Use a different Angular `APP_ID` for each Angular application on the same page.
+
+Components reuse their IDs from the server during hydration.
+Generated IDs for new browser instances use a separate range.
+Supply explicit IDs for links or scripts that refer to a specific control.
+
+Native dialogs, viewport measurements and the chart canvas start in the browser.
+The server renders their initial markup and chart data.
+See [Distribution](../DISTRIBUTION.md#server-rendering-and-hydration) for fixture checks.
 
 ## Directional layout
 
