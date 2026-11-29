@@ -1,0 +1,45 @@
+<div class="jp-input__field">
+  @if (label()) {
+  <label class="jp-input__label" [attr.for]="resolvedId()">{{ label() }}</label>
+  }
+  <div class="jp-input__row">
+    <input
+      #control
+      class="jp-input__control"
+      type="text"
+      inputmode="decimal"
+      [id]="resolvedId()"
+      [attr.aria-label]="ariaLabel() || null"
+      [attr.aria-describedby]="describedBy()"
+      [attr.aria-invalid]="fieldError() ? true : null"
+      [required]="required()"
+      [disabled]="isDisabled()"
+      [readOnly]="readonly()"
+      [value]="displayValue()"
+      [style.--jp-field-height]="controlHeight()"
+      (focus)="onFocus(control)"
+      (input)="onInput($event)"
+      (compositionstart)="onCompositionStart()"
+      (compositionend)="onCompositionEnd(control)"
+      (blur)="onBlur(control)"
+      (invalid)="onInvalid()"
+    />
+  </div>
+  @if (name()) {
+  <input
+    #backing
+    type="checkbox"
+    hidden
+    [attr.name]="name()"
+    [value]="submittedValue() ?? ''"
+    [checked]="submittedValue() !== null"
+    [disabled]="isDisabled()"
+  />
+  } @if (fieldError()) {
+  <p class="jp-input__error" [id]="resolvedId() + '-error'" role="alert">
+    {{ fieldError() }}
+  </p>
+  } @else if (hint()) {
+  <p class="jp-input__hint" [id]="resolvedId() + '-hint'">{{ hint() }}</p>
+  }
+</div>

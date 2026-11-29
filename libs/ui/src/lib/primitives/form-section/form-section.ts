@@ -5,7 +5,7 @@ import {
   computed,
   input,
 } from '@angular/core';
-let nextSectionId = 0;
+import { injectGeneratedId } from '../shared/generated-id';
 @Component({
   selector: 'jp-form-section',
 
@@ -14,7 +14,7 @@ let nextSectionId = 0;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class JpFormSection {
-  private readonly generatedId = `jp-form-section-${++nextSectionId}`;
+  private readonly generatedId = injectGeneratedId('jp-form-section');
   readonly id = input('');
   readonly legend = input.required<string>();
   readonly hint = input('');

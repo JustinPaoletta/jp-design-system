@@ -14,6 +14,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
+import { injectGeneratedId } from '../shared/generated-id';
 import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { JpIcon } from '../icon/icon';
 import {
@@ -35,8 +36,6 @@ export type JpSelectOption = {
   label: string;
   disabled?: boolean;
 };
-
-let nextSelectId = 0;
 
 @Component({
   selector: 'jp-select',
@@ -71,7 +70,7 @@ export class JpSelect implements ControlValueAccessor {
   private readonly popup = viewChild<ElementRef<HTMLElement>>('popup');
   private readonly nativeControl =
     viewChild<ElementRef<HTMLSelectElement>>('nativeControl');
-  private readonly generatedId = `jp-select-${++nextSelectId}`;
+  private readonly generatedId = injectGeneratedId('jp-select');
   private readonly cvaDisabled = signal(false);
   private readonly nativeError = signal('');
   private overlayCleanup?: () => void;

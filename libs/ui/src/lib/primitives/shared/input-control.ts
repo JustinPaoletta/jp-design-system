@@ -9,6 +9,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { injectGeneratedId } from './generated-id';
 import { type ControlValueAccessor } from '@angular/forms';
 import { JP_MESSAGES } from '../../i18n';
 import {
@@ -18,8 +19,6 @@ import {
   JP_INPUT_TYPES,
 } from './primitive-types';
 import { controlSizeToCssVar, createStringUnionTransform } from './token-maps';
-
-let nextInputId = 0;
 
 @Directive({
   host: {
@@ -34,7 +33,7 @@ let nextInputId = 0;
 })
 export abstract class JpInputControl implements ControlValueAccessor {
   private readonly messages = inject(JP_MESSAGES);
-  private readonly generatedId = `jp-input-${++nextInputId}`;
+  private readonly generatedId = injectGeneratedId('jp-input');
   private readonly cvaDisabled = signal(false);
   private onChange: (value: string) => void = () => undefined;
   private onTouched: () => void = () => undefined;

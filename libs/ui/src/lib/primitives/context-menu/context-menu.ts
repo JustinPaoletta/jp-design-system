@@ -11,6 +11,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { injectGeneratedId } from '../shared/generated-id';
 import { JP_MESSAGES } from '../../i18n';
 import type { JpMenuAction } from '../split-button/split-button';
 import {
@@ -18,7 +19,6 @@ import {
   positionOverlay,
   registerOverlay,
 } from '../shared/overlay-manager';
-let nextContext = 0;
 @Component({
   selector: 'jp-context-menu',
   templateUrl: './context-menu.html',
@@ -40,7 +40,7 @@ export class JpContextMenu {
   private restoreTarget: HTMLElement | null = null;
   private usePoint = false;
   private readonly anchorRevision = signal(0);
-  readonly menuId = 'jp-context-' + ++nextContext;
+  readonly menuId = injectGeneratedId('jp-context');
   readonly label = input.required<string>();
   readonly actions = input<readonly JpMenuAction[]>([]);
   readonly triggerLabel = input(inject(JP_MESSAGES).actions.more);

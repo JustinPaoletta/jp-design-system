@@ -12,6 +12,32 @@ describe('JpAvatar', () => {
     fixture.detectChanges();
     return fixture;
   }
+  it.each([
+    [32, true],
+    [0, false],
+  ] as const)(
+    'recovers a completed photo with width %s without another event',
+    async (naturalWidth, loaded) => {
+      const complete = jest
+        .spyOn(HTMLImageElement.prototype, 'complete', 'get')
+        .mockReturnValue(true);
+      const width = jest
+        .spyOn(HTMLImageElement.prototype, 'naturalWidth', 'get')
+        .mockReturnValue(naturalWidth);
+      try {
+        const fixture = await mount({
+          name: 'Ada Lovelace',
+          src: '/photo.png',
+        });
+        expect(fixture.componentInstance.loaded()).toBe(loaded);
+        expect(fixture.componentInstance.failed()).toBe(!loaded);
+      } finally {
+        complete.mockRestore();
+        width.mockRestore();
+      }
+    },
+  );
+
   it('names the identity and falls back to initials on failed images, then retries a new URL', async () => {
     const f = await mount({ name: 'Ada Lovelace', src: '/broken.png' });
     const img = f.nativeElement.querySelector('img') as HTMLImageElement;

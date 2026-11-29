@@ -5,11 +5,16 @@ import { chromium, firefox, webkit } from 'playwright';
 import { expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-export async function checkConsumerRuntime(directory, diagnostics) {
-  const engines = { chromium, firefox, webkit };
+const engines = { chromium, firefox, webkit };
+
+function selectedEngines() {
   const selected = (process.env.CONSUMER_BROWSERS || 'chromium').split(',');
   if (selected.some((name) => !engines[name]))
     throw new Error('Unknown CONSUMER_BROWSERS engine');
+  return selected;
+}
+
+async function serveConsumer(directory) {
   const server = createServer(async (request, response) => {
     try {
       const pathname = decodeURIComponent(
@@ -44,6 +49,16 @@ export async function checkConsumerRuntime(directory, diagnostics) {
     server.listen(0, '127.0.0.1', resolve);
   });
   const baseURL = `http://127.0.0.1:${server.address().port}`;
+  const close = () =>
+    new Promise((resolve, reject) =>
+      server.close((error) => (error ? reject(error) : resolve())),
+    );
+  return { baseURL, close };
+}
+
+export async function checkConsumerRuntime(directory, diagnostics) {
+  const selected = selectedEngines();
+  const { baseURL, close } = await serveConsumer(directory);
   const results = [];
   const palettes = ['dark', 'light'].flatMap((theme) =>
     ['gold', 'neon', 'cobalt'].map((accent) => ({ theme, accent })),
@@ -129,6 +144,32 @@ export async function checkConsumerRuntime(directory, diagnostics) {
               ).toBe('admin');
               await page.getByRole('button', { name: 'Reset role' }).click();
               await expect(role).toHaveText('Scorekeeper');
+              const form = page.locator('form');
+              const code = page.getByRole('textbox', {
+                name: 'Verification code',
+              });
+              await expect(code).toHaveAttribute(
+                'autocomplete',
+                'one-time-code',
+              );
+              await code.fill('00-12 34');
+              await expect(code).toHaveValue('001234');
+              await expect(form).toHaveAttribute('data-code-completions', '1');
+              expect(
+                await form.evaluate((element) =>
+                  new FormData(element).getAll('verificationCode'),
+                ),
+              ).toEqual(['001234']);
+              await code.fill('01-23 4567');
+              await expect(code).toHaveValue('01234567');
+              await expect(form).toHaveAttribute('data-code-status', 'INVALID');
+              await expect(form).toHaveAttribute('data-code-completions', '1');
+              await page
+                .getByRole('button', { name: 'Clear verification code' })
+                .click();
+              await expect(code).toHaveValue('');
+              await expect(form).toHaveAttribute('data-code-status', 'VALID');
+              await expect(form).toHaveAttribute('data-code-completions', '1');
               // Exercise the distributed popup code, not only text entry.
               const launchDate = page.getByLabel('Launch date', {
                 exact: true,
@@ -227,6 +268,19 @@ export async function checkConsumerRuntime(directory, diagnostics) {
               await page
                 .getByRole('checkbox', { name: 'Notify members', exact: true })
                 .uncheck();
+              await code.fill('12345');
+              await page
+                .getByRole('button', { name: 'Save settings', exact: true })
+                .click();
+              await expect(summary).toBeFocused();
+              await summary
+                .getByRole('link', { name: 'Enter all six digits.' })
+                .click();
+              await expect(code).toBeFocused();
+              await expect(code).toHaveAccessibleDescription(
+                'Enter all six digits.',
+              );
+              await code.fill('');
               await page
                 .getByRole('button', { name: 'Save settings', exact: true })
                 .click();
@@ -334,8 +388,51 @@ export async function checkConsumerRuntime(directory, diagnostics) {
     }
     return results;
   } finally {
-    await new Promise((resolve, reject) =>
-      server.close((error) => (error ? reject(error) : resolve())),
-    );
+    await close();
+  }
+}
+
+export async function checkConsumerHarnesses(directory) {
+  const selected = selectedEngines();
+  const { baseURL, close } = await serveConsumer(directory);
+  const results = [];
+  try {
+    for (const name of selected) {
+      const browser = await engines[name].launch();
+      try {
+        const page = await browser.newPage({
+          viewport: { width: 1280, height: 900 },
+          reducedMotion: 'reduce',
+        });
+        const errors = [];
+        page.on('pageerror', (error) => errors.push(error.message));
+        const result = page.locator('smoke-root');
+        await page.goto(baseURL);
+        try {
+          await expect(result).toHaveAttribute(
+            'data-harness-status',
+            /^(passed|failed)$/,
+            { timeout: 30_000 },
+          );
+        } catch (error) {
+          if (errors.length) error.message += '\n' + errors.join('\n');
+          throw error;
+        }
+        const summary = await result.textContent();
+        if ((await result.getAttribute('data-harness-status')) !== 'passed') {
+          throw new Error(
+            'Packed harness fixture failed in ' + name + ': ' + summary,
+          );
+        }
+        expect(errors).toEqual([]);
+        results.push({ browser: name, passed: true, summary });
+        console.log('Packed harness fixture passed: ' + name);
+      } finally {
+        await browser.close();
+      }
+    }
+    return results;
+  } finally {
+    await close();
   }
 }

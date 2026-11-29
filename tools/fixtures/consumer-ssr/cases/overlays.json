@@ -1,0 +1,76 @@
+[
+  {
+    "name": "JpDialog",
+    "selector": "jp-ssr-overlays [data-ssr-initial-dialog] h2",
+    "text": "Review game notes"
+  },
+  {
+    "name": "JpDialogActions",
+    "selector": "jp-ssr-overlays [data-ssr-dialog-actions]",
+    "text": "Finish review"
+  },
+  {
+    "name": "JpDrawer",
+    "selector": "jp-ssr-overlays jp-drawer [jpDrawerActions]",
+    "text": "Use roster"
+  },
+  {
+    "name": "JpPopover",
+    "selector": "jp-ssr-overlays > section > jp-popover",
+    "text": "Open lineup options"
+  },
+  {
+    "name": "JpPopoverTrigger",
+    "selector": "jp-ssr-overlays [data-ssr-popover-trigger]",
+    "attribute": {
+      "name": "aria-expanded",
+      "value": "false"
+    }
+  },
+  {
+    "name": "JpPopoverContent",
+    "selector": "jp-ssr-overlays [data-ssr-popover-content]",
+    "attribute": {
+      "name": "aria-label",
+      "value": "Lineup options"
+    }
+  },
+  {
+    "name": "JpDropdownMenu",
+    "selector": "jp-ssr-overlays jp-dropdown-menu [role=menu]",
+    "text": "Copy lineup"
+  },
+  {
+    "name": "JpDropdownTrigger",
+    "selector": "jp-ssr-overlays jp-dropdown-menu [aria-haspopup=menu]",
+    "text": "Lineup actions"
+  },
+  {
+    "name": "JpDropdownMenuItem",
+    "selector": "jp-ssr-overlays jp-dropdown-menu [role=menuitem]",
+    "text": "Copy lineup"
+  },
+  {
+    "name": "JpTooltip",
+    "selector": "jp-ssr-overlays jp-tooltip button",
+    "text": "Lineup help"
+  },
+  {
+    "name": "JpContextMenu",
+    "selector": "jp-ssr-overlays jp-context-menu [role=group]",
+    "text": "Outfield lineup"
+  },
+  {
+    "name": "JpCommandPalette",
+    "selector": "jp-ssr-overlays jp-command-palette jp-dialog[data-jp-ssr-id]",
+    "attribute": {
+      "name": "class",
+      "value": "jp-dialog"
+    }
+  },
+  {
+    "name": "JpFocusTrap",
+    "selector": "jp-ssr-overlays [data-ssr-focus-trap] button:last-child",
+    "text": "Last lineup action"
+  }
+]

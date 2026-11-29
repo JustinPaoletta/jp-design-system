@@ -1,4 +1,5 @@
 import { JpIcon } from '../icon/icon';
+import { injectGeneratedId } from '../shared/generated-id';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -15,7 +16,6 @@ export interface JpFieldError {
   controlId: string;
   message: string;
 }
-let nextSummaryId = 0;
 @Component({
   selector: 'jp-error-summary',
   imports: [JpIcon, JpLink],
@@ -28,7 +28,7 @@ export class JpErrorSummary {
   private readonly messages = inject(JP_MESSAGES);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
-  private readonly generatedId = `jp-error-summary-${++nextSummaryId}`;
+  private readonly generatedId = injectGeneratedId('jp-error-summary');
   readonly id = input('');
   readonly title = input(this.messages.forms.errorSummary);
   readonly errors = input.required<readonly JpFieldError[]>();

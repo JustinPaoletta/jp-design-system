@@ -1,0 +1,10 @@
+[
+  {
+    "name": "JpFormattedNumberField",
+    "selector": "jp-ssr-formatted-number form:has(input[name='commission'][value='-0.125']) jp-formatted-number-field:has(label):has(input[name='invoice'][value='9007199254740993.1234567890123456789']) input[type='text']",
+    "attribute": {
+      "name": "value",
+      "value": "9.007.199.254.740.993,1234567890123456789 €"
+    }
+  }
+]

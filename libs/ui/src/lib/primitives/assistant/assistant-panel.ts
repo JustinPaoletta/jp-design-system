@@ -1,5 +1,7 @@
 import { JpIcon } from '../icon/icon';
+import { injectGeneratedId } from '../shared/generated-id';
 import {
+  afterNextRender,
   afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
@@ -8,7 +10,6 @@ import {
   ElementRef,
   inject,
   input,
-  OnInit,
   output,
   signal,
   viewChild,
@@ -26,8 +27,6 @@ import {
 } from './assistant.service';
 
 const ASSISTANT_MOBILE_MEDIA = '(max-width: 48rem)';
-
-let nextAssistantPanelId = 0;
 
 @Component({
   selector: 'jp-assistant-panel',
@@ -50,7 +49,8 @@ let nextAssistantPanelId = 0;
     '(document:keydown)': 'onDocumentKeydown($event)',
   },
 })
-export class JpAssistantPanel implements OnInit {
+export class JpAssistantPanel {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly jpMessages = inject(JP_MESSAGES);
   private readonly assistantService = inject(JpAssistantService);
   private readonly destroyRef = inject(DestroyRef);
@@ -67,8 +67,7 @@ export class JpAssistantPanel implements OnInit {
   private firstMessageId: number | undefined;
   private previousFocus: HTMLElement | null = null;
   private lastOpen = false;
-  private mobileMediaQuery: MediaQueryList | null = null;
-  readonly composerId = `jp-assistant-composer-${++nextAssistantPanelId}`;
+  readonly composerId = injectGeneratedId('jp-assistant-composer');
 
   readonly isMobileViewport = signal(false);
   readonly trapFocus = computed(() => this.isOpen() && this.isMobileViewport());
@@ -101,18 +100,22 @@ export class JpAssistantPanel implements OnInit {
   readonly draft = signal('');
 
   constructor() {
+    afterNextRender(() => this.observeViewport());
     afterRenderEffect(() => {
       const open = this.isOpen();
       const composer = this.composerRef()?.nativeElement;
       const mobile = this.isMobileViewport();
 
       if (open && !this.lastOpen) {
-        this.previousFocus = document.activeElement as HTMLElement | null;
+        this.previousFocus = this.host.nativeElement.ownerDocument
+          .activeElement as HTMLElement | null;
         composer?.focus();
       } else if (
         open &&
         mobile &&
-        !this.surfaceRef()?.nativeElement.contains(document.activeElement)
+        !this.surfaceRef()?.nativeElement.contains(
+          this.host.nativeElement.ownerDocument.activeElement,
+        )
       ) {
         composer?.focus();
       }
@@ -184,25 +187,19 @@ export class JpAssistantPanel implements OnInit {
     this.hasNewMessages.set(false);
   }
 
-  ngOnInit(): void {
-    if (
-      typeof window === 'undefined' ||
-      typeof window.matchMedia !== 'function'
-    ) {
-      return;
-    }
-
-    this.mobileMediaQuery = window.matchMedia(ASSISTANT_MOBILE_MEDIA);
-    this.isMobileViewport.set(this.mobileMediaQuery.matches);
+  private observeViewport(): void {
+    const win = this.host.nativeElement.ownerDocument.defaultView;
+    const query = win?.matchMedia?.(ASSISTANT_MOBILE_MEDIA);
+    if (!query) return;
+    this.isMobileViewport.set(query.matches);
 
     const onChange = (event: MediaQueryListEvent) => {
       this.isMobileViewport.set(event.matches);
     };
-
-    this.mobileMediaQuery.addEventListener('change', onChange);
-    this.destroyRef.onDestroy(() => {
-      this.mobileMediaQuery?.removeEventListener('change', onChange);
-    });
+    query.addEventListener('change', onChange);
+    this.destroyRef.onDestroy(() =>
+      query.removeEventListener('change', onChange),
+    );
   }
 
   cancelResponse(id: number): void {

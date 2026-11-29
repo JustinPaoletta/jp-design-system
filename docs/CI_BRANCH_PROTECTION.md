@@ -32,7 +32,7 @@ No deliberately failing merge was attempted.
 | Test                      | Unit coverage, static and live Storybook, Chromium/Firefox/WebKit functional and WCAG 2.1 A/AA checks; excludes visual titles |
 | Build                     | Type/template checks, production builds, release safety and public API evidence                                               |
 | Visual regression (macOS) | All six visual title prefixes, examined Chromium PNG comparisons without automatic updates                                    |
-| Package consumer          | Real tarball consumer; compilation and runtime flows in Chromium/Firefox/WebKit across accents and densities                  |
+| Package consumer          | Real tarball checks for browser runtime, SSR and hydration in Chromium, Firefox and WebKit                                    |
 | Runtime dependency audit  | Fails for any runtime or development dependency advisory; uploads the complete dependency audit                               |
 | Documentation links       | Relative file paths, writing rules and writing-check tests. This Docs job is not a required branch-protection context.        |
 

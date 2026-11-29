@@ -1,0 +1,43 @@
+[
+  {
+    "name": "JpAppShell",
+    "selector": "jp-ssr-shell jp-app-shell aside",
+    "text": "Match center home"
+  },
+  {
+    "name": "JpAppShellNavItem",
+    "selector": "jp-ssr-shell jp-app-shell-nav-item a",
+    "attribute": {
+      "name": "aria-current",
+      "value": "page"
+    }
+  },
+  {
+    "name": "JpAssistantMessage",
+    "selector": "jp-ssr-shell > jp-assistant-message",
+    "text": "The lineup is ready."
+  },
+  {
+    "name": "JpAssistantPanel",
+    "selector": "jp-ssr-shell jp-assistant-panel",
+    "attribute": {
+      "name": "class",
+      "value": "jp-assistant-panel"
+    }
+  },
+  {
+    "name": "JpAssistantTrigger",
+    "selector": "jp-ssr-shell button.jp-assistant-trigger",
+    "text": "Open fixture assistant"
+  },
+  {
+    "name": "JpToast",
+    "selector": "jp-ssr-shell > jp-toast",
+    "text": "Match saved"
+  },
+  {
+    "name": "JpToastOutlet",
+    "selector": "jp-ssr-shell jp-toast-outlet jp-toast",
+    "text": "Match entry added"
+  }
+]

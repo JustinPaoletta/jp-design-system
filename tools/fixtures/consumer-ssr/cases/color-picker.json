@@ -1,0 +1,7 @@
+[
+  {
+    "name": "JpColorPicker",
+    "selector": "jp-ssr-color-picker jp-color-picker button[aria-haspopup=dialog]",
+    "text": "#C69A54"
+  }
+]

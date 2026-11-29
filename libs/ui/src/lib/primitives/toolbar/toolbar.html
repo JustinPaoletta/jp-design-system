@@ -1,0 +1,96 @@
+<ng-template #actionContent let-action>
+  @if (action.pressed !== undefined) {
+  <span class="jp-toolbar__mark" aria-hidden="true">
+    @if (action.pressed) { <jp-icon name="check" size="sm" /> }
+  </span>
+  } @if (action.icon; as icon) { <jp-icon [name]="icon" size="sm" /> }
+  <span>{{ action.label }}</span>
+</ng-template>
+
+<ng-template #moreContent>
+  <span>{{ moreLabel() }}</span>
+  <jp-icon name="more-horizontal" size="sm" />
+</ng-template>
+
+<div
+  #frame
+  class="jp-toolbar"
+  [class.jp-toolbar--measured]="visibleCount() !== null"
+  role="toolbar"
+  [attr.aria-label]="label()"
+  tabindex="-1"
+>
+  @for (action of visibleActions(); track action.id) {
+  <button
+    #actionButton
+    class="jp-toolbar__control"
+    type="button"
+    [attr.data-jp-toolbar-action]="action.id"
+    [attr.aria-pressed]="action.pressed ?? null"
+    [disabled]="action.disabled ?? false"
+    [tabIndex]="tabStop() === action.id ? 0 : -1"
+    (focus)="focus(action.id)"
+    (keydown)="onToolbarKeydown($event, action.id)"
+    (click)="activate(action)"
+  >
+    <ng-container
+      *ngTemplateOutlet="actionContent; context: { $implicit: action }"
+    />
+  </button>
+  } @if (overflow().length) {
+  <jp-dropdown-menu
+    #menu
+    [open]="open()"
+    [menuLabel]="moreLabel()"
+    (openChange)="changeOpen($event)"
+  >
+    <button
+      #moreButton
+      jpDropdownTrigger
+      class="jp-toolbar__control jp-toolbar__more"
+      type="button"
+      [tabIndex]="tabStop() === moreControl ? 0 : -1"
+      (focus)="focus(moreControl)"
+      (keydown)="onToolbarKeydown($event, moreControl)"
+    >
+      <ng-container *ngTemplateOutlet="moreContent" />
+    </button>
+    @for (action of overflow(); track action.id) {
+    <button
+      #item
+      class="jp-dropdown-menu__item jp-toolbar__menu-item"
+      data-jp-dropdown-programmatic-item
+      type="button"
+      tabindex="-1"
+      [attr.role]="action.pressed === undefined ? 'menuitem' : 'menuitemcheckbox'"
+      [attr.aria-checked]="action.pressed ?? null"
+      [attr.data-jp-toolbar-action]="action.id"
+      [disabled]="action.disabled ?? false"
+      (keydown)="onMenuKeydown($event, menu, item)"
+      (click)="activate(action)"
+    >
+      <ng-container
+        *ngTemplateOutlet="actionContent; context: { $implicit: action }"
+      />
+    </button>
+    }
+  </jp-dropdown-menu>
+  }
+</div>
+
+@if (measureInBrowser()) {
+<div class="jp-toolbar__measurement" aria-hidden="true" inert>
+  <div #sizes class="jp-toolbar__size-row">
+    @for (action of actions(); track action.id) {
+    <span #actionSize class="jp-toolbar__control">
+      <ng-container
+        *ngTemplateOutlet="actionContent; context: { $implicit: action }"
+      />
+    </span>
+    }
+    <span #moreSize class="jp-toolbar__control jp-toolbar__more">
+      <ng-container *ngTemplateOutlet="moreContent" />
+    </span>
+  </div>
+</div>
+}

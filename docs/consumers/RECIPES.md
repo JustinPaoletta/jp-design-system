@@ -161,9 +161,9 @@ The application owns the transport, authorization, persistence, and content poli
 
 Tabs use manual activation.
 Arrow keys, Home and End move focus; Enter or Space selects.
-Supply explicit tab IDs for repeated instances or application focus links.
+Supply explicit tab IDs for application focus links.
 Supply one `ng-template jpTabPanel` for each value.
-SSR and hydration are outside the support contract.
+See [Support](../localization/SUPPORT.md#ssr-and-hydration) for server rendering and hydration.
 
 Use [Composition](COMPOSITION.md#navigation) for shell navigation and breadcrumb structure.
 Use [Layout](LAYOUT.md) for table overflow, theme, accent and density.

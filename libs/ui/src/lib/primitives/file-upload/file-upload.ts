@@ -10,6 +10,7 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { injectGeneratedId } from '../shared/generated-id';
 import { JP_MESSAGES } from '../../i18n';
 import { JpProgress } from '../progress/progress';
 export interface JpUploadItem {
@@ -28,7 +29,6 @@ export interface JpUploadAction {
   id: string;
   type: 'remove' | 'cancel' | 'retry';
 }
-let nextUpload = 0;
 @Component({
   selector: 'jp-file-upload',
   imports: [JpProgress],
@@ -41,7 +41,7 @@ export class JpFileUpload {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private actionFocus: { element: HTMLElement; id: string } | null = null;
   readonly messages = inject(JP_MESSAGES).upload;
-  private readonly generatedId = 'jp-upload-' + ++nextUpload;
+  private readonly generatedId = injectGeneratedId('jp-upload');
   constructor() {
     afterRenderEffect(() => {
       this.items();

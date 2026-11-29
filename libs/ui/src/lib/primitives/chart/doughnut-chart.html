@@ -1,0 +1,87 @@
+<figure [attr.aria-busy]="loading()">
+  <figcaption>{{ label() }}</figcaption>
+  @if (description()) {
+  <p [attr.id]="hasData() ? id() + '-description' : null">
+    {{ description() }}
+  </p>
+  } @if (loading() && (!hasData() || error())) {
+  <p class="state" role="status">{{ messages.loading }}</p>
+  } @else if (error()) {
+  <div class="state" role="alert">
+    <p>{{ error() }}</p>
+    <jp-button variant="secondary" (click)="retry.emit()"
+      >{{ messages.retry }}</jp-button
+    >
+  </div>
+  } @else if (invalid()) {
+  <p class="state" role="alert">{{ messages.invalid }}</p>
+  } @else if (!hasData()) {
+  <p class="state">{{ messages.empty }}</p>
+  } @else { @if (loading()) {
+  <span class="jp-refresh-status" role="status">{{ messages.loading }}</span>
+  } @if (maxValue() > 0) {
+  <div class="plot doughnut-plot" [attr.data-rendered]="plot.rendered()">
+    <canvas
+      #canvas
+      role="img"
+      [attr.aria-label]="label()"
+      [attr.aria-describedby]="description() ? id() + '-description' : null"
+    ></canvas>
+  </div>
+  <ul class="chart-key" role="list" [attr.aria-label]="segmentHeading()">
+    @for (segment of segments(); track segment.id) {
+    <li>
+      <span
+        class="chart-key__mark"
+        aria-hidden="true"
+        [style.background-color]="'var(--jp-color-chart-series-' + ($index + 1) + ')'"
+      ></span>
+      {{ segment.label }}
+    </li>
+    }
+  </ul>
+  } @else {
+  <p class="state">{{ zeroTotalMessage }}</p>
+  } @if (plot.engineError()) {
+  <div class="state">
+    <p role="status">{{ messages.failed }}</p>
+    <jp-button variant="secondary" (click)="dataSummary.focus(); plot.retry()"
+      >{{ messages.retry }}</jp-button
+    >
+  </div>
+  }
+  <details [open]="plot.forcedColors()">
+    <summary #dataSummary>
+      {{ messages.data }}<jp-icon name="chevron-down" size="sm" />
+    </summary>
+    <div
+      class="data"
+      tabindex="0"
+      role="region"
+      [attr.aria-label]="messages.data"
+    >
+      <table>
+        <caption>
+          {{ label() }}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ segmentHeading() }}</th>
+            <th scope="col" class="chart-value">
+              {{ valueLabel() || messages.value }}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (segment of segments(); track segment.id) {
+          <tr>
+            <th scope="row">{{ segment.label }}</th>
+            <td class="chart-value">{{ formatter().format(segment.value) }}</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </details>
+  }
+</figure>

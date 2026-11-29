@@ -32,7 +32,9 @@ Other zoom combinations remain open.
 They are not general merge gates in the current policy.
 
 A missing session is not a pass. JAWS is outside scope unless an application
-requirement names it. SSR and hydration are outside the current support rules.
+requirement names it.
+Add a [fixture case](../../tools/fixtures/consumer-ssr/README.md) for each new public component or directive.
+The package consumer check verifies SSR and hydration.
 
 ## Checklist
 

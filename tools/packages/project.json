@@ -41,6 +41,14 @@
         "command": "node tools/consumer-smoke.mjs"
       }
     },
+    "ssr-smoke": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["pack"],
+      "cache": false,
+      "options": {
+        "command": "node tools/consumer-ssr.mjs"
+      }
+    },
     "pack": {
       "executor": "nx:run-commands",
       "dependsOn": ["build"],

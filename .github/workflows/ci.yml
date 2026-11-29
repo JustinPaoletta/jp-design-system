@@ -162,6 +162,10 @@ jobs:
       - run: npx nx run packages:smoke
         env:
           CONSUMER_BROWSERS: chromium,firefox,webkit
+      - name: Angular SSR and hydration
+        run: npm exec -- nx run packages:ssr-smoke
+        env:
+          CONSUMER_BROWSERS: chromium,firefox,webkit
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
@@ -169,6 +173,8 @@ jobs:
           path: |
             dist/packages/consumer-smoke.json
             dist/packages/consumer-runtime
+            dist/packages/consumer-ssr.json
+            dist/packages/consumer-ssr
           if-no-files-found: ignore
 
   security:

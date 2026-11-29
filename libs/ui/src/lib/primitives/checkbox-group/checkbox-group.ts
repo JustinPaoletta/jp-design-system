@@ -7,9 +7,9 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { injectGeneratedId } from '../shared/generated-id';
 import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { type JpChoiceOption } from '../shared/selection-types';
-let nextGroupId = 0;
 @Component({
   selector: 'jp-checkbox-group',
   providers: [
@@ -35,7 +35,7 @@ export class JpCheckboxGroup implements ControlValueAccessor {
   readonly hint = input('');
   readonly error = input('');
   readonly id = input('');
-  private readonly generatedId = `jp-checkbox-group-${++nextGroupId}`;
+  private readonly generatedId = injectGeneratedId('jp-checkbox-group');
   readonly resolvedId = computed(() => this.id() || this.generatedId);
   readonly describedBy = computed(
     () =>
