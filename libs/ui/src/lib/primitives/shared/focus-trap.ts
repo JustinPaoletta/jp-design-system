@@ -15,6 +15,11 @@ export const JP_FOCUSABLE_SELECTOR = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(', ');
 
+export function getActiveElement(element: Element): Element | null {
+  const root = element.getRootNode() as Document | ShadowRoot;
+  return root.activeElement ?? element.ownerDocument.activeElement;
+}
+
 export function getFocusableElements(container: HTMLElement): HTMLElement[] {
   return Array.from(
     container.querySelectorAll<HTMLElement>(JP_FOCUSABLE_SELECTOR),
