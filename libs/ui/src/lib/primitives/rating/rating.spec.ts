@@ -5,7 +5,12 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+} from '@angular/forms';
 import { JpRating } from './rating';
 
 @Component({
@@ -60,6 +65,28 @@ class ResetHost {
   readonly group = new FormGroup({
     score: new FormControl(3, { nonNullable: true }),
   });
+}
+
+@Component({
+  imports: [FormsModule, JpRating],
+  template: `
+    <form ngNoForm>
+      <jp-rating [(ngModel)]="plain" name="plain-score" />
+    </form>
+    <form>
+      <jp-rating [(ngModel)]="registered" name="registered-score" />
+      <jp-rating
+        [(ngModel)]="standalone"
+        [ngModelOptions]="{ standalone: true }"
+        name="standalone-score"
+      />
+    </form>
+  `,
+})
+class TemplateResetHost {
+  plain: number | null = 2;
+  registered: number | null = 3;
+  standalone: number | null = 4;
 }
 
 async function mountResetHost(shadow = false) {
@@ -219,6 +246,93 @@ describe('JpRating', () => {
     });
     expect(fixture.componentInstance.standalone.value).toBe(4);
     expect(native.querySelectorAll('.filled')).toHaveLength(3);
+  });
+
+  it('resets template-driven ratings in both native and Angular forms', async () => {
+    await TestBed.configureTestingModule({
+      imports: [TemplateResetHost],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(TemplateResetHost);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const root: HTMLElement = fixture.nativeElement;
+    const [plain, angular] = root.querySelectorAll('form');
+    expect(Object.fromEntries(new FormData(plain))).toEqual({
+      'plain-score': '2',
+    });
+    expect(Object.fromEntries(new FormData(angular))).toEqual({
+      'registered-score': '3',
+      'standalone-score': '4',
+    });
+
+    plain.reset();
+    angular.reset();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(Array.from(new FormData(plain))).toEqual([]);
+    expect(Array.from(new FormData(angular))).toEqual([]);
+    expect(fixture.componentInstance.plain).toBeNull();
+    expect(fixture.componentInstance.registered).toBeNull();
+    expect(fixture.componentInstance.standalone).toBeNull();
+  });
+
+  it('preserves a rating reselected immediately after native reset', async () => {
+    const fixture = await mountResetHost();
+    const root: HTMLElement = fixture.nativeElement;
+    const form = root.querySelector('form');
+    const rating = form?.querySelector('jp-rating[name="standalone-score"]');
+    if (!form || !rating) throw new Error('Standalone rating fixture missing');
+    const control = fixture.componentInstance.standalone;
+    const changes = jest.fn();
+    control.setValue(4);
+    control.valueChanges.subscribe(changes);
+    fixture.detectChanges();
+    const fourth = rating.querySelectorAll('input')[3];
+
+    form.reset();
+    expect(fourth.checked).toBe(false);
+    fourth.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(new FormData(form).get('standalone-score')).toBe('4');
+    expect(control.value).toBe(4);
+    expect(changes).not.toHaveBeenCalled();
+  });
+
+  it('ignores a queued reset if the rating is moved to another form', async () => {
+    const fixture = await mountResetHost();
+    const root: HTMLElement = fixture.nativeElement;
+    const [form, otherForm] = root.querySelectorAll('form');
+    const rating = form.querySelector('jp-rating[name="standalone-score"]');
+    if (!rating) throw new Error('Standalone rating fixture missing');
+    rating.querySelectorAll('input')[3].click();
+    fixture.detectChanges();
+
+    form.reset();
+    otherForm.append(rating);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.standalone.value).toBe(4);
+    expect(rating.querySelectorAll('.filled')).toHaveLength(4);
+  });
+
+  it('ignores a queued reset when Angular destroys the rating', async () => {
+    const fixture = await mountResetHost();
+    const root: HTMLElement = fixture.nativeElement;
+    const form = root.querySelector('form');
+    if (!form) throw new Error('Rating reset fixture form missing');
+    const control = fixture.componentInstance.standalone;
+    control.setValue(4);
+    form.reset();
+    fixture.destroy();
+    await Promise.resolve();
+
+    expect(control.value).toBe(4);
   });
 
   it('keeps writes, resets and guarded values in sync with the rendered selection', async () => {
