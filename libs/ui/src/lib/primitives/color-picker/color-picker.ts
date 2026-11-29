@@ -356,8 +356,7 @@ export class JpColorPicker implements ControlValueAccessor, Validator {
     const form = this.backing()?.nativeElement.form;
     if (!form || event.target !== form) return;
 
-    // Wait for the reset event to finish dispatching so later listeners can cancel it.
-    queueMicrotask(() => {
+    const synchronize = () => {
       if (
         event.defaultPrevented ||
         this.destroyRef.destroyed ||
@@ -374,6 +373,11 @@ export class JpColorPicker implements ControlValueAccessor, Validator {
           (!directive.formDirective || directive.options?.standalone))
       )
         directive.control.reset();
+    };
+    queueMicrotask(() => {
+      // A trusted reset can still be bubbling at a microtask checkpoint.
+      if (event.eventPhase === Event.NONE) synchronize();
+      else setTimeout(synchronize, 0);
     });
   }
 
