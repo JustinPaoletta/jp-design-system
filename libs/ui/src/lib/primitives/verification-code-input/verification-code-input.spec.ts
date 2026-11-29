@@ -187,7 +187,7 @@ describe('JpVerificationCodeInput', () => {
     expect(host.completions).toEqual([]);
   });
 
-  it('keeps plain and standalone fields synchronized with native form resets', () => {
+  it('keeps plain and standalone fields synchronized with native form resets', async () => {
     const fixture = TestBed.createComponent(NativeResetForms);
     fixture.detectChanges();
     const [plainForm, standaloneForm] = (
@@ -204,18 +204,37 @@ describe('JpVerificationCodeInput', () => {
       once: true,
     });
     plainForm.reset();
+    await Promise.resolve();
+    expect(input.value).toBe('001234');
+    edit(input, '001234');
+    expect(completions).toEqual(['001234']);
+
+    window.addEventListener('reset', (event) => event.preventDefault(), {
+      once: true,
+    });
+    plainForm.reset();
+    await Promise.resolve();
     expect(input.value).toBe('001234');
     edit(input, '001234');
     expect(completions).toEqual(['001234']);
 
     plainForm.reset();
+    await Promise.resolve();
     expect(input.value).toBe('');
     expect(completions).toEqual(['001234']);
     edit(input, '001234');
     expect(completions).toEqual(['001234', '001234']);
 
     edit(standalone, '005678');
+    window.addEventListener('reset', (event) => event.preventDefault(), {
+      once: true,
+    });
     standaloneForm.reset();
+    await Promise.resolve();
+    expect(code.value).toBe('005678');
+    expect(standalone.value).toBe('005678');
+    standaloneForm.reset();
+    await Promise.resolve();
     expect(code.value).toBe('000111');
     expect(new FormData(standaloneForm).get('code')).toBe('000111');
     expect(completions).toEqual(['001234', '001234', '005678']);

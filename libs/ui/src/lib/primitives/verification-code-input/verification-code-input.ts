@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
   effect,
   ElementRef,
   forwardRef,
@@ -94,6 +95,7 @@ export class JpVerificationCodeInput
   readonly completed = output<string>();
 
   private readonly injector = inject(Injector);
+  private readonly destruction = inject(DestroyRef);
   private readonly control = viewChild<ElementRef<HTMLInputElement>>('control');
   private readonly generatedId = injectGeneratedId(
     'jp-verification-code-input',
@@ -208,23 +210,37 @@ export class JpVerificationCodeInput
 
   protected onFormReset(event: Event): void {
     const input = this.control()?.nativeElement;
-    if (!input?.form || input.form !== event.target || event.defaultPrevented)
-      return;
+    const form = input?.form;
+    if (!form || form !== event.target || event.defaultPrevented) return;
 
-    const directive = this.injector.get(NgControl, null, { self: true });
-    if (!directive) {
-      this.writeValue(input.defaultValue);
-      return;
-    }
+    const synchronize = () => {
+      if (
+        event.defaultPrevented ||
+        this.destruction.destroyed ||
+        input.form !== form
+      )
+        return;
 
-    // Angular form directives reset registered controls at the form.
-    if (
-      directive instanceof FormControlDirective ||
-      (directive instanceof NgModel &&
-        (!directive.formDirective || directive.options?.standalone))
-    )
-      directive.control.reset();
-    // The browser reads the native input's default after this event.
-    input.defaultValue = this.value();
+      const directive = this.injector.get(NgControl, null, { self: true });
+      if (!directive) {
+        this.writeValue(input.value);
+        return;
+      }
+
+      // Angular form directives reset registered controls at the form.
+      if (
+        directive instanceof FormControlDirective ||
+        (directive instanceof NgModel &&
+          (!directive.formDirective || directive.options?.standalone))
+      )
+        directive.control.reset();
+      input.value = this.value();
+    };
+
+    queueMicrotask(() => {
+      // A browser-initiated reset can still be bubbling during a microtask.
+      if (event.eventPhase === Event.NONE) synchronize();
+      else setTimeout(synchronize, 0);
+    });
   }
 }
