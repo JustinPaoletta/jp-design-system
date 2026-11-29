@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ViewEncapsulation } from '@angular/core';
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import {
   FormControl,
@@ -82,6 +82,18 @@ class StandaloneHost {
   });
   model: string | null = '9.25';
 }
+
+@Component({
+  imports: [JpFormattedNumberField],
+  encapsulation: ViewEncapsulation.ShadowDom,
+  template: `
+    <form>
+      <jp-formatted-number-field label="Amount" name="amount" />
+      <input type="hidden" name="amount" value="10" />
+    </form>
+  `,
+})
+class ShadowFormHost {}
 
 function typeValue(input: HTMLInputElement, value: string) {
   input.value = value;
@@ -514,10 +526,74 @@ describe('JpFormattedNumberField', () => {
     await standalone.whenStable();
     expect(new FormData(nativeForm).get('amount')).toBe('100');
     nativeForm.reset();
+    expect(new FormData(nativeForm).has('amount')).toBe(false);
     await standalone.whenStable();
     expect(new FormData(nativeForm).has('amount')).toBe(false);
     expect(plain.value).toBe('');
     expect(unnamed.value).toBe('');
+  });
+
+  it('resets the named field inside a shadow form without removing another field of the same name', async () => {
+    const shadowFixture = TestBed.createComponent(ShadowFormHost);
+    shadowFixture.detectChanges();
+    await shadowFixture.whenStable();
+    const root = (shadowFixture.nativeElement as HTMLElement)
+      .shadowRoot as ShadowRoot;
+    const shadowForm = root.querySelector('form') as HTMLFormElement;
+    const editor = shadowForm.querySelector(
+      'input[type="text"]',
+    ) as HTMLInputElement;
+    typeValue(editor, '75');
+    root.addEventListener('reset', (event) => event.preventDefault(), {
+      once: true,
+    });
+    shadowForm.reset();
+    expect(new FormData(shadowForm).getAll('amount')).toEqual(['75', '10']);
+    await shadowFixture.whenStable();
+    expect(editor.value).toBe('75');
+
+    shadowForm.reset();
+    expect(new FormData(shadowForm).getAll('amount')).toEqual(['10']);
+    await shadowFixture.whenStable();
+    expect(editor.value).toBe('');
+    // Re-entering the same value confirms the draft state reset too.
+    typeValue(editor, '75');
+    expect(new FormData(shadowForm).getAll('amount')).toEqual(['75', '10']);
+  });
+
+  it('preserves an edit or a model write made immediately after a native reset', async () => {
+    const standalone = TestBed.createComponent(StandaloneHost);
+    standalone.detectChanges();
+    await standalone.whenStable();
+    const [deferredForm, nativeForm] =
+      standalone.nativeElement.querySelectorAll(
+        'form',
+      ) as NodeListOf<HTMLFormElement>;
+    const editor = nativeForm.querySelector(
+      'input[type="text"]',
+    ) as HTMLInputElement;
+    typeValue(editor, '75');
+    nativeForm.reset();
+    expect(new FormData(nativeForm).has('amount')).toBe(false);
+    typeValue(editor, '75');
+
+    deferredForm.reset();
+    standalone.componentInstance.amount.setValue('7.25');
+    await standalone.whenStable();
+    expect(new FormData(nativeForm).get('amount')).toBe('75');
+    expect(new FormData(deferredForm).get('amount')).toBe('7.25');
+
+    window.addEventListener(
+      'reset',
+      () => standalone.componentInstance.amount.setValue('9.5'),
+      { once: true },
+    );
+    deferredForm.reset();
+    await standalone.whenStable();
+    expect(new FormData(deferredForm).get('amount')).toBe('9.5');
+    expect(
+      deferredForm.querySelector<HTMLInputElement>('input[type="text"]')?.value,
+    ).toBe('9.5');
   });
 
   it('keeps the edited values when a window listener cancels a native reset', async () => {

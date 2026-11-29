@@ -13,8 +13,9 @@ import { JpColorPicker, type JpColorPreset } from '@jp-design-system/ui';
         [presets]="presets"
         [formControl]="color"
       />
-      <output>{{ color.value }}</output>
     </form>
+    <!-- Keep the output outside native form reset in WebKit. -->
+    <output>{{ color.value }}</output>
   `,
 })
 export class Fixture {
