@@ -3,18 +3,26 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
   effect,
+  ElementRef,
   forwardRef,
+  inject,
+  Injector,
   input,
   output,
   signal,
   untracked,
+  viewChild,
 } from '@angular/core';
 import {
   type AbstractControl,
   type ControlValueAccessor,
+  FormControlDirective,
   NG_VALIDATORS,
   NG_VALUE_ACCESSOR,
+  NgControl,
+  NgModel,
   type ValidationErrors,
   type Validator,
 } from '@angular/forms';
@@ -51,6 +59,7 @@ function digitsOnly(value: string): string {
     '[attr.id]': 'null',
     '[class.jp-input--sm]': 'size() === "sm"',
     '[class.jp-input--lg]': 'size() === "lg"',
+    '(document:reset)': 'onFormReset($event)',
   },
   providers: [
     {
@@ -85,6 +94,9 @@ export class JpVerificationCodeInput
   });
   readonly completed = output<string>();
 
+  private readonly injector = inject(Injector);
+  private readonly destruction = inject(DestroyRef);
+  private readonly control = viewChild<ElementRef<HTMLInputElement>>('control');
   private readonly generatedId = injectGeneratedId(
     'jp-verification-code-input',
   );
@@ -194,5 +206,41 @@ export class JpVerificationCodeInput
 
   protected onBlur(): void {
     this.onTouched();
+  }
+
+  protected onFormReset(event: Event): void {
+    const input = this.control()?.nativeElement;
+    const form = input?.form;
+    if (!form || form !== event.target || event.defaultPrevented) return;
+
+    const synchronize = () => {
+      if (
+        event.defaultPrevented ||
+        this.destruction.destroyed ||
+        input.form !== form
+      )
+        return;
+
+      const directive = this.injector.get(NgControl, null, { self: true });
+      if (!directive) {
+        this.writeValue(input.value);
+        return;
+      }
+
+      // Angular form directives reset registered controls at the form.
+      if (
+        directive instanceof FormControlDirective ||
+        (directive instanceof NgModel &&
+          (!directive.formDirective || directive.options?.standalone))
+      )
+        directive.control.reset();
+      input.value = this.value();
+    };
+
+    queueMicrotask(() => {
+      // A browser-initiated reset can still be bubbling during a microtask.
+      if (event.eventPhase === Event.NONE) synchronize();
+      else setTimeout(synchronize, 0);
+    });
   }
 }
