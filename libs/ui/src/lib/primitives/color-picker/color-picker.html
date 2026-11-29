@@ -34,10 +34,20 @@
 </button>
 <input
   #backing
-  type="hidden"
+  type="checkbox"
+  hidden
   [attr.name]="name() || null"
+  [attr.checked]="!browser && appliedHex() ? '' : null"
+  [checked]="!!appliedHex()"
   [value]="appliedHex() ?? ''"
-  [disabled]="isDisabled() || !appliedHex()"
+  [disabled]="isDisabled()"
+/>
+<input
+  #resetBacking
+  type="checkbox"
+  hidden
+  [attr.name]="name() || null"
+  [disabled]="isDisabled()"
 />
 @if (fieldError()) {
 <p class="field-error" [id]="resolvedId() + '-error'">{{ fieldError() }}</p>

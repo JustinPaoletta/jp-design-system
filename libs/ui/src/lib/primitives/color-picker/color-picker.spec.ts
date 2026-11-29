@@ -56,6 +56,22 @@ class ReactiveHost {
 class NativeHost {}
 
 @Component({
+  imports: [JpColorPicker, ReactiveFormsModule],
+  template: `
+    <form>
+      <jp-color-picker
+        name="teamColor"
+        label="Team color"
+        [formControl]="color"
+      />
+    </form>
+  `,
+})
+class NonNullableHost {
+  readonly color = new FormControl(gold, { nonNullable: true });
+}
+
+@Component({
   imports: [JpColorPicker, FormsModule, JpDialog],
   template: `
     <jp-dialog
@@ -301,7 +317,7 @@ describe('JpColorPicker', () => {
     trigger.click();
     await render(fixture);
     expect(trigger.getAttribute('aria-expanded')).toBe('false');
-    expect(new FormData(form).get('teamColor')).toBe(gold);
+    expect(new FormData(form).getAll('teamColor')).toEqual([gold]);
     expect(color.value).toBe(gold);
 
     readonly.set(false);
@@ -366,6 +382,7 @@ describe('JpColorPicker', () => {
       once: true,
     });
     form.reset();
+    expect(new FormData(form).get('teamColor')).toBe(gold);
     await Promise.resolve();
     await render(fixture);
     expect(trigger.getAttribute('aria-expanded')).toBe('true');
@@ -375,6 +392,7 @@ describe('JpColorPicker', () => {
     ).toBe(blue);
 
     form.reset();
+    expect(new FormData(form).has('teamColor')).toBe(false);
     await Promise.resolve();
     await render(fixture);
     expect(trigger.getAttribute('aria-expanded')).toBe('false');
@@ -393,11 +411,83 @@ describe('JpColorPicker', () => {
     await render(fixture);
     input(fixture, blue);
     form.reset();
+    expect(new FormData(form).has('teamColor')).toBe(false);
     await Promise.resolve();
     await render(fixture);
     expect(trigger.getAttribute('aria-expanded')).toBe('false');
     expect(color.value).toBeNull();
     expect(new FormData(form).has('teamColor')).toBe(false);
+  });
+
+  it('submits a non-null Angular reset default immediately and keeps later writes', async () => {
+    const fixture = TestBed.createComponent(NonNullableHost);
+    const { color } = fixture.componentInstance;
+    color.setValue(blue);
+    await render(fixture);
+    const form = element<HTMLFormElement>(fixture, 'form');
+
+    window.addEventListener('reset', (event) => event.preventDefault(), {
+      once: true,
+    });
+    form.reset();
+    expect(new FormData(form).get('teamColor')).toBe(blue);
+    await Promise.resolve();
+    expect(color.value).toBe(blue);
+
+    form.reset();
+    expect(new FormData(form).get('teamColor')).toBe(gold);
+    await Promise.resolve();
+    expect(color.value).toBe(gold);
+
+    form.reset();
+    color.setValue(green);
+    await Promise.resolve();
+    await render(fixture);
+    expect(color.value).toBe(green);
+    expect(new FormData(form).get('teamColor')).toBe(green);
+
+    window.addEventListener('reset', () => color.setValue(blue), {
+      once: true,
+    });
+    form.reset();
+    await Promise.resolve();
+    expect(color.value).toBe(blue);
+    expect(new FormData(form).getAll('teamColor')).toEqual([blue]);
+  });
+
+  it('handles pointer presses and native reset inside a shadow root', async () => {
+    const fixture = TestBed.createComponent(NativeHost);
+    const wrapper = document.createElement('div');
+    document.body.append(wrapper);
+    wrapper.attachShadow({ mode: 'open' }).append(fixture.nativeElement);
+
+    try {
+      await render(fixture);
+      const trigger = element<HTMLButtonElement>(fixture, triggerSelector);
+      const form = element<HTMLFormElement>(fixture, 'form');
+      trigger.click();
+      await render(fixture);
+      input(fixture, blue);
+      await render(fixture);
+      const apply = button(fixture, 'Apply');
+      apply.dispatchEvent(
+        new MouseEvent('pointerdown', {
+          bubbles: true,
+          cancelable: true,
+          composed: true,
+        }),
+      );
+      apply.click();
+      expect(new FormData(form).get('teamColor')).toBe(blue);
+      await render(fixture);
+      form.reset();
+      expect(new FormData(form).has('teamColor')).toBe(false);
+      await Promise.resolve();
+      await render(fixture);
+      expect(trigger.textContent).toContain('No color selected');
+    } finally {
+      wrapper.remove();
+    }
   });
 
   it('ignores a queued Apply when the form has already reset or closed', async () => {
