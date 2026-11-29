@@ -1,6 +1,9 @@
+import { computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 import { expect, fireEvent, userEvent, waitFor, within } from 'storybook/test';
 
+import { JpSearchField } from '../search-field/search-field';
 import {
   JpIcon,
   JP_ICON_PATHS,
@@ -119,12 +122,30 @@ export const PlaygroundInteractions: Story = {
 };
 
 export const Catalog: Story = {
+  decorators: [moduleMetadata({ imports: [FormsModule, JpSearchField] })],
   parameters: { controls: { include: ['size', 'variant', 'accentColor'] } },
-  render: ({ size, variant, accentColor }) => ({
-    props: { iconNames, size, variant, accentColor },
-    template: `
+  render: ({ size, variant, accentColor }) => {
+    const query = signal('');
+    const matches = computed(() => {
+      const search = query().trim().toLowerCase().replace(/\s+/g, '-');
+      return iconNames.filter((name) => name.includes(search));
+    });
+    return {
+      props: { matches, query, size, variant, accentColor },
+      template: `
+      <div class="catalog-search">
+        <jp-search-field
+          label="Find an icon"
+          placeholder="Search by name"
+          [ngModel]="query()"
+          (ngModelChange)="query.set($event)"
+        />
+      </div>
+      <p class="catalog-count" role="status">
+        {{ matches().length }} matching {{ matches().length === 1 ? 'icon' : 'icons' }}
+      </p>
       <ul class="icon-catalog" role="list" aria-label="Built-in JP glyphs">
-        @for (name of iconNames; track name) {
+        @for (name of matches(); track name) {
           <li>
             <jp-icon [name]="name" [size]="size" [variant]="variant ?? 'outline'" [accentColor]="accentColor ?? null" />
             <code>{{ name }}</code>
@@ -132,8 +153,15 @@ export const Catalog: Story = {
         }
       </ul>
     `,
-    styles: [
-      `
+      styles: [
+        `
+        .catalog-search {
+          max-inline-size: 24rem;
+        }
+        .catalog-count {
+          color: var(--jp-color-text-secondary);
+          margin-block: var(--jp-space-sm);
+        }
         .icon-catalog {
           display: grid;
           grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
@@ -154,16 +182,57 @@ export const Catalog: Story = {
           overflow-wrap: anywhere;
         }
       `,
-    ],
+      ],
+    };
+  },
+};
+
+export const CatalogSearch: Story = {
+  ...Catalog,
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const search = canvas.getByRole('searchbox', { name: 'Find an icon' });
+    await expect(canvas.getAllByRole('listitem')).toHaveLength(
+      iconNames.length,
+    );
+
+    await userEvent.type(search, 'Map pin');
+    await expect(canvas.getByRole('listitem')).toHaveTextContent('map-pin');
+    await expect(canvas.getByRole('status')).toHaveTextContent(
+      '1 matching icon',
+    );
+
+    await userEvent.clear(search);
+    await userEvent.type(search, 'unlisted glyph');
+    await expect(canvas.queryByRole('listitem')).toBeNull();
+    await expect(canvas.getByRole('status')).toHaveTextContent(
+      '0 matching icons',
+    );
+  },
+};
+
+export const CatalogGeometry: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: () => ({
+    props: { iconNames, variants },
+    template: `
+      @for (variant of variants; track variant) {
+        <div>
+          @for (name of iconNames; track name) {
+            <jp-icon [name]="name" [variant]="variant" size="sm" [attr.data-name]="name" />
+          }
+        </div>
+      }
+    `,
   }),
   play: async ({ canvasElement }) => {
     const icons = Array.from(
-      canvasElement.querySelectorAll<SVGSVGElement>('.icon-catalog svg'),
+      canvasElement.querySelectorAll<SVGSVGElement>('jp-icon[data-name] svg'),
     );
-    await expect(icons).toHaveLength(iconNames.length);
+    await expect(icons).toHaveLength(iconNames.length * variants.length);
 
-    const invalid = iconNames.filter((_, index) => {
-      const svg = icons[index];
+    const invalid = icons.filter((svg) => {
       const paths = Array.from(svg.querySelectorAll('path'));
       const expected = svg.dataset['variant'] === 'two-tone' ? 2 : 1;
       return (
@@ -185,7 +254,12 @@ export const Catalog: Story = {
         })
       );
     });
-    await expect(invalid).toEqual([]);
+    await expect(
+      invalid.map((svg) => [
+        svg.parentElement?.dataset['name'],
+        svg.dataset['variant'],
+      ]),
+    ).toEqual([]);
   },
 };
 
@@ -193,6 +267,11 @@ const directionSamples = [
   { name: 'arrow-start', mirrors: true },
   { name: 'arrow-end', mirrors: true },
   { name: 'chevron-start', mirrors: true },
+  { name: 'chevron-end', mirrors: true },
+  { name: 'chevrons-end', mirrors: true },
+  { name: 'log-out', mirrors: true },
+  { name: 'undo', mirrors: true },
+  { name: 'skip-next', mirrors: false },
   { name: 'panel-start', mirrors: true },
   { name: 'chevron-right', mirrors: true },
   { name: 'arrow-up', mirrors: false },

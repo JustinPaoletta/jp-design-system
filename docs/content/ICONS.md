@@ -1,19 +1,25 @@
 # Icons
 
 `JpIcon` is a preview component in `@jp-design-system/ui`.
-It contains 44 original JP glyphs on a 16-unit grid.
+It contains 100 original JP glyphs on a 16-unit grid.
 The repository MIT license applies to these glyphs.
 Projection slots also accept inline SVG from the application.
 
 ## Built-in glyphs
 
-| Use                     | Names                                                                                                                                                                        |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Actions                 | `check`, `close`, `search`, `plus`, `minus`, `copy`, `edit`, `trash`, `download`, `upload`, `filter`, `settings`, `more-horizontal`, `refresh`, `sort`                       |
-| Navigation              | `chevron-down`, `chevron-right`, `chevron-up`, `chevron-start`, `arrow-start`, `arrow-end`, `arrow-up`, `arrow-down`, `home`, `menu`, `panel-start`, `external-link`, `link` |
-| Status and help         | `info`, `warning`, `check-circle`, `error`, `bell`, `star`, `help`                                                                                                           |
-| Playback and visibility | `play`, `pause`, `eye`, `eye-off`                                                                                                                                            |
-| People and work         | `user`, `calendar`, `clock`, `folder`, `file`                                                                                                                                |
+| Use                     | Names                                                                                                                                                                                     |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actions                 | `check`, `close`, `search`, `plus`, `minus`, `edit`, `trash`, `save`, `undo`, `redo`, `refresh`, `print`, `share`, `copy`, `clipboard`                                                    |
+| Controls                | `filter`, `sort`, `settings`, `sliders`, `more-horizontal`, `more-vertical`, `zoom-in`, `zoom-out`, `expand`, `minimize`                                                                  |
+| Direction               | `arrow-start`, `arrow-end`, `arrow-up`, `arrow-down`, `chevron-start`, `chevron-end`, `chevron-right`, `chevron-up`, `chevron-down`, `chevrons-start`, `chevrons-end`, `chevrons-up-down` |
+| Navigation              | `home`, `menu`, `panel-start`, `external-link`, `link`, `link-off`, `log-in`, `log-out`                                                                                                   |
+| Status and help         | `info`, `warning`, `check-circle`, `error`, `bell`, `star`, `help`, `heart`, `bookmark`, `pin`                                                                                            |
+| Media                   | `play`, `pause`, `stop`, `skip-next`, `skip-previous`, `eye`, `eye-off`, `image`, `video`, `camera`, `mic`, `volume-up`, `volume-off`                                                     |
+| Files                   | `file`, `file-add`, `file-download`, `folder`, `folder-open`, `download`, `upload`, `paperclip`                                                                                           |
+| People and access       | `user`, `users`, `lock`, `unlock`, `shield`, `key`                                                                                                                                        |
+| Communication and place | `mail`, `message`, `phone`, `globe`, `map-pin`, `calendar`, `clock`                                                                                                                       |
+| Data and layout         | `grid`, `list`, `table`, `bar-chart`, `line-chart`                                                                                                                                        |
+| Systems and appearance  | `cloud`, `code`, `terminal`, `sun`, `moon`, `monitor`                                                                                                                                     |
 
 Use `JpIconName` for a glyph name and `JP_ICON_PATHS` for the path data.
 If application code handles every `JpIconName`, add cases or entries for new names.
@@ -21,6 +27,7 @@ See [the icon API](../COMPONENT_EXPANSION.md#foundations-and-navigation) and
 [the source](../../libs/ui/src/lib/primitives/icon/icon.ts).
 
 In Storybook, open **Primitives / Foundations / Icon / Catalog**.
+Use **Find an icon** to search by name.
 Use the `size` and `variant` controls to examine the glyphs.
 
 Sizes `sm`, `md` and `lg` use semantic tokens. The default is `lg`.
@@ -89,8 +96,14 @@ consumer or historical Showcase artwork.
 
 ## Direction
 
-`arrow-start`, `arrow-end`, `chevron-start`, `panel-start` and `chevron-right` mirror under an ancestor with `dir="rtl"`.
+These glyphs mirror under an ancestor with `dir="rtl"`.
+
+- `arrow-start`, `arrow-end`, `chevron-start`, `chevron-end`, `chevrons-start` and `chevrons-end`.
+- `panel-start`, `log-in`, `log-out`, `undo` and `redo`.
+- `chevron-right` also mirrors for compatibility.
+
 Other glyphs keep their orientation. The `sort` arrows stay vertical.
+The `skip-next` and `skip-previous` playback controls keep their orientation.
 In Storybook, open **Primitives / Foundations / Icon / Directions** to compare the layouts.
 
 For a projected arrow that points to the start or end, set the direction with application styles.

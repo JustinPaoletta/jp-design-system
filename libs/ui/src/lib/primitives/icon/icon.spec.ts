@@ -38,9 +38,16 @@ describe('JpIcon', () => {
     expect(mirrored.sort()).toEqual([
       'arrow-end',
       'arrow-start',
+      'chevron-end',
       'chevron-right',
       'chevron-start',
+      'chevrons-end',
+      'chevrons-start',
+      'log-in',
+      'log-out',
       'panel-start',
+      'redo',
+      'undo',
     ]);
   });
 

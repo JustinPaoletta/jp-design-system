@@ -27,7 +27,7 @@ See the [Card reference review](../design-qa.md#card-reference-review) for the c
 | `JpKeyboardHint` / `jp-keyboard-hint`     | Required readonly `keys` array rendered with native `kbd` elements. Presentation only; applications own shortcuts.                                                                                                   |
 | `JpVisuallyHidden` / `[jpVisuallyHidden]` | Hides content visually while retaining it in the accessibility tree. Do not apply to interactive controls that must be visibly focusable.                                                                            |
 
-See [Icons](content/ICONS.md) for the 44 glyph names, direction rules and Storybook examples.
+See [Icons](content/ICONS.md) for the 100 glyph names, direction rules and Storybook examples.
 Name an icon-only action on its button. Leave its icon decorative.
 
 ```html
