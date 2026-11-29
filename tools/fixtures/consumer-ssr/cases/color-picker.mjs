@@ -40,4 +40,22 @@ export async function check(page) {
   await expect(trigger).toBeFocused();
   await expect(value).toHaveText('#164BA0');
   expect(await data()).toEqual([['jerseyColor', '#164BA0']]);
+
+  const afterCanceledReset = await fixture.locator('form').evaluate((form) => {
+    window.addEventListener('reset', (event) => event.preventDefault(), {
+      once: true,
+    });
+    form.reset();
+    return [...new FormData(form).entries()];
+  });
+  expect(afterCanceledReset).toEqual([['jerseyColor', '#164BA0']]);
+  await expect(value).toHaveText('#164BA0');
+
+  const afterReset = await fixture.locator('form').evaluate((form) => {
+    form.reset();
+    return [...new FormData(form).entries()];
+  });
+  expect(afterReset).toEqual([]);
+  await expect(value).toBeEmpty();
+  await expect(trigger).toHaveText(/No color selected/);
 }

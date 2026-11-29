@@ -20,6 +20,7 @@ import {
 import {
   type AbstractControl,
   type ControlValueAccessor,
+  FormControl,
   FormControlDirective,
   FormsModule,
   NgControl,
@@ -103,7 +104,6 @@ const standaloneModel = { standalone: true };
     '(focusout)': 'onFocusout($event)',
     '(document:keydown)': 'onDocumentKeydown($event)',
     '(document:pointerdown)': 'onDocumentPointerdown($event)',
-    '(document:reset)': 'onFormReset($event)',
   },
 })
 export class JpColorPicker implements ControlValueAccessor, Validator {
@@ -119,7 +119,7 @@ export class JpColorPicker implements ControlValueAccessor, Validator {
   readonly labels = input<Partial<JpColorPickerLabels>>({});
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
+  protected readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
   private readonly generatedId = injectGeneratedId('jp-color-picker');
@@ -128,11 +128,14 @@ export class JpColorPicker implements ControlValueAccessor, Validator {
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
   private readonly hex = viewChild<ElementRef<HTMLInputElement>>('hex');
   private readonly backing = viewChild<ElementRef<HTMLInputElement>>('backing');
+  private readonly resetBacking =
+    viewChild<ElementRef<HTMLInputElement>>('resetBacking');
   private readonly committed = signal<unknown>(null);
   private readonly formDisabled = signal(false);
   private readonly open = signal(false);
   private readonly channels = signal(initialHsl);
   private cleanupOverlay?: () => void;
+  private valueRevision = 0;
   private onChange: (value: string | null) => void = () => undefined;
   private onTouched: () => void = () => undefined;
   private onValidatorChange: () => void = () => undefined;
@@ -218,6 +221,18 @@ export class JpColorPicker implements ControlValueAccessor, Validator {
       this.required();
       untracked(() => this.onValidatorChange());
     });
+    afterRenderEffect((onCleanup) => {
+      const backing = this.backing()?.nativeElement;
+      const resetBacking = this.resetBacking()?.nativeElement;
+      if (!backing || !resetBacking || !this.browser) return;
+      const root = backing.getRootNode();
+      const reset = (event: Event) =>
+        this.onFormReset(event, backing, resetBacking);
+      root.addEventListener('reset', reset);
+      onCleanup(() => root.removeEventListener('reset', reset));
+      backing.defaultChecked = false;
+      untracked(() => this.syncNative());
+    });
     afterRenderEffect(() => {
       const panel = this.panel()?.nativeElement;
       const trigger = this.trigger()?.nativeElement;
@@ -234,6 +249,7 @@ export class JpColorPicker implements ControlValueAccessor, Validator {
   }
 
   writeValue(value: unknown): void {
+    this.valueRevision++;
     this.close();
     this.committed.set(value ?? null);
     this.syncNative();
@@ -293,6 +309,7 @@ export class JpColorPicker implements ControlValueAccessor, Validator {
     const current = this.appliedHex() ?? this.committed();
     this.close(true);
     if (value !== current) {
+      this.valueRevision++;
       this.committed.set(value);
       // Subscribers can read FormData before Angular renders the new value.
       this.syncNative();
@@ -331,8 +348,7 @@ export class JpColorPicker implements ControlValueAccessor, Validator {
     const host = this.host.nativeElement;
     if (
       this.isOpen() &&
-      event.target instanceof Node &&
-      !host.contains(event.target) &&
+      !event.composedPath().includes(host) &&
       claimOverlayEvent(this, event, host.ownerDocument)
     ) {
       this.close();
@@ -352,27 +368,49 @@ export class JpColorPicker implements ControlValueAccessor, Validator {
     }
   }
 
-  protected onFormReset(event: Event): void {
-    const form = this.backing()?.nativeElement.form;
-    if (!form || event.target !== form) return;
+  private onFormReset(
+    event: Event,
+    backing: HTMLInputElement,
+    resetBacking: HTMLInputElement,
+  ): void {
+    const form = backing.form;
+    if (!form || event.target !== form || event.defaultPrevented) return;
 
+    const directive = this.injector.get(NgControl, null, { self: true });
+    const standalone =
+      directive instanceof FormControlDirective ||
+      (directive instanceof NgModel &&
+        (!directive.formDirective || directive.options?.standalone));
+    const control = directive?.control;
+    const resetColor = !directive
+      ? null
+      : standalone && control instanceof FormControl
+        ? normalizeColorHex(control.defaultValue)
+        : this.appliedHex();
+    // Reset unchecks the applied-color input and checks this optional default.
+    // Keep the current checked state intact if a later listener cancels it.
+    const checked = resetBacking.checked;
+    resetBacking.value = resetColor ?? '';
+    resetBacking.defaultChecked = resetColor !== null;
+    resetBacking.checked = checked;
+
+    const revision = this.valueRevision;
     const synchronize = () => {
       if (
         event.defaultPrevented ||
         this.destroyRef.destroyed ||
-        this.backing()?.nativeElement.form !== form
+        backing.form !== form
       )
         return;
+      if (revision !== this.valueRevision) {
+        this.syncNative();
+        return;
+      }
 
-      const directive = this.injector.get(NgControl, null, { self: true });
       // FormGroupDirective and NgForm already reset their registered controls.
       if (!directive) this.writeValue(null);
-      else if (
-        directive instanceof FormControlDirective ||
-        (directive instanceof NgModel &&
-          (!directive.formDirective || directive.options?.standalone))
-      )
-        directive.control.reset();
+      else if (standalone) control?.reset();
+      else this.syncNative();
     };
     queueMicrotask(() => {
       // A trusted reset can still be bubbling at a microtask checkpoint.
@@ -384,10 +422,14 @@ export class JpColorPicker implements ControlValueAccessor, Validator {
   private syncNative(): void {
     if (!this.browser) return;
     const backing = this.backing()?.nativeElement;
-    if (backing) {
+    const resetBacking = this.resetBacking()?.nativeElement;
+    if (backing && resetBacking) {
       const value = this.appliedHex();
+      resetBacking.checked = false;
+      resetBacking.disabled = this.isDisabled();
       backing.value = value ?? '';
-      backing.disabled = this.isDisabled() || value === null;
+      backing.checked = value !== null;
+      backing.disabled = this.isDisabled();
     }
   }
 
