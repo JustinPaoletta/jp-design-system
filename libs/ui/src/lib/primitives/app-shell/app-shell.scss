@@ -205,7 +205,13 @@
     inset-inline-end: auto;
     width: min(var(--jp-size-sidebar-expanded), 85vw);
     z-index: var(--jp-z-shell-drawer);
+    visibility: hidden;
     transform: translateX(-100%);
+    // Keep the sidebar visible while it slides out. Its inert state removes
+    // it from keyboard navigation immediately after the application starts.
+    transition:
+      var(--jp-motion-transition-shell),
+      visibility 0s linear var(--jp-motion-duration-shell);
     border-inline-end: 1px solid var(--jp-color-shell-border);
     box-shadow: var(--jp-elevation-overlay);
   }
@@ -216,7 +222,9 @@
   }
 
   :host(.jp-app-shell--mobile-nav-open) .jp-app-shell__sidebar {
+    visibility: visible;
     transform: translateX(0);
+    transition-delay: 0s;
   }
 
   .jp-app-shell__scrim {
