@@ -1,8 +1,7 @@
 # Everyday workflow components
 
-Fourteen preview components and `JpAnnouncer` supply the workflow APIs described here.
+Import these preview APIs from `@jp-design-system/ui`.
 Showcase `/workflows` loads on demand and has a link from `/product-tools`.
-Import these APIs from `@jp-design-system/ui`.
 
 ## Commands and context actions
 
@@ -221,6 +220,52 @@ readonly presets: readonly JpColorPreset[] = [
 <jp-color-picker label="Jersey color" name="jerseyColor" [formControl]="color" [presets]="presets" />
 ```
 
+## Verification code entry
+
+Use `JpVerificationCodeInput` for a code of four to eight digits.
+The field accepts digits `0` through `9`.
+The Angular form value is a string and keeps leading zeros.
+The application verifies the code and controls submission.
+
+| Input                  | Default or behavior                                               |
+| ---------------------- | ----------------------------------------------------------------- |
+| `length`               | `6`. An invalid setting uses `6`.                                 |
+| `label`, `ariaLabel`   | Give the field an accessible name with `label` or `ariaLabel`.    |
+| `hint`, `error`        | `error` replaces the hint and sets `aria-invalid`.                |
+| `ariaDescribedBy`      | Adds external description IDs.                                    |
+| `id`, `name`           | Set the native field ID and form name. The field generates an ID. |
+| `required`, `invalid`  | Both default to `false`.                                          |
+| `disabled`, `readonly` | Both default to `false`.                                          |
+| `size`                 | `md`. Accepts `sm`, `md` and `lg`.                                |
+
+The native text field uses `inputmode="numeric"` and `autocomplete="one-time-code"`.
+Tab moves through the field once.
+The field keeps digit order from left to right in right-to-left layouts.
+The field removes spaces and hyphens from a paste.
+If an edit contains other characters, the field keeps the previous value.
+The field keeps extra digits so the user can correct the length.
+
+An optional empty value is valid.
+A required empty value gives the Angular error `required`.
+A value with too few or too many digits gives `verificationCodeLength` with `requiredLength` and `actualLength`.
+A form value with a different format gives `verificationCodeFormat`.
+Changes to `required` or `length` request Angular validation again.
+
+`completed` emits the string when a user edit changes the value to a code of the configured length.
+Programmatic writes and resets update the field value quietly.
+A native form reset restores the default value of a plain field.
+If the field uses an Angular form control, a form reset applies that control's reset value.
+Supply `name` to include the value in native `FormData`.
+Browser support determines whether the device offers a code suggestion.
+
+```ts
+readonly code = new FormControl('', { nonNullable: true });
+```
+
+```html
+<jp-verification-code-input label="Verification code" hint="Enter the code from the message." name="code" [formControl]="code" required />
+```
+
 ## File selection and upload queue
 
 `JpFileUpload` must have a label and accepts `items: JpUploadItem[]`.
@@ -383,6 +428,56 @@ The target must exist and be focusable or accept tabindex.
 
 Showcase includes a component example.
 In an application shell, place the link at the start of the page before navigation.
+
+## Onboarding
+
+`JpTeachingCallout` displays a named panel next to an element on the current page.
+Project the callout text and actions into the component.
+The application controls the `open` value.
+
+| Input or output | Type                  | Default or behavior                                                          |
+| --------------- | --------------------- | ---------------------------------------------------------------------------- |
+| `open`          | `boolean`             | `false`                                                                      |
+| `targetId`      | `string`              | Required. Supply the exact HTML element ID without `#`.                      |
+| `title`         | `string`              | Required. Names the panel.                                                   |
+| `opener`        | `HTMLElement \| null` | Captures the focused element at open when the input is `null`.               |
+| `dismissLabel`  | `string`              | `JP_MESSAGES.onboarding.dismiss`                                             |
+| `visitId`       | `string \| undefined` | Uses `targetId` when omitted. Supply a different value to start a new visit. |
+| `openChange`    | `boolean`             | Emits `false` when the user dismisses the panel.                             |
+
+Use a unique ID for each target.
+The callout uses `JpDialog` when the target is missing, hidden, offscreen or has a duplicate ID.
+If a visible target becomes unavailable, the current step moves to the modal.
+The modal stays open until the user leaves the visit or the application closes the callout.
+The component checks target visibility again for each new visit.
+
+Focus starts at the anchored panel heading. Tab can move to other controls on the page.
+In the modal, focus starts at Dismiss and Tab stays inside.
+Escape dismisses the topmost registered overlay.
+When the callout closes, focus returns to the opener if it is still available.
+Set `opener` when application code starts the tour or when a pointer click leaves focus elsewhere.
+
+`JpOnboardingTour` uses the callout for a sequence of steps on the same page.
+Supply `steps` as an array of `JpOnboardingStep` values.
+Each step has a stable, unique `id`, a `targetId`, a `title` and an optional `description`.
+The application owns start, resume and persistence through `activeStepId`.
+
+```html
+<button #starter type="button" (click)="activeStepId = 'lineup'">Start tour</button>
+<h2 id="lineup-target">Starting lineup</h2>
+<jp-onboarding-tour [steps]="steps" [opener]="starter" [(activeStepId)]="activeStepId" (tourEnded)="recordOutcome($event)" />
+```
+
+The tour stays closed when `activeStepId` is `null` or unknown, or when step IDs are empty or repeated.
+Previous and Next emit the adjacent ID through `activeStepIdChange`.
+Finish, Skip tour and Dismiss request a `null` active step.
+They emit `tourEnded` with `{ stepId, reason }` and the reason `finished`, `skipped` or `dismissed`.
+An application input change closes the tour without a `tourEnded` event.
+The optional `opener` takes the same value as on `JpTeachingCallout`.
+
+Translate tour action labels and the progress sentence with `JP_MESSAGES.onboarding`.
+Supply translated titles and descriptions in `steps`.
+Server rendering keeps the initial callout shell hidden. The browser measures the target after the initial render.
 
 All these APIs remain preview.
 See [verification and inspection limits](qa/VERIFICATION.md) for browser, assistive-technology, SSR and hydration support.

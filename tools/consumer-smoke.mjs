@@ -12,7 +12,10 @@ import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { checkConsumerRuntime } from './consumer-runtime.mjs';
+import {
+  checkConsumerHarnesses,
+  checkConsumerRuntime,
+} from './consumer-runtime.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(path.join(root, 'package.json'));
@@ -45,6 +48,42 @@ function versionsForReport() {
       require(`${name}/package.json`).version,
     ]),
   );
+}
+function install(packages = []) {
+  const args = [
+    'install',
+    ...packages,
+    '--no-audit',
+    '--no-fund',
+    '--registry=https://registry.npmjs.org',
+  ];
+  try {
+    run('npm', [...args, '--offline']);
+  } catch {
+    run('npm', args);
+  }
+}
+
+function consumerProject(browser, tsConfig, outputPath, options = {}) {
+  return {
+    projectType: 'application',
+    root: '',
+    sourceRoot: 'src',
+    architect: {
+      build: {
+        builder: '@angular/build:application',
+        options: {
+          browser,
+          index: 'src/index.html',
+          tsConfig,
+          outputPath,
+          outputHashing: 'none',
+          styles: ['src/styles.css'],
+          ...options,
+        },
+      },
+    },
+  };
 }
 try {
   await mkdir(artifacts, { recursive: true });
@@ -105,24 +144,17 @@ try {
   await json('angular.json', {
     version: 1,
     projects: {
-      consumer: {
-        projectType: 'application',
-        root: '',
-        sourceRoot: 'src',
-        architect: {
-          build: {
-            builder: '@angular/build:application',
-            options: {
-              browser: 'src/main.ts',
-              index: 'src/index.html',
-              tsConfig: 'tsconfig.json',
-              outputPath: 'dist/consumer',
-              outputHashing: 'none',
-              styles: ['src/styles.css'],
-            },
-          },
-        },
-      },
+      consumer: consumerProject(
+        'src/main.ts',
+        'tsconfig.json',
+        'dist/consumer',
+      ),
+      harnesses: consumerProject(
+        'src/harnesses.ts',
+        'tsconfig.harnesses.json',
+        'dist/harnesses',
+        { optimization: false },
+      ),
     },
   });
   await json('tsconfig.json', {
@@ -158,22 +190,46 @@ try {
 
   // Exact installed workspace versions, real tarballs, no workspace aliases/symlinks.
   // Prefer cache; on cache miss use only the official registry.
-  try {
-    run('npm', [
-      'install',
-      '--offline',
-      '--no-audit',
-      '--no-fund',
-      '--registry=https://registry.npmjs.org',
-    ]);
-  } catch {
-    run('npm', [
-      'install',
-      '--no-audit',
-      '--no-fund',
-      '--registry=https://registry.npmjs.org',
-    ]);
-  }
+  install();
+  const installedUi = path.join(temporary, 'node_modules/@jp-design-system/ui');
+  const ui = JSON.parse(
+    await readFile(path.join(installedUi, 'package.json'), 'utf8'),
+  );
+  const testing = ui.exports?.['./testing'];
+  if (
+    ui.peerDependenciesMeta?.['@angular/cdk']?.optional !== true ||
+    ui.dependencies?.['@angular/cdk'] ||
+    !testing?.types?.endsWith('.d.ts') ||
+    !testing?.default?.endsWith('.mjs')
+  )
+    throw new Error(
+      'UI archive lacks an optional CDK peer or testing entry point',
+    );
+  for (const entry of [testing.types, testing.default])
+    await access(path.join(installedUi, entry));
+  const primary = ui.exports['.'];
+  const primaryFiles = await Promise.all(
+    [primary.types, primary.default].map((entry) =>
+      readFile(path.join(installedUi, entry), 'utf8'),
+    ),
+  );
+  if (primaryFiles.some((contents) => contents.includes('@angular/cdk')))
+    throw new Error('The primary UI entry point refers to Angular CDK');
+  const consumerLock = JSON.parse(
+    await readFile(path.join(temporary, 'package-lock.json'), 'utf8'),
+  );
+  if (
+    Object.keys(consumerLock.packages).some((entry) =>
+      /(^|\/)node_modules\/@angular\/cdk$/.test(entry),
+    )
+  )
+    throw new Error('The normal UI consumer installed Angular CDK');
+  report.testingEntry = {
+    types: testing.types,
+    esm: testing.default,
+    installedCdk: false,
+  };
+
   // Keep runtime dependencies isolated. Reuse the exact workspace build tools
   // instead of installing a second copy of the complete compiler toolchain.
   const builder = path.join(temporary, 'build.mjs');
@@ -189,7 +245,7 @@ const builderHost = new WorkspaceNodeModulesArchitectHost(workspace, process.cwd
 const resolveBuilder = builderHost.resolveBuilder.bind(builderHost);
 builderHost.resolveBuilder = (name) => resolveBuilder(name, ${JSON.stringify(root)});
 const architect = new Architect(builderHost);
-const run = await architect.scheduleTarget({project: 'consumer', target: 'build'});
+const run = await architect.scheduleTarget({project: process.argv[2] || 'consumer', target: 'build'});
 try { const result = await run.result; if (!result.success) process.exitCode = 1; }
 finally { await run.stop(); }
 `,
@@ -210,6 +266,23 @@ finally { await run.stop(); }
     path.join(temporary, 'dist/consumer/browser'),
     path.join(artifacts, 'consumer-runtime'),
   );
+  const cdk = require('@angular/cdk/package.json').version;
+  install(['--save-dev', '--save-exact', '@angular/cdk@' + cdk]);
+  await json('tsconfig.harnesses.json', {
+    extends: './tsconfig.json',
+    files: ['src/harnesses.ts'],
+  });
+  await cp(
+    path.join(root, 'tools/fixtures/consumer/harnesses.ts'),
+    path.join(temporary, 'src/harnesses.ts'),
+  );
+  run(process.execPath, [builder, 'harnesses']);
+  report.testingHarnesses = {
+    cdk,
+    browsers: await checkConsumerHarnesses(
+      path.join(temporary, 'dist/harnesses/browser'),
+    ),
+  };
   report.passed = true;
   console.log(
     `Isolated Angular ${report.angular} tarball consumer build passed.`,

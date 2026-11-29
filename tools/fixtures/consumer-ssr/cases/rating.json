@@ -1,0 +1,15 @@
+[
+  {
+    "name": "JpRating",
+    "selector": "jp-ssr-rating jp-rating:first-of-type input[value='3']",
+    "attribute": { "name": "name", "value": "ballpark" }
+  },
+  {
+    "name": "JpRatingDisplay",
+    "selector": "jp-ssr-rating jp-rating-display",
+    "attribute": {
+      "name": "aria-label",
+      "value": "Fan rating, 3.5 out of 5 stars"
+    }
+  }
+]

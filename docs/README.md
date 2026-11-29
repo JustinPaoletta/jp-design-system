@@ -13,13 +13,14 @@ record its limits. Remaining delivery work belongs in the
 - [Component expansion](COMPONENT_EXPANSION.md): disclosure, links, identity,
   form composition, selection, numeric controls, structured content and feedback
 - [Everyday workflows](WORKFLOW_COMPONENTS.md): commands, context menus,
-  themed pickers, upload, notifications and inline editing
+  themed pickers, upload, notifications, inline editing and onboarding
 - [Advanced layout and tables](ADVANCED_LAYOUT_COMPONENTS.md): split panes,
   media, visibility, resizing, pinning and row details
 - [Hierarchy](HIERARCHY_COMPONENTS.md): tree view and tree table
 - [Scheduling calendar](SCHEDULING_CALENDAR.md): day, week and agenda views
 - [Reordering and carousel](INTERACTION_COMPONENTS.md)
 - [Charts and virtual tables](DATA_PERFORMANCE_COMPONENTS.md)
+- [Angular component testing](consumers/TESTING.md)
 - [Product recipes](consumers/RECIPES.md) and [package distribution](DISTRIBUTION.md)
 - [Token catalog](../libs/tokens/README.md)
 
