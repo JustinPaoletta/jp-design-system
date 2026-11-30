@@ -7,27 +7,27 @@ const meta: Meta<JpDoughnutChart> = {
   component: JpDoughnutChart,
   parameters: { layout: 'padded' },
   args: {
-    id: 'story-pitch-mix',
-    label: 'Bullpen pitch mix',
-    description: 'Sample pitch counts from a bullpen session.',
-    segmentLabel: 'Pitch type',
-    valueLabel: 'Pitches (count)',
+    id: 'story-workshop-bookings',
+    label: 'Workshop bookings by activity',
+    description: 'Bookings for Discovery Day drop-in activities.',
+    segmentLabel: 'Activity',
+    valueLabel: 'Bookings',
     segments: [
-      { id: 'four-seam', label: 'Four-seam fastball', value: 16 },
-      { id: 'sinker', label: 'Sinker', value: 12 },
-      { id: 'slider', label: 'Slider', value: 13 },
-      { id: 'sweeper', label: 'Sweeper', value: 8 },
-      { id: 'cutter', label: 'Cutter', value: 9 },
-      { id: 'curveball', label: 'Curveball', value: 11 },
-      { id: 'changeup', label: 'Changeup', value: 7 },
-      { id: 'splitter', label: 'Splitter', value: 5 },
+      { id: 'build-river', label: 'Build a river bend', value: 16 },
+      { id: 'sand', label: 'Follow a grain of sand', value: 12 },
+      { id: 'light', label: 'Split a beam of light', value: 13 },
+      { id: 'shadow', label: 'Make a colored shadow', value: 8 },
+      { id: 'magnet', label: 'Guide a magnet', value: 9 },
+      { id: 'spectrum', label: 'Build a spectrum', value: 11 },
+      { id: 'lens', label: 'Focus a lens', value: 7 },
+      { id: 'map', label: 'Read a lunar map', value: 5 },
     ],
   },
 };
 export default meta;
 type Story = StoryObj<JpDoughnutChart>;
 
-export const PitchMix: Story = {
+export const WorkshopBookings: Story = {
   play: async ({ canvasElement }) => {
     const chart = within(canvasElement);
     await waitFor(() =>
@@ -43,17 +43,21 @@ export const PitchMix: Story = {
       'open',
       '',
     );
-    const table = chart.getByRole('table', { name: 'Bullpen pitch mix' });
+    const table = chart.getByRole('table', {
+      name: 'Workshop bookings by activity',
+    });
     await expect(within(table).getAllByRole('row')).toHaveLength(9);
     await expect(
-      within(table).getByRole('rowheader', { name: 'Splitter' }),
+      within(table).getByRole('rowheader', { name: 'Read a lunar map' }),
     ).toBeVisible();
   },
 };
 export const LightCompact: Story = {
-  ...PitchMix,
+  ...WorkshopBookings,
   globals: { theme: 'light', accent: 'cobalt', density: 'compact' },
 };
 export const AllZero: Story = {
-  args: { segments: [{ id: 'slider', label: 'Slider', value: 0 }] },
+  args: {
+    segments: [{ id: 'light', label: 'Split a beam of light', value: 0 }],
+  },
 };

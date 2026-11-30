@@ -93,11 +93,11 @@ test('recipes visual neon default open dialog', async ({ page }) => {
 
 test('recipes visual neon default assistant response', async ({ page }) => {
   await prepareNeonDefault(page, '/assistant', { width: 1280, height: 900 });
-  await page.getByRole('button', { name: 'Load game summary' }).click();
-  const panel = page.getByRole('complementary', { name: 'Game 6 companion' });
-  await expect(panel).toContainText(
-    'Yandy Díaz and Junior Caminero drove in runs',
-  );
+  await page.getByRole('button', { name: 'Load visit summary' }).click();
+  const panel = page.getByRole('complementary', {
+    name: 'Discovery Day companion',
+  });
+  await expect(panel).toContainText('ran nine programs');
   await panel.locator('textarea').evaluate((element) => {
     if (element instanceof HTMLElement) element.blur();
   });

@@ -11,8 +11,8 @@ const meta: Meta<JpBanner> = {
   parameters: { layout: 'padded' },
   decorators: [moduleMetadata({ imports: [JpButton] })],
   args: {
-    title: 'Tropicana Field',
-    message: '2026 ALCS Game 6 started at 8:08 p.m. Eastern Time.',
+    title: 'Riverbend Science Museum',
+    message: 'Discovery Day starts at 10 a.m. Eastern time.',
     dismissible: true,
     tone: 'info',
     announce: false,
@@ -31,11 +31,11 @@ export const Default: Story = {
       canvas.getByRole('button', { name: 'Dismiss banner' }),
     );
     await expect(
-      canvas.queryByRole('region', { name: 'Tropicana Field' }),
+      canvas.queryByRole('region', { name: 'Riverbend Science Museum' }),
     ).toBeNull();
     await userEvent.click(canvas.getByRole('button', { name: 'Show banner' }));
     await expect(
-      canvas.getByRole('region', { name: 'Tropicana Field' }),
+      canvas.getByRole('region', { name: 'Riverbend Science Museum' }),
     ).toBeVisible();
     (canvasElement.ownerDocument.activeElement as HTMLElement | null)?.blur();
   },
@@ -44,7 +44,6 @@ export const Error: Story = {
   args: {
     title: 'Score feed interrupted',
     tone: 'error',
-    message:
-      'The Game 6 feed stopped. The final score is Rays 7, Guardians 3. Try again.',
+    message: 'The museum schedule is temporarily unavailable. Try again.',
   },
 };

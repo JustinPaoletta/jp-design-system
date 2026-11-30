@@ -9,21 +9,21 @@ describe('ControlsPage preview actions', () => {
   let form: NgForm;
 
   const defaults = {
-    email: 'fan@rays.example',
+    email: 'visitor@riverbend.example',
     notes: '',
     role: 'editor',
     subscribe: true,
   };
-  const savedLineup = {
-    email: 'notes@rays.example',
-    notes: 'Confirm the batting order before warmups.',
+  const savedSchedule = {
+    email: 'notes@riverbend.example',
+    notes: 'Confirm the program times before the doors open.',
     role: 'admin',
     subscribe: false,
   };
   const roleLabels: Record<string, string> = {
     admin: 'Manager',
-    editor: 'Scorekeeper',
-    viewer: 'Fan',
+    editor: 'Program coordinator',
+    viewer: 'Visitor',
   };
 
   beforeEach(async () => {
@@ -46,7 +46,7 @@ describe('ControlsPage preview actions', () => {
     fixture.detectChanges();
   }
 
-  async function enterLineup(value: typeof defaults): Promise<void> {
+  async function enterSchedule(value: typeof defaults): Promise<void> {
     const email = root.querySelector('jp-input input') as HTMLInputElement;
     const notes = root.querySelector('textarea') as HTMLTextAreaElement;
     const role = root.querySelector(
@@ -65,7 +65,7 @@ describe('ControlsPage preview actions', () => {
     const option = Array.from(
       root.querySelectorAll<HTMLButtonElement>('[role="option"]'),
     ).find((element) => element.textContent?.trim() === roleLabels[value.role]);
-    if (!option) throw new Error(`Missing club role ${value.role}`);
+    if (!option) throw new Error(`Missing museum role ${value.role}`);
     option.click();
     subscribe.checked = value.subscribe;
     subscribe.dispatchEvent(new Event('change', { bubbles: true }));
@@ -85,7 +85,7 @@ describe('ControlsPage preview actions', () => {
     await settle();
   }
 
-  function expectLineup(value: typeof defaults): void {
+  function expectSchedule(value: typeof defaults): void {
     expect(
       (root.querySelector('jp-input input') as HTMLInputElement).value,
     ).toBe(value.email);
@@ -103,26 +103,26 @@ describe('ControlsPage preview actions', () => {
   }
 
   it('saves projected fields without clearing values and cancels later edits', async () => {
-    await enterLineup(savedLineup);
+    await enterSchedule(savedSchedule);
     expect(form.dirty).toBe(true);
     expect(form.touched).toBe(true);
 
     await click('Save');
-    expectLineup(savedLineup);
+    expectSchedule(savedSchedule);
     expect(form.pristine).toBe(true);
     expect(form.touched).toBe(true);
     expect(root.querySelector('[role="status"]')?.textContent).toContain(
-      'Game notes saved in this preview.',
+      'Visit notes saved in this preview.',
     );
 
-    await enterLineup({
-      email: 'unsaved@rays.example',
+    await enterSchedule({
+      email: 'unsaved@riverbend.example',
       notes: 'Unsaved change.',
       role: 'viewer',
       subscribe: true,
     });
     await click('Cancel');
-    expectLineup(savedLineup);
+    expectSchedule(savedSchedule);
     expect(form.pristine).toBe(true);
     expect(form.untouched).toBe(true);
     expect(root.querySelector('[role="status"]')?.textContent).toContain(
@@ -130,45 +130,45 @@ describe('ControlsPage preview actions', () => {
     );
   });
 
-  it('resets the draft without replacing the saved lineup or density preference', async () => {
-    await enterLineup(savedLineup);
+  it('resets the draft without replacing the saved schedule or density preference', async () => {
+    await enterSchedule(savedSchedule);
     await click('Save');
     (root.querySelector('[role="switch"]') as HTMLButtonElement).click();
     await settle();
 
     await click('Reset');
-    expectLineup(defaults);
+    expectSchedule(defaults);
     expect(root.querySelector('form')?.getAttribute('data-jp-density')).toBe(
       'compact',
     );
     expect(root.querySelector('[role="status"]')?.textContent).toContain(
-      'Default lineup restored.',
+      'Default schedule restored.',
     );
 
     await click('Cancel');
-    expectLineup(savedLineup);
+    expectSchedule(savedSchedule);
     expect(root.querySelector('form')?.getAttribute('data-jp-density')).toBe(
       'compact',
     );
   });
 
-  it('removes the saved lineup, uses defaults when canceled, and allows a new save', async () => {
-    await enterLineup(savedLineup);
+  it('removes the saved schedule, uses defaults when canceled, and allows a new save', async () => {
+    await enterSchedule(savedSchedule);
     await click('Save');
-    await click('Delete lineup');
-    expectLineup(defaults);
-    expect(button('Delete lineup').disabled).toBe(true);
+    await click('Delete schedule');
+    expectSchedule(defaults);
+    expect(button('Delete schedule').disabled).toBe(true);
     expect(root.querySelector('[role="status"]')?.textContent).toContain(
-      'Saved lineup removed from this preview.',
+      'Saved schedule removed from this preview.',
     );
 
-    await enterLineup(savedLineup);
+    await enterSchedule(savedSchedule);
     await click('Cancel');
-    expectLineup(defaults);
+    expectSchedule(defaults);
 
-    await enterLineup(savedLineup);
+    await enterSchedule(savedSchedule);
     await click('Save');
-    expectLineup(savedLineup);
-    expect(button('Delete lineup').disabled).toBe(false);
+    expectSchedule(savedSchedule);
+    expect(button('Delete schedule').disabled).toBe(false);
   });
 });

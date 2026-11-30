@@ -1,6 +1,6 @@
 # Game 6 examples
 
-Storybook and Showcase feature Game 6 of the 2026 American League Championship Series (ALCS).
+Earlier versions of Storybook and Showcase used Game 6 of the 2026 American League Championship Series (ALCS).
 Tampa Bay beat Cleveland 7–3 on October 19, 2026.
 The Rays won the series four games to two.
 Use "2026 American League champions" for the title.

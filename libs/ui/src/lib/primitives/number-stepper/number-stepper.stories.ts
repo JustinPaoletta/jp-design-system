@@ -13,11 +13,11 @@ const meta: Meta<JpNumberStepper> = {
   }),
   parameters: { layout: 'padded' },
   args: {
-    label: 'Players',
+    label: 'Educators',
     min: 1,
     max: 5,
     step: 1,
-    hint: 'Choose one to five players to feature in your Game 6 collection.',
+    hint: 'Choose one to five exhibits to feature in your visit plan.',
   },
 };
 export default meta;
@@ -26,7 +26,7 @@ export const Default: Story = {};
 export const Disabled: Story = { args: { disabled: true } };
 export const Readonly: Story = { args: { readonly: true } };
 export const Invalid: Story = {
-  args: { error: 'Choose an available player count' },
+  args: { error: 'Choose a valid group size.' },
 };
 export const Increment: Story = {
   render: (args) => ({
@@ -35,11 +35,23 @@ export const Increment: Story = {
   }),
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
-    await userEvent.click(c.getByRole('button', { name: 'Increase Players' }));
-    await expect(c.getByRole('spinbutton', { name: 'Players' })).toHaveValue(1);
-    await userEvent.click(c.getByRole('button', { name: 'Increase Players' }));
-    await expect(c.getByRole('spinbutton', { name: 'Players' })).toHaveValue(2);
-    await userEvent.click(c.getByRole('button', { name: 'Decrease Players' }));
-    await expect(c.getByRole('spinbutton', { name: 'Players' })).toHaveValue(1);
+    await userEvent.click(
+      c.getByRole('button', { name: 'Increase Educators' }),
+    );
+    await expect(c.getByRole('spinbutton', { name: 'Educators' })).toHaveValue(
+      1,
+    );
+    await userEvent.click(
+      c.getByRole('button', { name: 'Increase Educators' }),
+    );
+    await expect(c.getByRole('spinbutton', { name: 'Educators' })).toHaveValue(
+      2,
+    );
+    await userEvent.click(
+      c.getByRole('button', { name: 'Decrease Educators' }),
+    );
+    await expect(c.getByRole('spinbutton', { name: 'Educators' })).toHaveValue(
+      1,
+    );
   },
 };

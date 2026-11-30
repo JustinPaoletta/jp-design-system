@@ -21,17 +21,17 @@ const meta: Meta<JpFormSection> = {
   ],
   parameters: { layout: 'padded' },
   args: {
-    legend: 'Game 6 updates',
-    hint: 'Choose which Rays updates you receive by email.',
+    legend: 'Discovery Day updates',
+    hint: 'Choose which Riverbend updates you receive by email.',
     error: '',
     disabled: false,
   },
   render: (args) => ({
     props: args,
     template: `<jp-card><jp-form-section [legend]="legend" [hint]="hint" [error]="error" [disabled]="disabled">
-      <jp-checkbox [disabled]="disabled" hint="Starting times and field changes.">Game reminders</jp-checkbox>
-      <jp-checkbox [disabled]="disabled" hint="Game 6 contributions and starting positions.">Lineup updates</jp-checkbox>
-      <jp-checkbox [disabled]="disabled" hint="Scores and notes after the final inning.">Game recaps</jp-checkbox>
+      <jp-checkbox [disabled]="disabled" hint="Program start times and room changes.">Program reminders</jp-checkbox>
+      <jp-checkbox [disabled]="disabled" hint="Discovery Day contributions and starting positions.">Schedule updates</jp-checkbox>
+      <jp-checkbox [disabled]="disabled" hint="Program notes and updates after the visit.">Visit recaps</jp-checkbox>
     </jp-form-section></jp-card>`,
   }),
 };
@@ -40,16 +40,18 @@ type Story = StoryObj<JpFormSection>;
 export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const reminders = canvas.getByRole('checkbox', { name: 'Game reminders' });
+    const reminders = canvas.getByRole('checkbox', {
+      name: 'Program reminders',
+    });
     await userEvent.click(reminders);
     await expect(reminders).toBeChecked();
     await expect(
-      canvas.getByRole('group', { name: 'Game 6 updates' }),
+      canvas.getByRole('group', { name: 'Discovery Day updates' }),
     ).toBeVisible();
     reminders.blur();
   },
 };
 export const Error: Story = {
-  args: { error: 'Select at least one type of club message.' },
+  args: { error: 'Select at least one type of museum message.' },
 };
 export const Disabled: Story = { args: { disabled: true } };

@@ -1,11 +1,11 @@
 <div class="page">
   <jp-page-header
-    title="Club roster workspace"
-    description="Review player profiles and save your roster table preferences."
+    title="Program operations"
+    description="Review educator profiles and save your schedule table preferences."
   >
-    <a jpPageActions jpLink routerLink="/workflows">Club operations</a>
+    <a jpPageActions jpLink routerLink="/workflows">Museum operations</a>
   </jp-page-header>
-  <jp-card title="Player workspace">
+  <jp-card title="Educator workspace">
     <div class="actions">
       <jp-button variant="secondary" (click)="reset()"
         >Reset preferences</jp-button
@@ -25,8 +25,8 @@
     <jp-split-pane
       #workspace
       id="service-workspace"
-      primaryLabel="Tropicana Field"
-      secondaryLabel="2026 Rays roster"
+      primaryLabel="Riverbend Science Museum"
+      secondaryLabel="Museum collection"
       [size]="size()"
       (sizeChange)="resize($event)"
       [collapsed]="collapsed()"
@@ -35,7 +35,7 @@
       [max]="70"
     >
       <div jpSplitPrimary class="overview">
-        <h2>Tropicana Field</h2>
+        <h2>Riverbend Science Museum</h2>
         <jp-media
           [src]="mediaSource()"
           [alt]="artwork.alt"
@@ -49,15 +49,15 @@
           image' }}</jp-button
         >
         <p>
-          Review the 15 Rays who appeared in Game 6. Expand a row to see the
-          manager and game notes.
+          Review the 15 Riverbend who appeared in Discovery Day. Expand a row to
+          see the manager and visit notes.
         </p>
       </div>
       <div jpSplitSecondary class="inventory">
-        <h2>2026 Rays roster</h2>
+        <h2>Museum collection</h2>
         <jp-table
           id="service-inventory"
-          caption="Players"
+          caption="Educators"
           [columns]="columns"
           [rows]="rows"
           rowKey="id"
@@ -79,13 +79,13 @@
           <ng-template jpTableRowDetail let-row>
             <div class="detail">
               <p>
-                <strong>{{ row.name }}</strong> plays {{ row.region?.toString()
-                | lowercase }}. Manager: {{ row.owner }}.
+                <strong>{{ row.name }}</strong> · {{ row.region }}. Manager: {{
+                row.owner }}.
               </p>
               <jp-button
                 variant="secondary"
                 (click)="detailAction.set('Reviewed ' + row.name)"
-                >Review game</jp-button
+                >Review program</jp-button
               >
             </div>
           </ng-template>

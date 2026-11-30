@@ -6,10 +6,10 @@ const meta: Meta<JpSplitButton> = {
   title: 'Primitives/Controls/Split Button',
   component: JpSplitButton,
   args: {
-    label: 'Create lineup',
+    label: 'Create schedule',
     actions: [
       { id: 'template', label: 'From template' },
-      { id: 'archive', label: 'Previous lineup', disabled: true },
+      { id: 'archive', label: 'Previous schedule', disabled: true },
     ],
   },
   parameters: { layout: 'padded' },
@@ -19,12 +19,12 @@ const meta: Meta<JpSplitButton> = {
       props: {
         ...args,
         result,
-        onStoryPrimary: () => result.set('A new lineup is ready.'),
+        onStoryPrimary: () => result.set('A new schedule is ready.'),
         onStoryActionSelected: (id: string) =>
           result.set(
             id === 'template'
-              ? 'A lineup from the template is ready.'
-              : 'The previous lineup is ready.',
+              ? 'A schedule from the template is ready.'
+              : 'The previous schedule is ready.',
           ),
       },
       template: `<div style="max-width:28rem;display:grid;gap:1rem">
@@ -40,26 +40,28 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
     await userEvent.click(
-      c.getByRole('button', { name: 'More actions: Create lineup' }),
+      c.getByRole('button', { name: 'More actions: Create schedule' }),
     );
     await expect(
       c.getByRole('menuitem', { name: 'From template' }),
     ).toHaveFocus();
     await userEvent.keyboard('{Escape}');
     await expect(
-      c.getByRole('button', { name: 'More actions: Create lineup' }),
+      c.getByRole('button', { name: 'More actions: Create schedule' }),
     ).toHaveFocus();
-    await userEvent.click(c.getByRole('button', { name: 'Create lineup' }));
+    await userEvent.click(c.getByRole('button', { name: 'Create schedule' }));
     await waitFor(() =>
-      expect(c.getByRole('status')).toHaveTextContent('A new lineup is ready.'),
+      expect(c.getByRole('status')).toHaveTextContent(
+        'A new schedule is ready.',
+      ),
     );
     await userEvent.click(
-      c.getByRole('button', { name: 'More actions: Create lineup' }),
+      c.getByRole('button', { name: 'More actions: Create schedule' }),
     );
     await userEvent.click(c.getByRole('menuitem', { name: 'From template' }));
     await waitFor(() =>
       expect(c.getByRole('status')).toHaveTextContent(
-        'A lineup from the template is ready.',
+        'A schedule from the template is ready.',
       ),
     );
   },

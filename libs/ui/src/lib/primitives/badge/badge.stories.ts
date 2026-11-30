@@ -36,7 +36,7 @@ const meta: Meta<BadgeStoryArgs> = {
   args: {
     tone: 'neutral',
     size: 'md',
-    label: 'Rostered',
+    label: 'Scheduled',
   },
   render: (args) => ({
     props: args,
@@ -58,7 +58,7 @@ export const Neutral: Story = {
 };
 
 export const Accent: Story = {
-  args: { tone: 'accent', label: 'Starter' },
+  args: { tone: 'accent', label: 'Scheduled' },
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector('jp-badge');
     await expect(host?.classList.contains('jp-badge--accent')).toBe(true);
@@ -66,23 +66,23 @@ export const Accent: Story = {
 };
 
 export const Success: Story = {
-  args: { tone: 'success', label: 'Starter' },
+  args: { tone: 'success', label: 'Scheduled' },
 };
 
 export const Warning: Story = {
-  args: { tone: 'warning', label: 'Home run' },
+  args: { tone: 'warning', label: 'Confirmed' },
 };
 
 export const Error: Story = {
-  args: { tone: 'error', label: 'Relief' },
+  args: { tone: 'error', label: 'On call' },
 };
 
 export const Info: Story = {
-  args: { tone: 'info', label: 'Away game' },
+  args: { tone: 'info', label: 'Timed entry' },
 };
 
 export const Small: Story = {
-  args: { tone: 'accent', size: 'sm', label: 'Starter' },
+  args: { tone: 'accent', size: 'sm', label: 'Scheduled' },
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector('jp-badge');
     await expect(host?.classList.contains('jp-badge--sm')).toBe(true);
@@ -94,11 +94,11 @@ export const AllTones: Story = {
     template: `
       <div style="display: flex; flex-wrap: wrap; gap: var(--jp-space-sm);">
         <jp-badge tone="neutral">Bench</jp-badge>
-        <jp-badge tone="accent">Starter</jp-badge>
-        <jp-badge tone="success">Starter</jp-badge>
-        <jp-badge tone="warning">Home run</jp-badge>
-        <jp-badge tone="error">Relief</jp-badge>
-        <jp-badge tone="info">Away game</jp-badge>
+        <jp-badge tone="accent">Scheduled</jp-badge>
+        <jp-badge tone="success">Scheduled</jp-badge>
+        <jp-badge tone="warning">Confirmed</jp-badge>
+        <jp-badge tone="error">On call</jp-badge>
+        <jp-badge tone="info">Timed entry</jp-badge>
       </div>
     `,
   }),
@@ -108,7 +108,7 @@ export const Sizes: Story = {
   render: () => ({
     template: `
       <div style="display: flex; align-items: center; gap: var(--jp-space-sm);">
-        <jp-badge tone="accent" size="sm">Starter</jp-badge>
+        <jp-badge tone="accent" size="sm">Scheduled</jp-badge>
         <jp-badge tone="accent" size="md">Medium</jp-badge>
       </div>
     `,

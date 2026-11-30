@@ -16,10 +16,10 @@ const meta: Meta<JpCombobox> = {
   parameters: { layout: 'padded' },
   args: {
     label: 'Archive role',
-    hint: 'Choose access for this club member.',
+    hint: 'Choose access for this museum member.',
     options: [
-      { value: 'viewer', label: 'Fan' },
-      { value: 'editor', label: 'Scorekeeper' },
+      { value: 'viewer', label: 'Visitor' },
+      { value: 'editor', label: 'Program coordinator' },
       { value: 'admin', label: 'Manager', disabled: true },
     ],
     disabled: false,
@@ -35,7 +35,7 @@ type Story = StoryObj<JpCombobox>;
 export const Default: Story = {};
 export const Disabled: Story = { args: { disabled: true } };
 export const Invalid: Story = {
-  args: { error: 'Select a club role before saving.' },
+  args: { error: 'Select a museum role before saving.' },
 };
 export const KeyboardSearch: Story = {
   play: async ({ canvasElement }) => {
@@ -43,9 +43,9 @@ export const KeyboardSearch: Story = {
       'input[type=text]',
     ) as HTMLInputElement;
     await userEvent.click(control);
-    await userEvent.type(control, 'Score');
+    await userEvent.type(control, 'Program');
     await userEvent.keyboard('{ArrowDown}{Enter}');
-    await expect(control.value).toBe('Scorekeeper');
+    await expect(control.value).toBe('Program coordinator');
     await expect(control.getAttribute('aria-expanded')).toBe('false');
   },
 };

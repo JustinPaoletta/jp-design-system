@@ -11,12 +11,12 @@ const meta: Meta<JpReorder> = {
     items: [
       {
         id: 'audit',
-        label: 'Choose your Game 6 highlights',
+        label: 'Choose your museum events',
         description:
-          'Start with Palacios’s double, the two home runs and the final out.',
+          'Put the planetarium show, stream table, and prism workshop in visit order.',
       },
-      { id: 'docs', label: 'Read the Game 6 lineup' },
-      { id: 'release', label: 'Write your Game 6 memory' },
+      { id: 'docs', label: 'Read the Discovery Day schedule' },
+      { id: 'release', label: 'Write your Discovery Day memory' },
     ],
   },
 };
@@ -29,27 +29,27 @@ export const KeyboardAndCancel: Story = {
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
     const handle = c.getByRole('button', {
-      name: 'Reorder: Choose your Game 6 highlights',
+      name: 'Reorder: Choose your museum events',
     });
     await userEvent.click(handle);
     await userEvent.keyboard('{End}');
     await expect(c.getByRole('status')).toHaveTextContent('3 of 3');
     await userEvent.keyboard('{Escape}');
     await expect(c.getAllByRole('listitem')[0]).toHaveTextContent(
-      'Choose your Game 6 highlights',
+      'Choose your museum events',
     );
     await userEvent.click(
       c.getByRole('button', {
-        name: 'Move down: Choose your Game 6 highlights',
+        name: 'Move down: Choose your museum events',
       }),
     );
     await expect(c.getAllByRole('listitem')[1]).toHaveTextContent(
-      'Choose your Game 6 highlights',
+      'Choose your museum events',
     );
     await userEvent.click(handle);
     await userEvent.keyboard('{Home}{Enter}');
     await expect(c.getAllByRole('listitem')[0]).toHaveTextContent(
-      'Choose your Game 6 highlights',
+      'Choose your museum events',
     );
     await expect(handle).toHaveFocus();
   },

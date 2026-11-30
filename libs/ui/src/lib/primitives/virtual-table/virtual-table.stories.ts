@@ -1,4 +1,4 @@
-import { GAME_SIX_ROSTER } from '../game-six.example';
+import { MUSEUM_COLLECTION } from '../science-museum.example';
 import {
   componentWrapperDecorator,
   type Meta,
@@ -6,11 +6,11 @@ import {
 } from '@storybook/angular';
 import { expect, userEvent, within } from 'storybook/test';
 import { JpVirtualTable } from './virtual-table';
-const roster = GAME_SIX_ROSTER.map((player) => [player.name, player.position]);
+const schedule = MUSEUM_COLLECTION.map((item) => [item.name, item.room]);
 const rows = Array.from({ length: 10000 }, (_, i) => ({
   id: i,
-  name: roster[i % roster.length][0] + ' · ' + (i + 1),
-  region: roster[i % roster.length][1],
+  name: schedule[i % schedule.length][0] + ' · ' + (i + 1),
+  region: schedule[i % schedule.length][1],
 }));
 const meta: Meta<JpVirtualTable> = {
   title: 'Primitives/Data Display/Virtual Table',
@@ -18,15 +18,15 @@ const meta: Meta<JpVirtualTable> = {
   decorators: [
     componentWrapperDecorator(
       (story) =>
-        `<section style="max-inline-size:56rem;margin:var(--jp-space-lg) auto"><h2 style="margin:0 0 var(--jp-space-md);font:var(--jp-font-weight-semibold) var(--jp-font-size-body)/var(--jp-font-line-height-normal) var(--jp-font-family-base);color:var(--jp-color-text-primary)">2026 Rays roster</h2><p>The 26-player ALCS roster repeats across 10,000 rows to demonstrate scrolling. Row numbers are not statistics.</p>${story}</section>`,
+        `<section style="max-inline-size:56rem;margin:var(--jp-space-lg) auto"><h2 style="margin:0 0 var(--jp-space-md);font:var(--jp-font-weight-semibold) var(--jp-font-size-body)/var(--jp-font-line-height-normal) var(--jp-font-family-base);color:var(--jp-color-text-primary)">Museum collection</h2><p>The sample collection repeats across 10,000 rows to demonstrate scrolling.</p>${story}</section>`,
     ),
   ],
   parameters: { layout: 'padded' },
   args: {
-    label: '2026 Rays roster',
+    label: 'Museum collection',
     columns: [
-      { key: 'name', header: 'Player' },
-      { key: 'region', header: 'Position' },
+      { key: 'name', header: 'Object' },
+      { key: 'region', header: 'Gallery' },
     ],
     rows,
   },
@@ -57,7 +57,7 @@ export const Empty: Story = { args: { rows: [] } };
 export const Loading: Story = { args: { loading: true, rows: [] } };
 export const Refreshing: Story = { args: { loading: true } };
 export const Error: Story = {
-  args: { error: 'The player roster could not be loaded. Try again.' },
+  args: { error: 'The museum collection could not be loaded. Try again.' },
 };
 export const BrowsePages: Story = {
   play: async ({ canvasElement }) => {
@@ -67,11 +67,13 @@ export const BrowsePages: Story = {
     ).toBeLessThan(30);
     await userEvent.click(c.getByRole('button', { name: 'Paginated rows' }));
     await expect(
-      c.getByRole('table', { name: '2026 Rays roster' }),
+      c.getByRole('table', { name: 'Museum collection' }),
     ).toBeVisible();
     await userEvent.click(c.getByRole('button', { name: 'Next' }));
     await expect(
-      c.getByRole('cell', { name: roster[50 % roster.length][0] + ' · 51' }),
+      c.getByRole('cell', {
+        name: schedule[50 % schedule.length][0] + ' · 51',
+      }),
     ).toBeVisible();
   },
 };
@@ -108,7 +110,7 @@ export const Narrow: Story = {
     frame.dispatchEvent(new Event('scroll'));
     await expect(
       await within(canvasElement).findByRole('cell', {
-        name: roster[9999 % roster.length][0] + ' · 10000',
+        name: schedule[9999 % schedule.length][0] + ' · 10000',
       }),
     ).toBeVisible();
   },

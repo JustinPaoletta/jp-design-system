@@ -13,7 +13,7 @@ class InlineEditDemo {
   readonly label = input('Collection name');
   readonly disabled = input(false);
   readonly fail = input(false);
-  readonly value = signal('The night Tampa Bay clinched');
+  readonly value = signal('Inside the Planetarium');
   readonly persist = async () => {
     if (this.fail()) throw new Error('Denied');
   };
@@ -47,13 +47,13 @@ export const Default: Story = {
     const input = c.getByRole('textbox', { name: 'Collection name' });
     await expect(input).toHaveFocus();
     await userEvent.clear(input);
-    await userEvent.type(input, 'Game 6 — a pennant to remember');
+    await userEvent.type(input, 'Discovery Day — a visit to remember');
     await userEvent.click(c.getByRole('button', { name: /^Save$/ }));
     await expect(
       c.getByRole('button', { name: 'Edit: Collection name' }),
     ).toHaveFocus();
     await expect(canvasElement).toHaveTextContent(
-      'Game 6 — a pennant to remember',
+      'Discovery Day — a visit to remember',
     );
   },
 };

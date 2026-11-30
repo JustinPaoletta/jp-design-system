@@ -1,10 +1,10 @@
 <jp-skip-link target="workflow-main" /><jp-live-announcer />
 <div class="page" id="workflow-main" tabindex="-1">
   <jp-page-header
-    title="Club operations"
-    description="Manage the game plan, series dates, lineup files and Game 6 updates."
+    title="Museum operations"
+    description="Manage the visit plan, series dates, schedule files and Discovery Day updates."
     ><a jpPageActions jpLink routerLink="/product-tools"
-      >Game day tools</a
+      >Museum opening tools</a
     ></jp-page-header
   >
   <div class="grid">
@@ -12,21 +12,21 @@
       ><div class="stack">
         <jp-button (click)="commandOpen.set(true)">Open commands</jp-button>
         <p>Use Control or Command + K outside a text field.</p>
-        <jp-button-group label="Club actions"
+        <jp-button-group label="Program actions"
           ><jp-toggle-button
             label="Favorite"
             [formControl]="favorite" /><jp-split-button
-            label="Create club"
+            label="Create program"
             [actions]="menuActions"
             (primary)="record('create')"
             (actionSelected)="record($event)"
         /></jp-button-group>
         <jp-context-menu
-          label="Game 6 notes"
+          label="visit notes"
           [actions]="menuActions"
           (actionSelected)="record($event)"
           ><p>
-            Game 6 notes — right-click here, or use Shift + F10.
+            visit notes — right-click here, or use Shift + F10.
           </p></jp-context-menu
         >
         <p role="status">Last action: {{action()}}</p>
@@ -52,7 +52,7 @@
         <jp-error-summary [errors]="errors()" />
         <jp-date-picker
           id="launch-date"
-          label="Game date"
+          label="Visit date"
           [formControl]="launch"
           min="2026-10-01"
           max="2026-10-31"
@@ -75,7 +75,7 @@
           min="09:00"
           max="21:00"
           [step]="900"
-          hint="15-minute steps. 2026 ALCS Game 6 began at 8:08 p.m."
+          hint="Choose a time in 15-minute steps."
           [error]="submitted() && time.invalid?'Choose a valid time.':''"
         />
         <jp-button type="submit">Save schedule</jp-button>@if(scheduleSaved()){
@@ -85,7 +85,7 @@
     >
     <jp-card title="Files"
       ><jp-file-upload
-        label="Lineup files"
+        label="Schedule files"
         accept=".txt,.md"
         [maxBytes]="1024"
         [maxFiles]="3"
@@ -115,7 +115,7 @@
     <jp-card title="Inbox"
       ><div #notificationRegion tabindex="-1" aria-label="Notification updates">
         <jp-notification-list
-          label="Game 6 updates"
+          label="Discovery Day updates"
           [items]="notifications()"
           (readChange)="changeRead($event)"
           (dismissRequested)="dismiss($event)"

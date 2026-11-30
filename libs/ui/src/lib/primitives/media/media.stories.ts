@@ -1,4 +1,4 @@
-import { GAME_SIX_ILLUSTRATIONS } from '../game-six.example';
+import { MUSEUM_ARTWORK } from '../science-museum.example';
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { JpMedia } from './media';
@@ -10,9 +10,9 @@ const meta: Meta<JpMedia> = {
   decorators: [moduleMetadata({ imports: [JpButton] })],
   parameters: { layout: 'padded' },
   args: {
-    src: GAME_SIX_ILLUSTRATIONS.celebration.src,
-    alt: GAME_SIX_ILLUSTRATIONS.celebration.alt,
-    caption: GAME_SIX_ILLUSTRATIONS.celebration.caption,
+    src: MUSEUM_ARTWORK.planetarium.src,
+    alt: MUSEUM_ARTWORK.planetarium.alt,
+    caption: MUSEUM_ARTWORK.planetarium.caption,
     loading: 'eager',
     fit: 'cover',
   },
@@ -28,7 +28,7 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
     const image = c.getByRole('img', {
-      name: GAME_SIX_ILLUSTRATIONS.celebration.alt,
+      name: MUSEUM_ARTWORK.planetarium.alt,
     });
     await waitFor(() => expect(image).toHaveClass('loaded'));
     await expect(image).toBeVisible();
@@ -45,7 +45,7 @@ export const BrokenImage: Story = {
     const c = within(canvasElement);
     await waitFor(() =>
       expect(
-        c.getByRole('img', { name: GAME_SIX_ILLUSTRATIONS.celebration.alt }),
+        c.getByRole('img', { name: MUSEUM_ARTWORK.planetarium.alt }),
       ).toHaveTextContent('Image unavailable'),
     );
   },
@@ -58,23 +58,23 @@ export const Portrait: Story = {
   args: {
     aspectRatio: 3 / 4,
     fit: 'cover',
-    caption: GAME_SIX_ILLUSTRATIONS.celebration.caption + ' · Portrait crop',
+    caption: MUSEUM_ARTWORK.planetarium.caption + ' · Portrait crop',
   },
 };
 export const Transparent: Story = {
   args: {
     src: 'data:image/svg+xml,' + fieldDrawing.replace(/<rect[^>]+\/>/, ''),
     fit: 'contain',
-    alt: 'Illustration of a baseball diamond',
-    caption: 'Baseball diamond · Illustration, not a photograph',
+    alt: MUSEUM_ARTWORK.planetarium.alt,
+    caption: MUSEUM_ARTWORK.planetarium.caption,
   },
 };
 
 export const Illustration: Story = {
   args: {
-    src: GAME_SIX_ILLUSTRATIONS.celebration.src,
-    alt: GAME_SIX_ILLUSTRATIONS.celebration.alt,
-    caption: GAME_SIX_ILLUSTRATIONS.celebration.caption,
+    src: MUSEUM_ARTWORK.planetarium.src,
+    alt: MUSEUM_ARTWORK.planetarium.alt,
+    caption: MUSEUM_ARTWORK.planetarium.caption,
   },
   play: async ({ canvasElement }) => {
     await waitFor(() =>
@@ -90,7 +90,7 @@ export const IllustrationPortraitCrop: Story = {
   args: {
     ...Illustration.args,
     aspectRatio: 3 / 4,
-    caption: GAME_SIX_ILLUSTRATIONS.celebration.caption + ' · Portrait crop',
+    caption: MUSEUM_ARTWORK.planetarium.caption + ' · Portrait crop',
   },
 };
 export const IllustrationContain: Story = {
@@ -98,7 +98,7 @@ export const IllustrationContain: Story = {
     ...Illustration.args,
     aspectRatio: 1,
     fit: 'contain',
-    caption: GAME_SIX_ILLUSTRATIONS.celebration.caption,
+    caption: MUSEUM_ARTWORK.planetarium.caption,
   },
   play: async ({ canvasElement }) => {
     await waitFor(() =>
@@ -112,7 +112,7 @@ export const IllustrationRecovery: Story = {
   render: () => ({
     props: {
       source: 'data:image/png;base64,broken',
-      artwork: GAME_SIX_ILLUSTRATIONS.celebration,
+      artwork: MUSEUM_ARTWORK.planetarium,
     },
     template: `<div style="display:grid;gap:var(--jp-space-md);max-width:480px">
       <jp-media [src]="source" [alt]="artwork.alt" [caption]="artwork.caption" loading="eager" />
@@ -124,7 +124,7 @@ export const IllustrationRecovery: Story = {
     await waitFor(() =>
       expect(
         canvas.getByRole('img', {
-          name: GAME_SIX_ILLUSTRATIONS.celebration.alt,
+          name: MUSEUM_ARTWORK.planetarium.alt,
         }),
       ).toHaveTextContent('Image unavailable'),
     );

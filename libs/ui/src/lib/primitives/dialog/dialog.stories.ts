@@ -17,7 +17,8 @@ import { JpDialog, JpDialogActions } from './dialog';
     }
     <jp-dialog [open]="open" [title]="title" (openChange)="open = $event">
       <p>
-        Remove Freddy Peralta from the Rays roster. You cannot undo this change.
+        Remove Maya Chen from the educator directory. You cannot undo this
+        change.
       </p>
       <div jpDialogActions>
         <jp-button type="button" variant="secondary" (click)="open = false">

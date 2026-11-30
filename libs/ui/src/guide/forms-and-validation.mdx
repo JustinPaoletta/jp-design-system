@@ -1,5 +1,5 @@
 import { Meta, Story } from '@storybook/addon-docs/blocks';
-import * as SaveStory from './save-game-notes.stories';
+import * as SaveStory from './save-visit-notes.stories';
 
 <Meta title="Guide/Forms and validation" />
 
@@ -17,14 +17,14 @@ Build forms with Angular forms and JP controls. The application owns validation 
 ```html
 <form [formGroup]="form" (ngSubmit)="save()">
   <jp-input
-    id="game-note-title"
+    id="visit-note-title"
     label="Note title"
-    hint="Use the game or inning name."
+    hint="Use the exhibit or program name."
     formControlName="title"
     [error]="titleError()"
     required
   />
-  <jp-checkbox formControlName="share">Share with the team</jp-checkbox>
+  <jp-checkbox formControlName="share">Share with the museum team</jp-checkbox>
   <jp-button type="submit" [loading]="saving()" loadingLabel="Saving notes">
     Save notes
   </jp-button>
@@ -49,6 +49,6 @@ Submit the empty form. Follow the error summary link, then enter a title. The fi
 
 <Story of={SaveStory.Default} meta={SaveStory} inline={false} height="460px" />
 
-- [Open the save flow in Canvas](?path=/story/compositions-save-game-notes--default)
+- [Open the save flow in Canvas](?path=/story/compositions-save-visit-notes--default)
 - [Explore the controls form](?path=/story/compositions-controls-form--default)
 - [Form API and save recipe](https://github.com/JustinPaoletta/jp-design-system/blob/main/docs/consumers/RECIPES.md#validated-asynchronous-save)

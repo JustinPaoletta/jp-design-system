@@ -48,7 +48,7 @@ test.describe('showcase token theming', () => {
   test('uses dark, gold and default density when no data attributes are present', async ({
     page,
   }) => {
-    await expect(page.locator('h1')).toContainText('Game 6 companion');
+    await expect(page.locator('h1')).toContainText('Discovery Day companion');
 
     await expect(page.locator('html')).not.toHaveAttribute(
       'data-jp-theme',
@@ -192,7 +192,7 @@ test.describe('showcase token theming', () => {
   }) => {
     await page.goto('/controls');
     const email = page.getByRole('textbox', { name: 'Email', exact: true });
-    await email.fill('notes@rays.example');
+    await email.fill('notes@riverbend.example');
     await page.getByText('Preview settings', { exact: true }).click();
     const light = page.getByRole('switch', { name: 'Light theme' });
     await expect(light).toHaveAttribute('aria-checked', 'false');
@@ -203,11 +203,11 @@ test.describe('showcase token theming', () => {
       'data-jp-theme',
       'light',
     );
-    await expect(email).toHaveValue('notes@rays.example');
+    await expect(email).toHaveValue('notes@riverbend.example');
     await light.press('Space');
     await expect(light).toHaveAttribute('aria-checked', 'false');
     await expect(page.locator('html')).toHaveAttribute('data-jp-theme', 'dark');
-    await expect(email).toHaveValue('notes@rays.example');
+    await expect(email).toHaveValue('notes@riverbend.example');
   });
 
   test('repaints native overlays while they are open', async ({ page }) => {
@@ -263,11 +263,11 @@ test.describe('showcase token theming', () => {
     await page.goto('/app-shell');
     const chart = page.locator('jp-chart');
     await chart.getByText('View chart data', { exact: true }).click();
-    const rays = chart.getByRole('button', { name: 'Rays' });
-    await rays.click();
+    const galleries = chart.getByRole('button', { name: 'Galleries' });
+    await galleries.click();
     const inspect = chart.getByRole('combobox', { name: 'Inspect category' });
     await inspect.click();
-    await chart.getByRole('option', { name: '8th', exact: true }).click();
+    await chart.getByRole('option', { name: '5 p.m.', exact: true }).click();
     const plot = chart.locator('.plot');
     await expect(plot).toHaveAttribute('data-rendered', 'true');
     const pixels = () =>
@@ -286,8 +286,8 @@ test.describe('showcase token theming', () => {
         );
       })
       .toBe(true);
-    await expect(rays).toHaveAttribute('aria-pressed', 'false');
-    await expect(inspect).toHaveText('8th');
+    await expect(galleries).toHaveAttribute('aria-pressed', 'false');
+    await expect(inspect).toHaveText('5 p.m.');
     await expect(chart.getByRole('table')).toBeVisible();
   });
 });

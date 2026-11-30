@@ -1,46 +1,46 @@
 <jp-stack gap="xl">
-  <jp-heading as="h2">Lineup</jp-heading>
+  <jp-heading as="h2">Schedule</jp-heading>
   <jp-text tone="secondary"
-    >This example uses sample players and a simulated data request.</jp-text
+    >This example uses sample programs and a simulated data request.</jp-text
   >
   <jp-inline gap="lg" align="end">
     <jp-select
-      label="Lineup group"
+      label="Program room"
       [options]="filters"
       [ngModel]="group()"
       (ngModelChange)="group.set($event)"
     />
     <jp-button
       [loading]="state() === 'pending'"
-      loadingLabel="Refreshing lineup"
+      loadingLabel="Refreshing schedule"
       (click)="refresh()"
-      >Refresh lineup</jp-button
+      >Refresh programs</jp-button
     >
   </jp-inline>
   @if (state() === 'failed') {
   <jp-inline-alert
     tone="error"
-    title="The lineup could not be refreshed."
+    title="The program schedule could not be refreshed."
     message="The table still shows the last available data."
     actionLabel="Retry refresh"
     (action)="refresh()"
   />
   }
   <p role="status">
-    {{ state() === 'updated' ? 'Lineup updated.' : state() === 'pending' ?
-    'Refreshing lineup.' : '' }}
+    {{ state() === 'updated' ? 'Programs updated.' : state() === 'pending' ?
+    'Refreshing schedule.' : '' }}
   </p>
   <div [attr.aria-busy]="state() === 'pending' ? true : null">
     <jp-table
-      id="guide-lineup"
+      id="guide-program-schedule"
       rowKey="id"
-      caption="Player lineup"
+      caption="Program schedule"
       [columns]="columns"
       [rows]="visibleRows()"
       [sort]="sort()"
       (sortChange)="sort.set($event)"
-      emptyTitle="No players in this group"
-      emptyDescription="Select All players to see the full lineup."
+      emptyTitle="No programs in this room"
+      emptyDescription="Select All rooms to see the full schedule."
     />
   </div>
 </jp-stack>

@@ -5,12 +5,12 @@
   max-inline-size: 32rem;
   margin: var(--jp-space-xl) auto;
 }
-.game-date {
+.event-date {
   margin: 0;
   font-size: var(--jp-font-size-caption);
   color: var(--jp-color-text-secondary);
 }
-.scoreboard {
+.visit-stats {
   display: grid;
   gap: var(--jp-space-lg);
   margin-block: var(--jp-space-xl);
@@ -46,10 +46,10 @@
 .winner dd {
   color: var(--jp-color-accent-solid);
 }
-.game-summary {
+.event-summary {
   margin: 0;
 }
-.recap-actions {
+.visit-actions {
   display: flex;
   flex: 1 1 100%;
   align-items: center;
@@ -57,7 +57,7 @@
   flex-wrap: wrap;
   gap: var(--jp-space-sm) var(--jp-space-md);
 }
-.recap-actions > span {
+.visit-actions > span {
   font-size: var(--jp-font-size-caption);
   color: var(--jp-color-text-secondary);
 }

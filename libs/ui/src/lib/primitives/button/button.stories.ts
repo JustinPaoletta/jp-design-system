@@ -52,8 +52,8 @@ const meta: Meta<ButtonStoryArgs> = {
     type: 'button',
     disabled: false,
     loading: false,
-    loadingLabel: 'Loading lineup',
-    label: 'Save game notes',
+    loadingLabel: 'Loading schedule',
+    label: 'Save visit notes',
   },
   render: (args) => ({
     props: args,
@@ -76,7 +76,7 @@ export default meta;
 type Story = StoryObj<ButtonStoryArgs>;
 
 export const Primary: Story = {
-  args: { variant: 'primary', label: 'Save game notes' },
+  args: { variant: 'primary', label: 'Save visit notes' },
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector('jp-button');
     await expect(host?.classList.contains('jp-button--primary')).toBe(true);
@@ -87,7 +87,7 @@ export const Primary: Story = {
 };
 
 export const Secondary: Story = {
-  args: { variant: 'secondary', label: 'View Game 6 roster' },
+  args: { variant: 'secondary', label: 'View program schedule' },
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector('jp-button');
     await expect(host?.classList.contains('jp-button--secondary')).toBe(true);
@@ -95,7 +95,7 @@ export const Secondary: Story = {
 };
 
 export const Ghost: Story = {
-  args: { variant: 'ghost', label: 'View Game 6 recap' },
+  args: { variant: 'ghost', label: 'View Discovery Day recap' },
   play: async ({ canvasElement }) => {
     const host = canvasElement.querySelector('jp-button');
     await expect(host?.classList.contains('jp-button--ghost')).toBe(true);
@@ -111,7 +111,7 @@ export const Destructive: Story = {
 };
 
 export const Disabled: Story = {
-  args: { disabled: true, label: 'Game record locked' },
+  args: { disabled: true, label: 'Visit record locked' },
   play: async ({ canvasElement }) => {
     const button = canvasElement.querySelector('button');
     await expect(button?.disabled).toBe(true);
@@ -123,9 +123,9 @@ export const Sizes: Story = {
     props: args,
     template: `
       <div style="display:flex; align-items:center; gap:1rem;">
-        <jp-button [variant]="variant" size="sm">View player</jp-button>
-        <jp-button [variant]="variant" size="md">View player</jp-button>
-        <jp-button [variant]="variant" size="lg">View player</jp-button>
+        <jp-button [variant]="variant" size="sm">View educator</jp-button>
+        <jp-button [variant]="variant" size="md">View educator</jp-button>
+        <jp-button [variant]="variant" size="lg">View educator</jp-button>
       </div>
     `,
   }),
@@ -140,14 +140,14 @@ export const Sizes: Story = {
 export const Loading: Story = {
   args: {
     loading: true,
-    loadingLabel: 'Saving game notes',
-    label: 'Save game notes',
+    loadingLabel: 'Saving visit notes',
+    label: 'Save visit notes',
   },
   play: async ({ canvasElement }) => {
     const button = canvasElement.querySelector('button');
     await expect(button?.disabled).toBe(true);
     await expect(button?.getAttribute('aria-busy')).toBe('true');
-    await expect(button).toHaveAccessibleName('Saving game notes');
-    await expect(button?.textContent).toContain('Save game notes');
+    await expect(button).toHaveAccessibleName('Saving visit notes');
+    await expect(button?.textContent).toContain('Save visit notes');
   },
 };

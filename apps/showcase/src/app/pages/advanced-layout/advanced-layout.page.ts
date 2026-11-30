@@ -1,4 +1,4 @@
-import { GAME_SIX_ILLUSTRATIONS } from '@jp-design-system/ui/primitives/game-six.example';
+import { MUSEUM_ARTWORK } from '@jp-design-system/ui/primitives/science-museum.example';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
@@ -6,7 +6,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { DOCUMENT, LowerCasePipe } from '@angular/common';
+import { DOCUMENT } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import {
   JpButton,
@@ -27,7 +27,6 @@ import {
 @Component({
   selector: 'app-advanced-layout-page',
   imports: [
-    LowerCasePipe,
     RouterLink,
     JpButton,
     JpCard,
@@ -47,35 +46,35 @@ export class AdvancedLayoutPage {
   readonly columns: JpSortableTableColumn[] = [
     {
       key: 'name',
-      header: 'Player',
+      header: 'Educator',
       width: 220,
       minWidth: 140,
       maxWidth: 480,
     },
     { key: 'owner', header: 'Manager', width: 190 },
-    { key: 'region', header: 'Position', width: 240 },
+    { key: 'region', header: 'Role', width: 240 },
     { key: 'status', header: 'Status', width: 190 },
   ];
   readonly rows = [
-    ['Freddy Peralta', 'Pitcher', 'Starter'],
-    ['Yandy Díaz', 'Designated hitter', 'Home run'],
-    ['Taylor Walls', 'Shortstop', 'Starter'],
-    ['Junior Caminero', 'Third base', 'Home run'],
-    ['Bryan Baker', 'Pitcher', 'Relief'],
-    ['Liam Hicks', 'Catcher', 'Starter'],
-    ['Jonathan Aranda', 'First base', 'Starter'],
-    ['Chandler Simpson', 'Left field', 'Starter'],
-    ['Jonny DeLuca', 'Center field', 'Starter'],
-    ['Richie Palacios', 'Second base', 'Starter'],
-    ['Victor Mesa Jr.', 'Right field', 'Starter'],
-    ['Cam Booser', 'Pitcher', 'Relief'],
-    ['Tyler Wells', 'Pitcher', 'Relief'],
-    ['Ian Seymour', 'Pitcher', 'Relief'],
-    ['Kevin Kelly', 'Pitcher', 'Relief'],
+    ['Maya Chen', 'Planetarium educator', 'Scheduled'],
+    ['Samira Reed', 'River Lab educator', 'Confirmed'],
+    ['Nora Patel', 'Program coordinator', 'Scheduled'],
+    ['Eli Torres', 'Light Lab educator', 'Confirmed'],
+    ['Theo Price', 'Planetarium educator', 'On call'],
+    ['Casey Rivera', 'Visitor services', 'Scheduled'],
+    ['Jordan Lee', 'Visitor services', 'Scheduled'],
+    ['Avery Kim', 'River Lab', 'Scheduled'],
+    ['Riley Park', 'Planetarium', 'Scheduled'],
+    ['Sofia Alvarez', 'Exhibit technician', 'Scheduled'],
+    ['Robin James', 'Light Lab', 'Scheduled'],
+    ['Iris Vega', 'Planetarium educator', 'On call'],
+    ['Owen Bell', 'Planetarium educator', 'On call'],
+    ['Kai Morgan', 'Planetarium educator', 'On call'],
+    ['Leah Brooks', 'Planetarium educator', 'On call'],
   ].map(([name, region, status], index) => ({
     id: 'service-' + index,
     name,
-    owner: 'Kevin Cash',
+    owner: 'Devon Brooks',
     region,
     status,
   }));
@@ -86,7 +85,7 @@ export class AdvancedLayoutPage {
   readonly selected = signal<JpTableRowKey[]>([]);
   readonly size = signal(35);
   readonly collapsed = signal(false);
-  readonly artwork = GAME_SIX_ILLUSTRATIONS.celebration;
+  readonly artwork = MUSEUM_ARTWORK.planetarium;
   readonly mediaSource = signal<string>(this.artwork.src);
   readonly storageStatus = signal('Preferences are saved on this device.');
   readonly detailAction = signal('');

@@ -14,11 +14,11 @@ describe('SchedulingPage', () => {
     const event = f.nativeElement.querySelector(
       '.timed button',
     ) as HTMLButtonElement;
-    expect(event.textContent).toContain('Review Game 6 notes');
+    expect(event.textContent).toContain('Review visit notes');
     event.click();
     f.detectChanges();
     expect(f.componentInstance.detail()).toContain(
-      'Tampa Bay’s 7–3 pennant-clinching win',
+      'the programs you visited on Discovery Day',
     );
     button(f.nativeElement, 'Close details').click();
     f.detectChanges();
@@ -52,7 +52,7 @@ describe('SchedulingPage', () => {
     expect(f.componentInstance.date()).toBe('2026-10-19');
     expect(f.componentInstance.view()).toBe('week');
     expect(f.componentInstance.selected()).toBeNull();
-    expect(f.nativeElement.textContent).toContain('Review Game 6 notes');
+    expect(f.nativeElement.textContent).toContain('Review visit notes');
   });
   it('wires timezone conversion and loading/restoration through consumer controls', () => {
     const f = TestBed.createComponent(SchedulingPage);
@@ -71,7 +71,7 @@ describe('SchedulingPage', () => {
     f.detectChanges();
     expect(f.componentInstance.zone()).toBe('UTC');
     const appointment = f.nativeElement.querySelector(
-      '.timed button[aria-label^="Review Game 6 notes,"]',
+      '.timed button[aria-label^="Review visit notes,"]',
     ) as HTMLButtonElement;
     expect(appointment.getAttribute('aria-label')).toMatch(/1:00\sPM GMT/);
     const viewport = f.nativeElement.querySelector('.days');
@@ -86,7 +86,7 @@ describe('SchedulingPage', () => {
     expect(f.nativeElement.querySelector('.days')).toBe(viewport);
     expect(
       f.nativeElement.querySelector(
-        '.timed button[aria-label^="Review Game 6 notes,"]',
+        '.timed button[aria-label^="Review visit notes,"]',
       ),
     ).toBe(appointment);
     expect(appointment.disabled).toBe(true);
@@ -108,7 +108,7 @@ describe('SchedulingPage', () => {
     button(calendar, 'Next').click();
     f.detectChanges();
     expect(f.componentInstance.date()).toBe('2026-10-20');
-    expect(calendar.textContent).toContain('Finish the game collection');
+    expect(calendar.textContent).toContain('Finish your visit collection');
     button(calendar, 'Previous').click();
     f.detectChanges();
     expect(f.componentInstance.date()).toBe('2026-10-19');

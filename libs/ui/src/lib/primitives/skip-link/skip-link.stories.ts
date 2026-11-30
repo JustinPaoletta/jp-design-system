@@ -10,7 +10,7 @@ const meta: Meta<JpSkipLink> = {
   parameters: { layout: 'padded' },
   render: () => ({
     template:
-      '<jp-skip-link target="story-content" /><p>Press Tab to reveal the skip link.</p><main id="story-content"><h1>Game day</h1><a jpLink href="#story-content">View starting lineup</a></main>',
+      '<jp-skip-link target="story-content" /><p>Press Tab to reveal the skip link.</p><main id="story-content"><h1>Museum opening</h1><a jpLink href="#story-content">View scheduled programs</a></main>',
   }),
 };
 export default meta;

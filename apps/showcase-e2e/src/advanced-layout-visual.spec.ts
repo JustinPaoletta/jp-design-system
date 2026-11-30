@@ -41,7 +41,7 @@ test('advanced layout visual preferences and detail', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1300 });
   await page.getByText('Columns', { exact: true }).click();
   await page
-    .getByRole('button', { name: 'Show details: Freddy Peralta', exact: true })
+    .getByRole('button', { name: 'Show details: Maya Chen', exact: true })
     .click();
   await expect(page).toHaveScreenshot('advanced-controls-detail.png', {
     fullPage: true,
@@ -54,7 +54,7 @@ test('advanced layout visual image fallback', async ({ page }) => {
   await page.getByRole('button', { name: 'Show image error' }).click();
   await expect(
     page.getByRole('img', {
-      name: 'Cartoon illustration of Rays teammates celebrating the Game 6 win beneath the Tropicana Field dome.',
+      name: 'An illustration of Saturn and its rings projected above a seated planetarium audience.',
     }),
   ).toHaveText('Image unavailable');
   await expect(page).toHaveScreenshot('advanced-image-error.png', {

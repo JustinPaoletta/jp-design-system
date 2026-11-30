@@ -20,29 +20,29 @@ import {
 export const HIERARCHY_ASSETS: readonly JpTreeNode[] = [
   {
     key: 'brand',
-    label: 'Game 6 documents',
+    label: 'Museum documents',
     children: [
       {
         key: 'logos',
-        label: 'Lineup sheets',
+        label: 'Program schedules',
         children: [
           {
             key: 'wordmark',
-            label: 'Lineup.svg',
-            description: 'Starting lineup, vector file',
+            label: 'Floor-map.svg',
+            description: 'Scheduled programs, vector file',
           },
-          { key: 'symbol', label: 'Field.svg' },
+          { key: 'symbol', label: 'Light-lab.svg' },
         ],
       },
-      { key: 'typography', label: 'Club-rules.pdf' },
+      { key: 'typography', label: 'Visitor-guide.pdf' },
     ],
   },
   {
     key: 'product',
-    label: 'Game 6 records',
+    label: 'Booking records',
     children: [
-      { key: 'icons', label: 'Field-positions.svg' },
-      { key: 'illustrations', label: 'Field-diagram.svg' },
+      { key: 'icons', label: 'Room-signs.svg' },
+      { key: 'illustrations', label: 'Exhibit-map.svg' },
     ],
   },
   {
@@ -53,7 +53,7 @@ export const HIERARCHY_ASSETS: readonly JpTreeNode[] = [
   },
   {
     key: 'archived',
-    label: 'Previous season',
+    label: 'Previous events',
     disabled: true,
     description: 'Access is restricted',
   },
@@ -62,40 +62,40 @@ export const HIERARCHY_ASSETS: readonly JpTreeNode[] = [
 export const HIERARCHY_PROJECTS: readonly JpTreeTableRow[] = [
   {
     key: 'website',
-    label: '2026 Rays',
-    cells: { owner: 'Kevin Cash', status: 'Starter', hours: 26 },
+    label: 'Riverbend Science Museum',
+    cells: { owner: 'Devon Brooks', status: 'Scheduled', hours: 26 },
     children: [
       {
         key: 'design',
-        label: 'Position players',
-        cells: { owner: 'Yandy Díaz', status: 'Starter', hours: 14 },
+        label: 'Gallery team',
+        cells: { owner: 'Samira Reed', status: 'Scheduled', hours: 14 },
         children: [
           {
             key: 'landing',
-            label: 'Infield',
-            cells: { owner: 'Taylor Walls', status: 'Rostered', hours: 6 },
+            label: 'River Lab',
+            cells: { owner: 'Nora Patel', status: 'Scheduled', hours: 6 },
           },
           {
             key: 'checkout',
-            label: 'Outfield',
-            cells: { owner: 'Chandler Simpson', status: 'Rostered', hours: 5 },
+            label: 'Light Lab',
+            cells: { owner: 'Avery Kim', status: 'Scheduled', hours: 5 },
           },
           {
             key: 'catchers',
-            label: 'Catchers',
-            cells: { owner: 'Liam Hicks', status: 'Starter', hours: 2 },
+            label: 'Visitor services',
+            cells: { owner: 'Casey Rivera', status: 'Scheduled', hours: 2 },
           },
           {
             key: 'dh',
-            label: 'Designated hitter',
-            cells: { owner: 'Yandy Díaz', status: 'Starter', hours: 1 },
+            label: 'River Lab educator',
+            cells: { owner: 'Samira Reed', status: 'Scheduled', hours: 1 },
           },
         ],
       },
       {
         key: 'engineering',
-        label: 'Pitchers',
-        cells: { owner: 'Freddy Peralta', status: 'Starter', hours: 12 },
+        label: 'Planetarium team',
+        cells: { owner: 'Maya Chen', status: 'Scheduled', hours: 12 },
       },
     ],
   },
@@ -131,13 +131,13 @@ export class HierarchyPage {
       }
       return null;
     };
-    return find(this.assets()) ?? 'No game document selected';
+    return find(this.assets()) ?? 'No museum document selected';
   });
   readonly projects = HIERARCHY_PROJECTS;
   readonly columns: readonly JpTreeTableColumn[] = [
-    { key: 'owner', header: 'Featured player' },
+    { key: 'owner', header: 'Program lead' },
     { key: 'status', header: 'Status' },
-    { key: 'hours', header: 'Players', align: 'end' },
+    { key: 'hours', header: 'Educators', align: 'end' },
   ];
   readonly expandedProjects = signal<string[]>(['website']);
   readonly selectedProjects = signal<string[]>([]);

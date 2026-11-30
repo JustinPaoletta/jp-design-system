@@ -17,24 +17,26 @@ test.describe('controls', () => {
     await expect(primaryButton).toBeVisible();
     await expect(primaryButton).toContainText('Save');
 
-    await emailInput.fill('notes@rays.example');
-    await expect(emailInput).toHaveValue('notes@rays.example');
+    await emailInput.fill('notes@riverbend.example');
+    await expect(emailInput).toHaveValue('notes@riverbend.example');
   });
 
-  test('preview density preserves lineup form values', async ({ page }) => {
+  test('preview density preserves schedule form values', async ({ page }) => {
     await page.goto('/controls');
     const email = page.getByRole('textbox', { name: 'Email', exact: true });
-    const notes = page.getByRole('textbox', { name: 'Your game notes' });
+    const notes = page.getByRole('textbox', { name: 'Your visit notes' });
     const role = page.getByRole('combobox', { name: 'Archive role' });
-    const messages = page.getByRole('checkbox', { name: 'Get Game 6 updates' });
+    const messages = page.getByRole('checkbox', {
+      name: 'Get Discovery Day updates',
+    });
     const save = page.getByRole('button', { name: 'Save', exact: true });
     const preview = page
       .locator('details')
       .filter({ hasText: 'Preview settings' });
     const compact = page.getByRole('switch', { name: 'Compact density' });
 
-    await email.fill('notes@rays.example');
-    await notes.fill('Confirm the batting order before warmups.');
+    await email.fill('notes@riverbend.example');
+    await notes.fill('Confirm the program times before the doors open.');
     await role.click();
     await page.getByRole('option', { name: 'Manager', exact: true }).click();
     await messages.uncheck();
@@ -51,9 +53,9 @@ test.describe('controls', () => {
     await preview.locator('summary').click();
     await expect(compact).toBeHidden();
 
-    await expect(email).toHaveValue('notes@rays.example');
+    await expect(email).toHaveValue('notes@riverbend.example');
     await expect(notes).toHaveValue(
-      'Confirm the batting order before warmups.',
+      'Confirm the program times before the doors open.',
     );
     await expect(role).toHaveText('Manager');
     await expect(messages).not.toBeChecked();
@@ -66,51 +68,55 @@ test.describe('controls', () => {
       .toBe(defaultHeight);
   });
 
-  test('saves, cancels, resets, and removes a lineup in the preview', async ({
+  test('saves, cancels, resets, and removes a schedule in the preview', async ({
     page,
   }) => {
     await page.goto('/controls');
     const email = page.getByRole('textbox', { name: 'Email', exact: true });
-    const notes = page.getByRole('textbox', { name: 'Your game notes' });
+    const notes = page.getByRole('textbox', { name: 'Your visit notes' });
     const role = page.getByRole('combobox', { name: 'Archive role' });
-    const messages = page.getByRole('checkbox', { name: 'Get Game 6 updates' });
+    const messages = page.getByRole('checkbox', {
+      name: 'Get Discovery Day updates',
+    });
     const status = page.getByRole('status');
 
-    await email.fill('notes@rays.example');
-    await notes.fill('Confirm the batting order before warmups.');
+    await email.fill('notes@riverbend.example');
+    await notes.fill('Confirm the program times before the doors open.');
     await role.click();
     await page.getByRole('option', { name: 'Manager', exact: true }).click();
     await messages.uncheck();
     await page.getByRole('button', { name: 'Save', exact: true }).click();
-    await expect(status).toHaveText('Game notes saved in this preview.');
+    await expect(status).toHaveText('Visit notes saved in this preview.');
 
-    await email.fill('unsaved@rays.example');
-    await notes.fill('Unsaved lineup change.');
+    await email.fill('unsaved@riverbend.example');
+    await notes.fill('Unsaved schedule change.');
     await role.click();
-    await page.getByRole('option', { name: 'Fan', exact: true }).click();
+    await page.getByRole('option', { name: 'Visitor', exact: true }).click();
     await messages.check();
     await page.getByRole('button', { name: 'Cancel', exact: true }).click();
-    await expect(email).toHaveValue('notes@rays.example');
+    await expect(email).toHaveValue('notes@riverbend.example');
     await expect(notes).toHaveValue(
-      'Confirm the batting order before warmups.',
+      'Confirm the program times before the doors open.',
     );
     await expect(role).toHaveText('Manager');
     await expect(messages).not.toBeChecked();
     await expect(status).toHaveText('Changes canceled.');
 
     await page.getByRole('button', { name: 'Reset', exact: true }).click();
-    await expect(email).toHaveValue('fan@rays.example');
+    await expect(email).toHaveValue('visitor@riverbend.example');
     await expect(notes).toHaveValue('');
-    await expect(role).toHaveText('Scorekeeper');
+    await expect(role).toHaveText('Program coordinator');
     await expect(messages).toBeChecked();
-    await expect(status).toHaveText('Default lineup restored.');
+    await expect(status).toHaveText('Default schedule restored.');
 
     const remove = page.getByRole('button', {
-      name: 'Delete lineup',
+      name: 'Delete schedule',
       exact: true,
     });
     await remove.click();
-    await expect(status).toHaveText('Saved lineup removed from this preview.');
+    await expect(status).toHaveText(
+      'Saved schedule removed from this preview.',
+    );
     await expect(remove).toBeDisabled();
     await page.getByRole('button', { name: 'Save', exact: true }).click();
     await expect(remove).toBeEnabled();
@@ -122,18 +128,18 @@ test.describe('controls', () => {
     await page.goto('/controls');
     const role = page.getByRole('combobox', { name: 'Archive role' });
     const status = page.getByRole('status', { includeHidden: true });
-    await expect(role).toHaveText('Scorekeeper');
+    await expect(role).toHaveText('Program coordinator');
     await role.focus();
     await role.press('Enter');
     await expect(page.getByRole('listbox')).toBeVisible();
     await expect(
-      page.getByRole('option', { name: 'Scorekeeper', exact: true }),
+      page.getByRole('option', { name: 'Program coordinator', exact: true }),
     ).toHaveAttribute('aria-selected', 'true');
     await role.press('Home');
     await role.press('Escape');
     await expect(page.getByRole('listbox')).toBeHidden();
     await expect(role).toBeFocused();
-    await expect(role).toHaveText('Scorekeeper');
+    await expect(role).toHaveText('Program coordinator');
     await expect(status).toBeEmpty();
 
     await role.press('Space');
@@ -143,9 +149,9 @@ test.describe('controls', () => {
     await expect(page.getByRole('listbox')).toBeHidden();
     await expect(status).toBeEmpty();
     await page.getByRole('button', { name: 'Save', exact: true }).click();
-    await expect(status).toHaveText('Game notes saved in this preview.');
+    await expect(status).toHaveText('Visit notes saved in this preview.');
     await page.getByRole('button', { name: 'Reset', exact: true }).click();
-    await expect(role).toHaveText('Scorekeeper');
+    await expect(role).toHaveText('Program coordinator');
     await page.getByRole('button', { name: 'Cancel', exact: true }).click();
     await expect(role).toHaveText('Manager');
   });

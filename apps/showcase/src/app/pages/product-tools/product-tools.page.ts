@@ -1,4 +1,4 @@
-import { GAME_SIX_MOMENTS } from '@jp-design-system/ui/primitives/game-six.example';
+import { MUSEUM_ACTIVITY } from '@jp-design-system/ui/primitives/science-museum.example';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -79,16 +79,16 @@ export class ProductToolsPage {
   readonly checklist = [
     {
       id: 'quality',
-      label: 'Game 6 collection',
+      label: 'Museum collection',
       children: [
-        { id: 'tests', label: 'Read the box score' },
+        { id: 'tests', label: 'Read the program schedule' },
         { id: 'accessibility', label: 'Add photo credits' },
         { id: 'approval', label: 'Publish collection', disabled: true },
       ],
     },
     {
       id: 'notes',
-      label: 'Write your Game 6 memory',
+      label: 'Write your Discovery Day memory',
       description: 'Add the moment you want to remember.',
     },
   ];
@@ -103,7 +103,7 @@ export class ProductToolsPage {
             : this.submitted() && (this.email.invalid || this.seats.invalid)
               ? 'error'
               : 'upcoming',
-        description: 'Your email and player count',
+        description: 'Contact email and group size',
       },
       {
         id: 'review',
@@ -113,14 +113,14 @@ export class ProductToolsPage {
       },
     ];
   }
-  readonly events = GAME_SIX_MOMENTS;
+  readonly events = MUSEUM_ACTIVITY;
   readonly overflow = [
-    { id: 'ada', label: 'Freddy Peralta', href: '#reviewer-ada' },
-    { id: 'grace', label: 'Yandy Díaz' },
-    { id: 'linus', label: 'Taylor Walls' },
+    { id: 'ada', label: 'Maya Chen', href: '#reviewer-ada' },
+    { id: 'grace', label: 'Samira Reed' },
+    { id: 'linus', label: 'Nora Patel' },
   ];
   readonly example =
-    '<jp-number-stepper label="Players" [min]="1" [max]="10" [formControl]="seats" />';
+    '<jp-number-stepper label="Educators" [min]="1" [max]="10" [formControl]="seats" />';
   errors() {
     if (!this.submitted()) return [];
     return [
@@ -136,7 +136,7 @@ export class ProductToolsPage {
         ? [
             {
               controlId: 'wizard-seats',
-              message: 'Choose between one and ten players.',
+              message: 'Choose one to ten visitors.',
             },
           ]
         : []),

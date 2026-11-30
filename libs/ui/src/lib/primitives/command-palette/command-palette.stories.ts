@@ -12,15 +12,15 @@ const meta: Meta<JpCommandPalette> = {
     commands: [
       {
         id: 'overview',
-        label: 'Game day',
+        label: 'Museum opening',
         section: 'Navigate',
         keywords: ['home'],
         shortcut: ['Mod', 'Shift', 'O'],
       },
-      { id: 'duplicate', label: 'Duplicate game notes', section: 'Actions' },
+      { id: 'duplicate', label: 'Duplicate visit notes', section: 'Actions' },
       {
         id: 'archive',
-        label: 'Archive game notes',
+        label: 'Archive visit notes',
         section: 'Actions',
         disabled: true,
       },
@@ -44,7 +44,7 @@ export const Default: Story = {
     await expect(search).toHaveFocus();
     await userEvent.type(search, 'duplicate');
     await expect(
-      c.getByRole('option', { name: 'Duplicate game notes' }),
+      c.getByRole('option', { name: 'Duplicate visit notes' }),
     ).toBeVisible();
     await userEvent.keyboard('{Enter}');
     await expect(c.getByRole('status')).toHaveTextContent('duplicate');
@@ -52,7 +52,9 @@ export const Default: Story = {
       c.getByRole('button', { name: 'Open commands' }),
     ).toHaveFocus();
     await userEvent.click(c.getByRole('button', { name: 'Open commands' }));
-    await expect(c.getByRole('option', { name: /Game day/ })).toBeVisible();
+    await expect(
+      c.getByRole('option', { name: /Museum opening/ }),
+    ).toBeVisible();
   },
 };
 export const Empty: Story = { args: { commands: [], open: true } };

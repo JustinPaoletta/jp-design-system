@@ -13,14 +13,14 @@ async function expectWcag21Aa(page: Page) {
 async function openOverlays(page: Page) {
   await page.goto('/overlays');
   await expect(
-    page.getByRole('heading', { name: 'Club alerts' }),
+    page.getByRole('heading', { name: 'Museum alerts' }),
   ).toBeVisible();
 }
 
 async function openRecipes(page: Page) {
   await page.goto('/product-recipes');
   await expect(
-    page.getByRole('heading', { name: 'Club workflows' }),
+    page.getByRole('heading', { name: 'Museum workflows' }),
   ).toBeVisible();
 }
 
@@ -53,17 +53,19 @@ test.describe('a11y state coverage', () => {
   test('open popover meets WCAG AA', async ({ page }) => {
     await openOverlays(page);
     await page.getByRole('button', { name: 'Filters', exact: true }).click();
-    await expect(page.getByText('Squad filters')).toBeVisible();
+    await expect(page.getByText('Program filters')).toBeVisible();
     await expectWcag21Aa(page);
   });
 
   test('combobox results meet WCAG AA', async ({ page }) => {
     await openRecipes(page);
     await page.getByRole('tab', { name: 'Settings', exact: true }).click();
-    const region = page.getByRole('combobox', { name: 'Position' });
+    const region = page.getByRole('combobox', { name: 'Role' });
     await region.focus();
     await expect(region).toHaveAttribute('aria-expanded', 'true');
-    await expect(page.getByRole('option', { name: 'Catcher' })).toBeVisible();
+    await expect(
+      page.getByRole('option', { name: 'Visitor services' }),
+    ).toBeVisible();
     await expectWcag21Aa(page);
   });
 
@@ -76,12 +78,12 @@ test.describe('a11y state coverage', () => {
     await expect(role).toHaveAttribute('aria-expanded', 'true');
     await expect(page.getByRole('listbox')).toBeVisible();
     await expect(
-      page.getByRole('option', { name: 'Scorekeeper', exact: true }),
+      page.getByRole('option', { name: 'Program coordinator', exact: true }),
     ).toHaveAttribute('aria-selected', 'true');
     await expectWcag21Aa(page);
     await role.press('Escape');
     await expect(role).toBeFocused();
-    await expect(role).toHaveText('Scorekeeper');
+    await expect(role).toHaveText('Program coordinator');
     await expect(role).toHaveAttribute('aria-expanded', 'false');
   });
 
@@ -103,8 +105,8 @@ test.describe('a11y state coverage', () => {
 
   test('selected table row meets WCAG AA', async ({ page }) => {
     await openRecipes(page);
-    await page.getByRole('checkbox', { name: 'Select Freddy Peralta' }).check();
-    await expect(page.getByRole('row', { name: /Freddy Peralta/ })).toHaveClass(
+    await page.getByRole('checkbox', { name: 'Select Maya Chen' }).check();
+    await expect(page.getByRole('row', { name: /Maya Chen/ })).toHaveClass(
       /jp-table__row--selected/,
     );
     await expectWcag21Aa(page);
@@ -112,7 +114,7 @@ test.describe('a11y state coverage', () => {
 
   test('active tab meets WCAG AA', async ({ page }) => {
     await openRecipes(page);
-    const services = page.getByRole('tab', { name: 'Players', exact: true });
+    const services = page.getByRole('tab', { name: 'Educators', exact: true });
     const settings = page.getByRole('tab', { name: 'Settings', exact: true });
     await expect(services).toHaveAttribute('aria-selected', 'true');
     await settings.click();
@@ -127,18 +129,20 @@ test.describe('a11y state coverage', () => {
   test('assistant response meets WCAG AA', async ({ page }) => {
     await page.goto('/assistant');
     await expect(
-      page.getByRole('heading', { name: 'Game 6 companion' }),
+      page.getByRole('heading', { name: 'Discovery Day companion' }),
     ).toBeVisible();
-    await page.getByRole('button', { name: 'Ask about the game' }).click();
-    const panel = page.getByRole('complementary', { name: 'Game 6 companion' });
+    await page.getByRole('button', { name: 'Ask about your visit' }).click();
+    const panel = page.getByRole('complementary', {
+      name: 'Discovery Day companion',
+    });
     const composer = page.getByRole('textbox', {
       name: 'Message the assistant',
     });
     await expect(composer).toBeFocused();
-    await composer.fill('What is the game score?');
+    await composer.fill('How many visitors checked in?');
     await composer.press('Enter');
     await expect(panel).toContainText(
-      'Rays 7, Guardians 3. Richie Palacios opened the scoring',
+      '784 check-ins across the galleries and labs',
     );
     await expectWcag21Aa(page);
   });
@@ -163,10 +167,10 @@ test.describe('a11y state coverage', () => {
     const trigger = page.getByRole('button', { name: 'Filters', exact: true });
     await trigger.focus();
     await page.keyboard.press('Enter');
-    await expect(page.getByText('Squad filters')).toBeVisible();
+    await expect(page.getByText('Program filters')).toBeVisible();
     await expect(trigger).toBeFocused();
     await page.keyboard.press('Escape');
-    await expect(page.getByText('Squad filters')).toBeHidden();
+    await expect(page.getByText('Program filters')).toBeHidden();
     await expect(trigger).toBeFocused();
   });
 
@@ -175,7 +179,7 @@ test.describe('a11y state coverage', () => {
   }) => {
     await openRecipes(page);
     await page.getByRole('tab', { name: 'Settings', exact: true }).click();
-    const region = page.getByRole('combobox', { name: 'Position' });
+    const region = page.getByRole('combobox', { name: 'Role' });
     await region.focus();
     await expect(region).toHaveAttribute('aria-expanded', 'true');
     await page.keyboard.press('ArrowDown');
@@ -190,7 +194,7 @@ test.describe('a11y state coverage', () => {
   }) => {
     await page.goto('/assistant');
     const trigger = page.getByRole('button', {
-      name: 'Ask about the game',
+      name: 'Ask about your visit',
     });
     await trigger.focus();
     await page.keyboard.press('Enter');

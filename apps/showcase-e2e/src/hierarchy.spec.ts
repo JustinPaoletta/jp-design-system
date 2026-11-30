@@ -6,7 +6,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/hierarchy');
   await expect(
     page.getByRole('heading', {
-      name: '2026 Rays roster',
+      name: 'Museum collection',
       exact: true,
     }),
   ).toBeVisible();
@@ -16,22 +16,22 @@ for (const dir of ['ltr', 'rtl']) {
     'hierarchy: tree keyboard navigation and explicit selection ' + dir,
     async ({ page }) => {
       await page.evaluate((dir) => (document.documentElement.dir = dir), dir);
-      const tree = page.getByRole('tree', { name: 'Game 6 documents' });
+      const tree = page.getByRole('tree', { name: 'Museum documents' });
       const brand = tree.getByRole('treeitem', {
-        name: 'Game 6 documents',
+        name: 'Museum documents',
         exact: true,
       });
       await brand.focus();
       await brand.press('ArrowDown');
       const logos = tree.getByRole('treeitem', {
-        name: 'Lineup sheets',
+        name: 'Program schedules',
         exact: true,
       });
       await expect(logos).toBeFocused();
       await expect(logos).toHaveAttribute('aria-selected', 'false');
       await logos.press(dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight');
       const wordmark = tree.getByRole('treeitem', {
-        name: 'Lineup.svg',
+        name: 'Floor-map.svg',
         exact: true,
       });
       await expect(wordmark).toBeFocused();
@@ -40,10 +40,10 @@ for (const dir of ['ltr', 'rtl']) {
       await wordmark.press('Enter');
       await expect(
         page.getByRole('status').filter({ hasText: 'Opened' }),
-      ).toContainText('Opened Lineup.svg');
+      ).toContainText('Opened Floor-map.svg');
       await wordmark.press('End');
       const archived = tree.getByRole('treeitem', {
-        name: 'Previous season',
+        name: 'Previous events',
         exact: true,
       });
       await expect(archived).toBeFocused();
@@ -51,9 +51,9 @@ for (const dir of ['ltr', 'rtl']) {
       await expect(wordmark).toHaveAttribute('aria-selected', 'true');
       await archived.press('Home');
       await expect(brand).toBeFocused();
-      await brand.press('g');
+      await brand.press('b');
       await expect(
-        tree.getByRole('treeitem', { name: 'Game 6 records', exact: true }),
+        tree.getByRole('treeitem', { name: 'Booking records', exact: true }),
       ).toBeFocused();
     },
   );
@@ -83,44 +83,49 @@ test('hierarchy: lazy branch loading, error and keyboard retry', async ({
 test('hierarchy: consumer collapse restores a focused descendant to its ancestor', async ({
   page,
 }) => {
-  await page.getByRole('treeitem', { name: 'Lineup.svg', exact: true }).focus();
+  await page
+    .getByRole('treeitem', { name: 'Floor-map.svg', exact: true })
+    .focus();
   await page
     .getByRole('button', { name: 'Collapse folders' })
     .evaluate((button: HTMLButtonElement) => button.click());
   await expect(
-    page.getByRole('treeitem', { name: 'Game 6 documents', exact: true }),
+    page.getByRole('treeitem', { name: 'Museum documents', exact: true }),
   ).toBeFocused();
   await expect(
-    page.getByRole('treeitem', { name: 'Lineup.svg', exact: true }),
+    page.getByRole('treeitem', { name: 'Floor-map.svg', exact: true }),
   ).toHaveCount(0);
 });
 test('hierarchy: collapsing a project returns hidden checkbox focus to the disclosure', async ({
   page,
 }) => {
-  await page.getByRole('button', { name: 'Expand Position players' }).click();
-  await page.getByRole('checkbox', { name: 'Select Infield' }).focus();
+  await page.getByRole('button', { name: 'Expand Gallery team' }).click();
+  await page
+    .getByRole('checkbox', { name: 'Select River Lab', exact: true })
+    .focus();
   const parent = page.locator('#project-breakdown-row-website button');
   await parent.evaluate((button: HTMLButtonElement) => button.click());
   await expect(parent).toBeFocused();
   await expect(
-    page.getByRole('checkbox', { name: 'Select Infield' }),
+    page.getByRole('checkbox', { name: 'Select River Lab', exact: true }),
   ).toBeHidden();
 });
 test('hierarchy: native table disclosure buttons preserve independent hidden selection', async ({
   page,
 }) => {
-  const table = page.getByRole('table', { name: '2026 Rays roster' });
+  const table = page.getByRole('table', { name: 'Museum collection' });
   await expect(page.getByRole('treegrid')).toHaveCount(0);
-  const design = table.getByRole('button', { name: 'Expand Position players' });
+  const design = table.getByRole('button', { name: 'Expand Gallery team' });
   await design.focus();
   await design.press('Enter');
   const landing = table.getByRole('checkbox', {
-    name: 'Select Infield',
+    name: 'Select River Lab',
+    exact: true,
   });
   await landing.check();
   await expect(
     table.getByRole('checkbox', {
-      name: 'Select Position players',
+      name: 'Select Gallery team',
       exact: true,
     }),
   ).not.toBeChecked();
@@ -143,9 +148,7 @@ for (const dir of ['ltr', 'rtl']) {
     async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.evaluate((dir) => (document.documentElement.dir = dir), dir);
-      await page
-        .getByRole('button', { name: 'Expand Position players' })
-        .click();
+      await page.getByRole('button', { name: 'Expand Gallery team' }).click();
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - innerWidth,
       );

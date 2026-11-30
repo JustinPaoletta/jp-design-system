@@ -2,22 +2,22 @@
   <jp-stack gap="lg">
     <jp-breadcrumbs [items]="breadcrumbs" />
     <header class="example-page__header">
-      <jp-heading as="h1">Club workflows</jp-heading>
+      <jp-heading as="h1">Museum workflows</jp-heading>
       <p>
-        Manage the Rays roster and archive account. In this example, each action
-        fails once so you can try again.
+        Manage the Riverbend schedule and archive account. In this example, each
+        action fails once so you can try again.
       </p>
     </header>
     <jp-tabs
       [tabs]="tabs"
       [selectedValue]="tab()"
       (selectedValueChange)="tab.set($event)"
-      ariaLabel="Rays examples"
+      ariaLabel="Riverbend examples"
       id="recipe-tabs"
     >
       <ng-template jpTabPanel="services">
         <jp-stack gap="md">
-          <jp-heading as="h2">Players</jp-heading>
+          <jp-heading as="h2">Educators</jp-heading>
           <jp-table-toolbar
             [activeFilters]="filters()"
             [selectedCount]="selected().length"
@@ -26,7 +26,7 @@
           >
             <jp-input
               jpTableSearch
-              label="Search players"
+              label="Search educators"
               type="search"
               [ngModel]="search()"
               (ngModelChange)="setSearch($event)"
@@ -37,7 +37,7 @@
               [loading]="loading()"
               loadingLabel="Refreshing"
               (click)="refresh()"
-              >Refresh roster</jp-button
+              >Refresh schedule</jp-button
             >
             <jp-button
               jpTableBulkActions
@@ -58,17 +58,17 @@
           <div
             class="example-page__results"
             role="region"
-            aria-label="Roster results"
+            aria-label="Schedule results"
             [attr.aria-busy]="loading() ? true : null"
           >
             @if (loading()) {
             <jp-progress
               class="example-page__refresh-progress"
-              label="Refreshing roster"
+              label="Refreshing schedule"
             />
             }
             <jp-table
-              caption="2026 Rays roster"
+              caption="Museum collection"
               [columns]="columns"
               [rows]="visible()"
               [sort]="sort()"
@@ -76,7 +76,7 @@
               [selectable]="true"
               [selectedKeys]="selected()"
               (selectionChange)="selected.set($event)"
-              emptyTitle="No matching players"
+              emptyTitle="No matching educators"
               emptyDescription="Clear your search or choose a different query."
             />
           </div>
@@ -96,7 +96,7 @@
         >
           <jp-card title="Archive account">
             <p jpCardHeader class="example-page__description">
-              Choose the manager contact, field position and club membership.
+              Choose the manager contact, museum role and museum membership.
             </p>
             <jp-stack gap="lg">
               <jp-input
@@ -109,7 +109,7 @@
                 [error]="form.controls.email.touched && form.controls.email.invalid ? 'Enter a valid notification email.' : ''"
               />
               <jp-combobox
-                label="Position"
+                label="Role"
                 [options]="regions"
                 formControlName="region"
                 [required]="true"
@@ -151,11 +151,11 @@
   </jp-stack>
 </div>
 <jp-dialog
-  title="Remove selected players?"
+  title="Remove selected educators?"
   [open]="dialogOpen()"
   (openChange)="dialogOpen.set($event)"
 >
-  <p>This removes the selected players from the demo roster.</p>
+  <p>This removes the selected educators from the demo schedule.</p>
   @if (deleteError()) {
   <jp-inline-alert
     tone="error"
@@ -173,7 +173,7 @@
     <jp-button
       variant="destructive"
       [loading]="deleting()"
-      loadingLabel="Removing players"
+      loadingLabel="Removing educators"
       (click)="confirmDelete()"
       >Confirm deletion</jp-button
     >

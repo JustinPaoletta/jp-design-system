@@ -5,7 +5,7 @@ test('themed controls: rapid calendar navigation commits the active date', async
   page,
 }) => {
   await page.goto('/workflows');
-  const field = page.getByLabel('Game date', { exact: true });
+  const field = page.getByLabel('Visit date', { exact: true });
   await field.press('ArrowDown');
   const day = page.locator('[data-date="2026-10-19"]');
   await expect(day).toBeFocused();
@@ -17,7 +17,7 @@ test('themed controls: rapid calendar navigation commits the active date', async
   });
   await expect(field).toHaveValue('2026-10-20');
   await expect(
-    page.getByRole('dialog', { name: 'Game date calendar' }),
+    page.getByRole('dialog', { name: 'Visit date calendar' }),
   ).toBeHidden();
   await expect(field).toBeFocused();
 });
@@ -37,11 +37,11 @@ for (const view of [
       (dir) => (document.documentElement.dir = dir),
       view.dir,
     );
-    const field = page.getByLabel('Game date', { exact: true });
+    const field = page.getByLabel('Visit date', { exact: true });
     await expect(field).toHaveAttribute('type', 'text');
     await field.focus();
     await field.press('ArrowDown');
-    const calendar = page.getByRole('dialog', { name: 'Game date calendar' });
+    const calendar = page.getByRole('dialog', { name: 'Visit date calendar' });
     await expect(calendar).toBeVisible();
     await expect(
       calendar.getByRole('button', { name: 'Previous month', exact: true }),
@@ -133,7 +133,7 @@ for (const view of [
     await expect(
       popup.getByRole('button', { name: 'Apply', exact: true }),
     ).toBeDisabled();
-    await expect(field).toHaveValue('20:00');
+    await expect(field).toHaveValue('10:00');
     await minute.fill('15');
     const panel = await popup.boundingBox();
     expect(panel!.x).toBeGreaterThanOrEqual(0);
@@ -145,7 +145,7 @@ for (const view of [
     expect(audit.violations).toEqual([]);
     await page.keyboard.press('Escape');
     await expect(popup).toBeHidden();
-    await expect(field).toHaveValue('20:00');
+    await expect(field).toHaveValue('10:00');
     await expect(field).toBeFocused();
     await field.press('Alt+ArrowDown');
     await expect(
@@ -158,7 +158,7 @@ for (const view of [
       popup.getByRole('spinbutton', { name: 'Minute', exact: true }),
     ).toHaveValue('15');
     await popup.getByRole('button', { name: 'Apply', exact: true }).click();
-    await expect(field).toHaveValue('20:15');
+    await expect(field).toHaveValue('10:15');
     await expect(field).toBeFocused();
     expect(
       await page.evaluate(
@@ -172,20 +172,20 @@ test('themed controls: upload trigger keeps file chooser behavior and hides brow
   page,
 }) => {
   await page.goto('/workflows');
-  const input = page.getByLabel('Lineup files', { exact: true });
+  const input = page.getByLabel('Schedule files', { exact: true });
   await expect(input).toBeHidden();
   const chooser = page.waitForEvent('filechooser');
   await page
-    .getByRole('button', { name: 'Choose files: Lineup files', exact: true })
+    .getByRole('button', { name: 'Choose files: Schedule files', exact: true })
     .click();
   await (
     await chooser
   ).setFiles({
-    name: 'lineup.txt',
+    name: 'schedule.txt',
     mimeType: 'text/plain',
-    buffer: Buffer.from('Rays lineup'),
+    buffer: Buffer.from('Riverbend schedule'),
   });
-  await expect(page.locator('jp-file-upload')).toContainText('lineup.txt');
+  await expect(page.locator('jp-file-upload')).toContainText('schedule.txt');
   await expect(page.locator('jp-file-upload')).toContainText('Ready');
 });
 
@@ -194,9 +194,9 @@ test('themed controls: bounded calendar ignores unavailable month navigation', a
 }) => {
   await page.goto('/workflows');
   await page
-    .getByRole('button', { name: 'Choose Game date', exact: true })
+    .getByRole('button', { name: 'Choose Visit date', exact: true })
     .click();
-  const popup = page.getByRole('dialog', { name: 'Game date calendar' });
+  const popup = page.getByRole('dialog', { name: 'Visit date calendar' });
   await expect(
     popup.getByRole('button', { name: 'Next month' }),
   ).toBeDisabled();
@@ -210,7 +210,7 @@ test('themed controls: bounded calendar ignores unavailable month navigation', a
   await expect(popup).toBeVisible();
   await expect(popup).toContainText('October 2026');
   await popup.locator('[data-date="2026-10-20"]').click();
-  await expect(page.getByLabel('Game date', { exact: true })).toHaveValue(
+  await expect(page.getByLabel('Visit date', { exact: true })).toHaveValue(
     '2026-10-20',
   );
 });

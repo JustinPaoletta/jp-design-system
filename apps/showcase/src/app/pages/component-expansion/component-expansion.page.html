@@ -1,56 +1,60 @@
 <div class="page">
   <jp-page-header
-    title="Clubhouse components"
-    description="Meet the players, manage club preferences and browse the roster."
-    ><span jpPageMeta>2026 Rays</span
+    title="Staff center components"
+    description="Meet the museum team, manage museum preferences and browse the schedule."
+    ><span jpPageMeta>Riverbend Science Museum</span
     ><jp-button jpPageActions (click)="drawerOpen.set(true)"
       >Open details</jp-button
     ></jp-page-header
   >
   @if (bannerVisible()) {
   <jp-banner
-    title="Game 6 archive"
-    message="Tampa Bay won Game 6, 7–3, to become the 2026 American League champions."
+    title="Discovery Day"
+    message="Discovery Day programs are open for booking."
     dismissible
     (dismissed)="bannerVisible.set(false)"
   />
   }
   <div class="grid">
-    <jp-card title="2026 Rays" headingLevel="h2"
+    <jp-card title="Riverbend Science Museum" headingLevel="h2"
       ><div class="row">
-        <jp-avatar name="Freddy Peralta" /><jp-avatar
-          name="Yandy Díaz"
+        <jp-avatar name="Maya Chen" /><jp-avatar
+          name="Samira Reed"
           src="/missing-avatar.png"
         /><jp-avatar-group
-          label="Featured Rays"
+          label="Museum educators"
           [people]="people"
           [max]="2"
-        /><jp-status-dot tone="success" label="Player online" />
+        /><jp-status-dot tone="success" label="Educator online" />
       </div>
       <jp-divider decorative /><jp-description-list [items]="details" />
       <div class="measurement">
         <jp-meter
-          label="2026 Rays ALCS wins"
-          [value]="4"
-          [max]="4"
-          valueText="4 wins in a best-of-seven series"
+          label="Exhibit checks complete"
+          [value]="5"
+          [max]="6"
+          valueText="5 of 6 opening checks complete"
         />
       </div>
       <div class="row">
-        <jp-spinner label="Refreshing roster" size="lg" /><span
-          >Refreshing roster</span
+        <jp-spinner label="Refreshing schedule" size="lg" /><span
+          >Refreshing schedule</span
         ><jp-icon name="check" label="Complete" size="lg" /></div
     ></jp-card>
-    <jp-card title="Club information" headingLevel="h2"
+    <jp-card title="Visitor information" headingLevel="h2"
       ><div class="row">
         <a jpLink href="#preferences">Jump to preferences</a
         ><jp-keyboard-hint [keys]="['Control', 'K']" />
       </div>
       <jp-accordion id="showcase-settings" label="Archive settings"
         ><jp-disclosure title="Archive settings"
-          ><p>Collection name, coaches and squad.</p></jp-disclosure
+          ><p>
+            Museum hours, program times, and room locations.
+          </p></jp-disclosure
         ><jp-disclosure title="Archive preferences"
-          ><p>Game alerts, score updates and roster records.</p></jp-disclosure
+          ><p>
+            Program alerts and adjustments to room assignments.
+          </p></jp-disclosure
         ></jp-accordion
       ><jp-list [items]="services" />
     </jp-card>
@@ -65,7 +69,7 @@
           #emailField
           controlId="expansion-email"
           label="Email"
-          hint="Use a demonstration address, such as fan@rays.example."
+          hint="Use a demonstration address, such as visitor@riverbend.example."
           [error]="emailError()"
           required
           ><jp-input
@@ -84,7 +88,7 @@
           [error]="submitted() && form.controls.password.invalid ? 'Enter a password.' : ''"
           required /><jp-form-field
           controlId="expansion-native"
-          label="Club key"
+          label="Access code"
           hint="A native control can also use the shared wrapper."
           ><input
             jpFieldControl
@@ -105,10 +109,10 @@
       </div>
       <jp-multi-select
         id="expansion-reviewers"
-        label="Players"
+        label="Educators"
         [options]="reviewers"
         formControlName="reviewers"
-        hint="Choose the Game 6 players to include in your collection."
+        hint="Choose the Discovery Day educators to include in your collection."
       /><jp-button type="submit">Save preferences</jp-button>@if (saved()) {
       <jp-banner
         title="Preferences saved"
@@ -121,14 +125,14 @@
   >
   <jp-card title="Search" headingLevel="h2"
     ><jp-search-field
-      label="Search game collections"
+      label="Search museum collection"
       [formControl]="search"
       placeholder="Search by name"
     />
     <p class="query">Query: {{ search.value || 'None' }}</p></jp-card
   >
   <jp-drawer
-    title="Game 6 details"
+    title="Discovery Day details"
     [open]="drawerOpen()"
     (openChange)="drawerOpen.set($event)"
     ><jp-description-list [items]="details" /><jp-button

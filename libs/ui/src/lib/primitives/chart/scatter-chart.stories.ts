@@ -7,19 +7,19 @@ const meta: Meta<JpScatterChart> = {
   component: JpScatterChart,
   parameters: { layout: 'padded' },
   args: {
-    id: 'story-batted-balls',
-    label: 'Batting practice · Batted balls',
-    description: 'Sample readings for two hitting groups.',
-    xAxisLabel: 'Exit velocity (mph)',
-    yAxisLabel: 'Launch angle (degrees)',
+    id: 'story-stream-table',
+    label: 'River Lab · Stream table readings',
+    description: 'Sample readings of sediment moved at different flow rates.',
+    xAxisLabel: 'Flow rate (mL/s)',
+    yAxisLabel: 'Sediment moved (g)',
     series: [
       {
-        id: 'rays',
-        label: 'Rays hitters',
+        id: 'fine-sand',
+        label: 'Fine sand',
         points: [
           { x: 83.3, y: 1.2 },
           { x: 89.5, y: 30.2 },
-          { x: 91.5, y: -4.5 },
+          { x: 91.5, y: 4.5 },
           { x: 91.5, y: 12 },
           { x: 95.8, y: 17.3 },
           { x: 98.1, y: 25 },
@@ -28,10 +28,10 @@ const meta: Meta<JpScatterChart> = {
         ],
       },
       {
-        id: 'guardians',
-        label: 'Guardians hitters',
+        id: 'coarse-sand',
+        label: 'Coarse sand',
         points: [
-          { x: 80.4, y: -12.1 },
+          { x: 80.4, y: 1.1 },
           { x: 83, y: 3.5 },
           { x: 85.6, y: 15 },
           { x: 90.7, y: 28.6 },
@@ -46,7 +46,7 @@ const meta: Meta<JpScatterChart> = {
 export default meta;
 type Story = StoryObj<JpScatterChart>;
 
-export const BattedBalls: Story = {
+export const StreamTable: Story = {
   play: async ({ canvasElement }) => {
     const chart = within(canvasElement);
     await waitFor(() =>
@@ -63,21 +63,21 @@ export const BattedBalls: Story = {
       '',
     );
     const table = chart.getByRole('table', {
-      name: 'Batting practice · Batted balls',
+      name: 'River Lab · Stream table readings',
     });
     await expect(within(table).getAllByRole('row')).toHaveLength(16);
     await expect(
-      within(table).getByRole('columnheader', { name: 'Exit velocity (mph)' }),
+      within(table).getByRole('columnheader', { name: 'Flow rate (mL/s)' }),
     ).toBeVisible();
     await expect(
       within(table).getByRole('columnheader', {
-        name: 'Launch angle (degrees)',
+        name: 'Sediment moved (g)',
       }),
     ).toBeVisible();
   },
 };
 export const LightCompact: Story = {
-  ...BattedBalls,
+  ...StreamTable,
   globals: { theme: 'light', accent: 'cobalt', density: 'compact' },
 };
 export const Empty: Story = { args: { series: [] } };

@@ -23,7 +23,7 @@ const meta: Meta<JpSelect> = {
   },
   args: {
     label: 'Archive role',
-    hint: 'Controls access to club records.',
+    hint: 'Controls access to museum records.',
     error: '',
     size: 'md',
     disabled: false,
@@ -31,8 +31,8 @@ const meta: Meta<JpSelect> = {
     placeholder: 'Choose a role',
     options: [
       { value: 'admin', label: 'Manager' },
-      { value: 'editor', label: 'Scorekeeper' },
-      { value: 'viewer', label: 'Fan' },
+      { value: 'editor', label: 'Program coordinator' },
+      { value: 'viewer', label: 'Visitor' },
       { value: 'medical', label: 'Medical staff', disabled: true },
     ],
   },
@@ -48,7 +48,7 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
     const control = c.getByRole('combobox', { name: 'Archive role' });
-    await expect(control).toHaveTextContent('Scorekeeper');
+    await expect(control).toHaveTextContent('Program coordinator');
     await userEvent.click(control);
     await expect(
       c.getByRole('option', { name: 'Medical staff' }),
@@ -60,11 +60,13 @@ export const Default: Story = {
     await expect(control).toHaveTextContent('Manager');
     await expect(control).toHaveFocus();
     await userEvent.click(control);
-    await userEvent.click(c.getByRole('option', { name: 'Scorekeeper' }));
+    await userEvent.click(
+      c.getByRole('option', { name: 'Program coordinator' }),
+    );
   },
 };
 export const Invalid: Story = {
-  args: { invalid: true, error: 'Select a club role.', hint: '' },
+  args: { invalid: true, error: 'Select a museum role.', hint: '' },
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByRole('combobox')).toHaveTextContent(
       'Choose a role',
@@ -87,14 +89,14 @@ export const OpenMenu: Story = {
     await userEvent.click(c.getByRole('combobox'));
     await expect(c.getByRole('listbox')).toBeVisible();
     await expect(
-      c.getByRole('option', { name: 'Scorekeeper' }),
+      c.getByRole('option', { name: 'Program coordinator' }),
     ).toHaveAttribute('aria-selected', 'true');
   },
 };
 export const TimeZone: Story = {
   args: {
     label: 'Time zone',
-    hint: 'Show club appointments in this time zone.',
+    hint: 'Show museum appointments in this time zone.',
     options: [
       { value: 'America/New_York', label: 'America/New_York' },
       { value: 'UTC', label: 'UTC' },
@@ -118,11 +120,12 @@ export const LongLabels: Story = {
     options: [
       {
         value: 'editor',
-        label: 'Scorekeeper for the Rays home and away games',
+        label:
+          'Visitor services coordinator for group tours and school programs',
       },
       {
         value: 'admin',
-        label: 'Manager for the Rays player development program',
+        label: 'Museum education manager for workshops and special exhibits',
       },
       {
         value: 'medical',
@@ -139,7 +142,7 @@ export const LongLabels: Story = {
 export const InsideDialog: Story = {
   render: (args) => ({
     props: { ...args, selectedRole: 'editor', dialogVisible: true },
-    template: `<jp-dialog title="Club access" [open]="dialogVisible" (openChange)="dialogVisible = $event"><div style="height: 7rem; padding: 4px; overflow: hidden;"><jp-select label="Archive role" [options]="options" [(ngModel)]="selectedRole" /></div></jp-dialog>`,
+    template: `<jp-dialog title="Museum access" [open]="dialogVisible" (openChange)="dialogVisible = $event"><div style="height: 7rem; padding: 4px; overflow: hidden;"><jp-select label="Archive role" [options]="options" [(ngModel)]="selectedRole" /></div></jp-dialog>`,
   }),
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);

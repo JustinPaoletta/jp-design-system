@@ -10,7 +10,7 @@ const meta: Meta<JpAccordion> = {
   decorators: [moduleMetadata({ imports: [JpDisclosure] })],
   render: (args) => ({
     props: args,
-    template: `<jp-accordion [label]="label" [multiple]="multiple"><jp-disclosure title="Game 6 details" [open]="true">Tampa Bay Rays. Manager: Kevin Cash. Home field: Tropicana Field.</jp-disclosure><jp-disclosure title="Game 6" [open]="multiple">October 19, 2026 at Tropicana Field. First pitch was 8:08 p.m. Freddy Peralta started.</jp-disclosure></jp-accordion>`,
+    template: `<jp-accordion [label]="label" [multiple]="multiple"><jp-disclosure title="Discovery Day details" [open]="true">Explore the Planetarium, River Lab, and Light Lab.</jp-disclosure><jp-disclosure title="Discovery Day" [open]="multiple">Discovery Day is October 19, 2026. The museum opens at 10 a.m.</jp-disclosure></jp-accordion>`,
   }),
 };
 export default meta;

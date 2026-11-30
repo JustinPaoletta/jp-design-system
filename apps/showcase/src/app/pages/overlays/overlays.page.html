@@ -1,23 +1,23 @@
 <div class="example-page">
   <header class="example-page__header">
-    <jp-heading as="h1">Club alerts</jp-heading>
-    <p>Review Game 6 updates, game details and player actions.</p>
+    <jp-heading as="h1">Museum alerts</jp-heading>
+    <p>Review Discovery Day updates, program details and educator actions.</p>
   </header>
   <div class="example-page__cards">
-    <jp-card title="Game reference">
+    <jp-card title="Event reference">
       <jp-stack gap="md">
         <jp-inline gap="sm" wrap="true">
-          <jp-tooltip content="Copy game ID" placement="top">
-            <jp-copy-button text="849815" label="Copy ID" />
+          <jp-tooltip content="Copy event ID" placement="top">
+            <jp-copy-button text="RD-1019" label="Copy ID" />
           </jp-tooltip>
           <span class="example-page__status"
-            >2026 ALCS Game 6 · Rays 7, Guardians 3</span
+            >Discovery Day · Discovery Day · October 19, 2026</span
           >
         </jp-inline>
       </jp-stack>
     </jp-card>
 
-    <jp-card title="Game 6 updates">
+    <jp-card title="Discovery Day updates">
       <jp-stack gap="md">
         <jp-inline gap="sm" wrap="true">
           <jp-button
@@ -51,7 +51,7 @@
       </jp-stack>
     </jp-card>
 
-    <jp-card title="Player actions">
+    <jp-card title="Educator actions">
       <jp-stack gap="md">
         <jp-inline gap="sm" wrap="true" align="center">
           <jp-button
@@ -88,9 +88,10 @@
             </jp-button>
             <div jpPopoverContent>
               <jp-stack gap="sm">
-                <jp-text weight="semibold">Squad filters</jp-text>
+                <jp-text weight="semibold">Program filters</jp-text>
                 <jp-text tone="secondary"
-                  >Active roster, bench and the bullpen.</jp-text
+                  >Educators from the Planetarium, River Lab, and Light
+                  Lab.</jp-text
                 >
               </jp-stack>
             </div>
@@ -111,7 +112,7 @@
   (openChange)="dialogOpen = $event"
 >
   <p>
-    This removes the selected player from the roster. This cannot be undone.
+    This removes the selected educator from the schedule. This cannot be undone.
   </p>
   <div jpDialogActions>
     <jp-button variant="secondary" type="button" (click)="dialogOpen = false">

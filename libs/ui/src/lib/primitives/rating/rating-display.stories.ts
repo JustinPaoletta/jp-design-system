@@ -5,7 +5,7 @@ const meta: Meta<JpRatingDisplay> = {
   title: 'Primitives/Data Display/Rating Display',
   component: JpRatingDisplay,
   parameters: { layout: 'padded' },
-  args: { label: 'Fan rating', value: 3.5, max: 5 },
+  args: { label: 'Visitor rating', value: 3.5, max: 5 },
 };
 
 export default meta;

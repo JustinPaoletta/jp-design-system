@@ -7,10 +7,10 @@ const meta: Meta<JpMeter> = {
   component: JpMeter,
   parameters: { layout: 'padded' },
   args: {
-    label: '2026 Rays ALCS wins',
-    value: 4,
-    max: 4,
-    valueText: '4 wins in a best-of-seven series',
+    label: 'Exhibit checks complete',
+    value: 5,
+    max: 6,
+    valueText: '5 of 6 opening checks complete',
   },
 };
 export default meta;

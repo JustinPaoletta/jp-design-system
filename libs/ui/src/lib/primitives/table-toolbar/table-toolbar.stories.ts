@@ -8,9 +8,9 @@ import { JpButton } from '../button/button';
 import { JpTable, type JpTableRowKey } from '../table/table';
 import { JpTableToolbar, type JpTableFilter } from './table-toolbar';
 const players = [
-  { id: 'alex', name: 'Freddy Peralta', status: 'Starter' },
-  { id: 'jordan', name: 'Yandy Díaz', status: 'Home run' },
-  { id: 'maya', name: 'Taylor Walls', status: 'Starter' },
+  { id: 'alex', name: 'Maya Chen', status: 'Scheduled' },
+  { id: 'jordan', name: 'Samira Reed', status: 'Confirmed' },
+  { id: 'maya', name: 'Nora Patel', status: 'Scheduled' },
 ];
 const meta: Meta<JpTableToolbar> = {
   title: 'Primitives/Data Display/Table Toolbar',
@@ -21,7 +21,7 @@ const meta: Meta<JpTableToolbar> = {
     }),
   ],
   args: {
-    activeFilters: [{ key: 'status', label: 'Availability: Starter' }],
+    activeFilters: [{ key: 'status', label: 'Availability: Scheduled' }],
     selectedCount: 2,
   },
   render: (args) => {
@@ -29,16 +29,16 @@ const meta: Meta<JpTableToolbar> = {
     const selected = signal<readonly JpTableRowKey[]>(
       args.selectedCount ? ['alex', 'maya'] : [],
     );
-    const roster = signal(players);
+    const schedule = signal(players);
     const query = signal('');
     const feedback = signal('');
     const added = computed(() =>
-      roster().some((player) => player.id === 'taylor'),
+      schedule().some((player) => player.id === 'taylor'),
     );
     const visibleRows = computed(() =>
-      roster().filter(
+      schedule().filter(
         (player) =>
-          (!filters().length || player.status === 'Starter') &&
+          (!filters().length || player.status === 'Scheduled') &&
           player.name.toLowerCase().includes(query().toLowerCase()),
       ),
     );
@@ -51,7 +51,7 @@ const meta: Meta<JpTableToolbar> = {
         visibleRows,
         added,
         columns: [
-          { key: 'name', header: 'Player' },
+          { key: 'name', header: 'Educator' },
           { key: 'status', header: 'Availability' },
         ],
         removeFilter: (key: string) =>
@@ -59,37 +59,37 @@ const meta: Meta<JpTableToolbar> = {
             current.filter((filter) => filter.key !== key),
           ),
         addPlayer: () => {
-          roster.update((current) => [
+          schedule.update((current) => [
             ...current,
-            { id: 'taylor', name: 'Bryan Baker', status: 'Starter' },
+            { id: 'taylor', name: 'Theo Price', status: 'Scheduled' },
           ]);
-          feedback.set('Bryan Baker added to the roster.');
+          feedback.set('Theo Price added to the schedule.');
         },
         archiveSelected: () => {
           const count = selected().length;
-          roster.update((current) =>
+          schedule.update((current) =>
             current.filter((player) => !selected().includes(player.id)),
           );
           selected.set([]);
-          feedback.set(`${count} players archived.`);
+          feedback.set(`${count} educators archived.`);
         },
         reset: () => {
           filters.set(args.activeFilters ?? []);
           selected.set(args.selectedCount ? ['alex', 'maya'] : []);
-          roster.set(players);
+          schedule.set(players);
           query.set('');
           feedback.set('');
         },
       },
       template: `<section style="max-inline-size:56rem">
         <jp-table-toolbar [activeFilters]="filters()" [selectedCount]="selected().length" (removeFilter)="removeFilter($event)" (clearFilters)="filters.set([])">
-          <jp-input jpTableSearch label="Search players" type="search" [ngModel]="query()" (ngModelChange)="query.set($event)" clearable />
-          <jp-button jpTableActions [disabled]="added()" (click)="addPlayer()">Add player</jp-button>
+          <jp-input jpTableSearch label="Search educators" type="search" [ngModel]="query()" (ngModelChange)="query.set($event)" clearable />
+          <jp-button jpTableActions [disabled]="added()" (click)="addPlayer()">Add educator</jp-button>
           <jp-button jpTableBulkActions variant="secondary" (click)="archiveSelected()">Archive selected</jp-button>
         </jp-table-toolbar>
-        <jp-table caption="Rays roster" [columns]="columns" [rows]="visibleRows()" selectable rowKey="id" [selectedKeys]="selected()" (selectedKeysChange)="selected.set($event)" />
+        <jp-table caption="Riverbend schedule" [columns]="columns" [rows]="visibleRows()" selectable rowKey="id" [selectedKeys]="selected()" (selectedKeysChange)="selected.set($event)" />
         <p role="status">{{ feedback() }}</p>
-        <jp-button variant="ghost" size="sm" (click)="reset()">Reset roster</jp-button>
+        <jp-button variant="ghost" size="sm" (click)="reset()">Reset schedule</jp-button>
       </section>`,
     };
   },
@@ -103,37 +103,39 @@ export const FilteredSelection: Story = {
       canvas.getByRole('button', { name: 'Clear filters' }),
     );
     await expect(
-      canvas.getByRole('cell', { name: 'Yandy Díaz' }),
+      canvas.getByRole('cell', { name: 'Samira Reed' }),
     ).toBeVisible();
     await userEvent.click(
       canvas.getByRole('button', { name: 'Archive selected' }),
     );
+    await expect(canvas.queryByRole('cell', { name: 'Maya Chen' })).toBeNull();
+    await expect(canvas.getByText('2 educators archived.')).toBeVisible();
+    await userEvent.click(canvas.getByRole('button', { name: 'Add educator' }));
     await expect(
-      canvas.queryByRole('cell', { name: 'Freddy Peralta' }),
-    ).toBeNull();
-    await expect(canvas.getByText('2 players archived.')).toBeVisible();
-    await userEvent.click(canvas.getByRole('button', { name: 'Add player' }));
-    await expect(
-      canvas.getByRole('cell', { name: 'Bryan Baker' }),
+      canvas.getByRole('cell', { name: 'Theo Price' }),
     ).toBeVisible();
     await userEvent.type(
-      canvas.getByRole('searchbox', { name: 'Search players' }),
+      canvas.getByRole('searchbox', { name: 'Search educators' }),
       'Taylor',
     );
-    await expect(canvas.queryByRole('cell', { name: 'Yandy Díaz' })).toBeNull();
-    await userEvent.click(canvas.getByRole('button', { name: 'Reset roster' }));
+    await expect(
+      canvas.queryByRole('cell', { name: 'Samira Reed' }),
+    ).toBeNull();
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Reset schedule' }),
+    );
     await userEvent.click(
       canvas.getByRole('button', {
-        name: /Remove filter: Availability: Starter/,
+        name: /Remove filter: Availability: Scheduled/,
       }),
     );
     await expect(
-      canvas.getByRole('cell', { name: 'Yandy Díaz' }),
+      canvas.getByRole('cell', { name: 'Samira Reed' }),
     ).toBeVisible();
-    await userEvent.click(canvas.getByRole('button', { name: 'Reset roster' }));
-    await expect(
-      canvas.getByRole('cell', { name: 'Freddy Peralta' }),
-    ).toBeVisible();
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Reset schedule' }),
+    );
+    await expect(canvas.getByRole('cell', { name: 'Maya Chen' })).toBeVisible();
     (canvasElement.ownerDocument.activeElement as HTMLElement | null)?.blur();
   },
 };

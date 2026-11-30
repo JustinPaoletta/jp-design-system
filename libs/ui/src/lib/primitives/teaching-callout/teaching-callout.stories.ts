@@ -10,14 +10,14 @@ const meta: Meta<JpTeachingCallout> = {
   parameters: { layout: 'padded' },
   args: {
     open: false,
-    title: 'Create a lineup',
-    targetId: 'teaching-callout-create-lineup',
+    title: 'Create a schedule',
+    targetId: 'teaching-callout-create-schedule',
   },
   render: (args) => ({
     props: { ...args },
     template: `
-      <button #starter type="button" (click)="open = true">Show lineup tip</button>
-      <p [id]="targetId">Starting lineup</p>
+      <button #starter type="button" (click)="open = true">Show schedule tip</button>
+      <p [id]="targetId">Scheduled programs</p>
       <jp-teaching-callout
         [open]="open"
         [opener]="starter"
@@ -25,7 +25,7 @@ const meta: Meta<JpTeachingCallout> = {
         [title]="title"
         (openChange)="open = $event"
       >
-        <p>Choose the players for the next game.</p>
+        <p>Assign an educator to the next program.</p>
         <jp-button size="sm" (click)="open = false">Got it</jp-button>
       </jp-teaching-callout>
     `,
@@ -38,10 +38,10 @@ type Story = StoryObj<JpTeachingCallout>;
 export const Anchored: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const starter = canvas.getByRole('button', { name: 'Show lineup tip' });
+    const starter = canvas.getByRole('button', { name: 'Show schedule tip' });
     await userEvent.click(starter);
     const callout = await canvas.findByRole('dialog', {
-      name: 'Create a lineup',
+      name: 'Create a schedule',
     });
     await expect(callout).not.toHaveAttribute('aria-modal');
     await expect(within(callout).getByRole('heading')).toHaveFocus();

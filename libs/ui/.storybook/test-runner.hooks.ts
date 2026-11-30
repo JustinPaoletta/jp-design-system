@@ -35,7 +35,7 @@ const config: TestRunnerConfig = {
   },
   async postVisit(page, context) {
     if (context.hasFailure) return;
-    if (context.id === 'compositions-save-game-notes--save-and-retry') {
+    if (context.id === 'compositions-save-visit-notes--save-and-retry') {
       await checkGuide(page);
       return;
     }

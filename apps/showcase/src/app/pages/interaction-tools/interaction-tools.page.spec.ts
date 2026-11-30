@@ -56,7 +56,7 @@ describe('InteractionToolsPage', () => {
     ]);
     expect(
       fixture.nativeElement.querySelector('jp-reorder li').textContent,
-    ).toContain('Choose your Game 6 highlights');
+    ).toContain('Choose your museum events');
     expect(localStorage.getItem('jp-demo-priorities-v1')).toBeNull();
   });
   it.each([JSON.stringify({ order: ['docs'] }), JSON.stringify(['docs', 3])])(
@@ -73,7 +73,7 @@ describe('InteractionToolsPage', () => {
       ]);
       expect(
         fixture.nativeElement.querySelector('jp-reorder li').textContent,
-      ).toContain('Choose your Game 6 highlights');
+      ).toContain('Choose your museum events');
     },
   );
   it('uses the current session if storage cannot be read, without preventing reordering', () => {
@@ -97,7 +97,7 @@ describe('InteractionToolsPage', () => {
       'feedback',
     ]);
     expect(root.querySelectorAll('jp-reorder li')[1].textContent).toContain(
-      'Choose your Game 6 highlights',
+      'Choose your museum events',
     );
   });
   it('commits click reordering and resets through page controls even if saving is denied', () => {
@@ -133,7 +133,7 @@ describe('InteractionToolsPage', () => {
       'feedback',
     ]);
     expect(root.querySelector('jp-reorder li')?.textContent).toContain(
-      'Choose your Game 6 highlights',
+      'Choose your museum events',
     );
   });
   it('connects carousel navigation, card actions, and note editing to consumer state', () => {

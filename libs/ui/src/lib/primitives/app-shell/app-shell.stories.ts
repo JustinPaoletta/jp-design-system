@@ -98,12 +98,12 @@ const meta: Meta<AppShellStoryArgs> = {
         <main jpAppShellMain>
           <jp-box padding="lg" maxWidth="wide">
             <jp-stack gap="md">
-              <jp-heading as="h2">Game day</jp-heading>
+              <jp-heading as="h2">Museum opening</jp-heading>
               <jp-text tone="secondary">
                 Shell layout with sidebar collapse and mobile drawer.
               </jp-text>
               <jp-surface tone="raised" padding="md">
-                <jp-text>The Rays won 7–3 against the Guardians. The series ended 4 games to 2.</jp-text>
+                <jp-text>The museum recorded 784 check-ins across the galleries and labs.</jp-text>
               </jp-surface>
             </jp-stack>
           </jp-box>

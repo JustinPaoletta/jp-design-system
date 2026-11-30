@@ -9,22 +9,21 @@ const meta: Meta<JpNotificationList> = {
   parameters: { layout: 'padded' },
   decorators: [moduleMetadata({ imports: [JpCard] })],
   args: {
-    label: 'Game 6 updates',
+    label: 'Discovery Day updates',
     items: [
       {
         id: 'one',
-        title: 'Freddy Peralta starts Game 6',
-        description: 'Kevin Cash started Freddy Peralta against the Guardians.',
+        title: 'Maya Chen leads the first Saturn show Discovery Day',
+        description: 'Maya Chen confirmed the afternoon show schedule.',
         group: 'October 19',
         unread: true,
-        timeLabel: '8:08 p.m.',
-        dateTime: '2026-10-19T20:08:00-04:00',
+        timeLabel: '10:30 a.m.',
+        dateTime: '2026-10-19T10:30:00-04:00',
       },
       {
         id: 'two',
-        title: 'Baker closes Game 6',
-        description:
-          'Bryan Baker retired all three Cleveland batters in the ninth inning.',
+        title: 'Baker closes Discovery Day',
+        description: 'Eli Torres finished the final room check.',
         group: 'October 19',
         unread: false,
       },
@@ -55,7 +54,7 @@ export const Default: Story = {
     const canvas = within(canvasElement);
     await userEvent.click(
       canvas.getByRole('button', {
-        name: 'Mark as read: Freddy Peralta starts Game 6',
+        name: 'Mark as read: Maya Chen leads the first Saturn show Discovery Day',
       }),
     );
     await expect(
@@ -63,7 +62,7 @@ export const Default: Story = {
     ).toBeVisible();
     await userEvent.click(
       canvas.getByRole('button', {
-        name: 'Mark as unread: Freddy Peralta starts Game 6',
+        name: 'Mark as unread: Maya Chen leads the first Saturn show Discovery Day',
       }),
     );
     await expect(
@@ -76,5 +75,5 @@ export const Empty: Story = { args: { items: [] } };
 export const Loading: Story = { args: { loading: true, items: [] } };
 export const Refreshing: Story = { args: { loading: true } };
 export const Failed: Story = {
-  args: { error: 'Game 6 updates could not be loaded. Try again.' },
+  args: { error: 'Discovery Day updates could not be loaded. Try again.' },
 };

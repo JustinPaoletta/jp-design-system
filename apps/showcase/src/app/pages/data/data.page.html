@@ -1,15 +1,15 @@
-<div class="roster-page">
-  <header class="roster-page__header">
-    <jp-heading as="h1">Game 6 roster</jp-heading>
+<div class="schedule-page">
+  <header class="schedule-page__header">
+    <jp-heading as="h1">program schedule</jp-heading>
   </header>
-  <jp-card title="2026 ALCS">
-    <span jpCardHeader class="roster-page__count"
-      >{{ visibleRows.length }} players</span
+  <jp-card title="Discovery Day">
+    <span jpCardHeader class="schedule-page__count"
+      >{{ visibleRows.length }} educators</span
     >
-    <p>Review the players and their Game 6 contributions.</p>
+    <p>Review educator assignments for Discovery Day.</p>
     <jp-table
-      class="roster-page__table"
-      caption="Rays roster"
+      class="schedule-page__table"
+      caption="Riverbend schedule"
       [captionHidden]="true"
       [framed]="false"
       [columns]="columns"
@@ -17,8 +17,8 @@
       [striped]="false"
     >
       <ng-template jpTableCell="name" let-value let-row="row">
-        <span class="roster-page__name">{{ value }}</span>
-        <span class="roster-page__detail"
+        <span class="schedule-page__name">{{ value }}</span>
+        <span class="schedule-page__detail"
           >{{ row.region }} · {{ row.env }}</span
         >
       </ng-template>
@@ -26,8 +26,8 @@
         <jp-badge [tone]="statusTone('' + value)">{{ value }}</jp-badge>
       </ng-template>
       <jp-empty-state
-        title="No matching Game 6 players"
-        description="Clear the filters to return to the Game 6 roster."
+        title="No matching programs"
+        description="Clear the filters to return to the program schedule."
       >
         <jp-button
           variant="secondary"
@@ -37,12 +37,13 @@
         >
       </jp-empty-state>
     </jp-table>
-    <div jpCardActions class="roster-page__actions">
+    <div jpCardActions class="schedule-page__actions">
       <jp-button [disabled]="showEmpty" (click)="availableOnly = !availableOnly"
-        >{{ availableOnly ? 'Show all players' : 'Show starters' }}</jp-button
+        >{{ availableOnly ? 'Show all educators' : 'Show scheduled staff'
+        }}</jp-button
       >
       <span role="status"
-        >{{ availableOnly ? 'Game 6 starters' : 'Active roster and bullpen'
+        >{{ availableOnly ? 'Scheduled educators' : 'All museum educators'
         }}</span
       >
     </div>

@@ -4,7 +4,7 @@ test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/interaction-tools');
   await expect(
-    page.getByRole('heading', { name: 'Game 6 collection', exact: true }),
+    page.getByRole('heading', { name: 'Museum collection', exact: true }),
   ).toBeVisible();
 });
 test('interaction tools: click alternatives persist priorities and retain focus', async ({
@@ -12,28 +12,28 @@ test('interaction tools: click alternatives persist priorities and retain focus'
 }) => {
   const list = page.getByRole('list', { name: 'Collection priorities' });
   const down = page.getByRole('button', {
-    name: 'Move down: Choose your Game 6 highlights',
+    name: 'Move down: Choose your museum events',
   });
   await down.click();
   await expect(list.getByRole('listitem').nth(1)).toContainText(
-    'Choose your Game 6 highlights',
+    'Choose your museum events',
   );
   await expect(down).toBeFocused();
   await page.reload();
   await expect(list.getByRole('listitem').nth(1)).toContainText(
-    'Choose your Game 6 highlights',
+    'Choose your museum events',
   );
   await page.getByRole('button', { name: 'Reset priorities' }).click();
   await expect(list.getByRole('listitem').first()).toContainText(
-    'Choose your Game 6 highlights',
+    'Choose your museum events',
   );
   const boundary = page.getByRole('button', {
-    name: 'Move up: Choose your Game 6 highlights',
+    name: 'Move up: Choose your museum events',
   });
   await expect(boundary).toHaveAttribute('aria-disabled', 'true');
   await boundary.evaluate((button) => (button as HTMLButtonElement).click());
   await expect(list.getByRole('listitem').first()).toContainText(
-    'Choose your Game 6 highlights',
+    'Choose your museum events',
   );
 });
 test('interaction tools: keyboard reorder supports pickup, boundaries, drop and cancellation', async ({
@@ -47,26 +47,26 @@ test('interaction tools: keyboard reorder supports pickup, boundaries, drop and 
   await handle.press('Space');
   await handle.press('End');
   await expect(list.getByRole('listitem').last()).toContainText(
-    'Choose your Game 6 highlights',
+    'Choose your museum events',
   );
   await expect(page.locator('jp-reorder [role=status]')).toContainText(
     'position 4 of 4',
   );
   await handle.press('Escape');
   await expect(list.getByRole('listitem').first()).toContainText(
-    'Choose your Game 6 highlights',
+    'Choose your museum events',
   );
   await expect(handle).toBeFocused();
   await handle.press('Space');
   await handle.press('ArrowDown');
   await handle.press('Enter');
   await expect(list.getByRole('listitem').nth(1)).toContainText(
-    'Choose your Game 6 highlights',
+    'Choose your museum events',
   );
   await expect(handle).toBeFocused();
   await page.reload();
   await expect(list.getByRole('listitem').nth(1)).toContainText(
-    'Choose your Game 6 highlights',
+    'Choose your museum events',
   );
 });
 test('interaction tools: pointer handle drag commits once and retains focus', async ({
@@ -86,12 +86,12 @@ test('interaction tools: pointer handle drag commits once and retains focus', as
   });
   await page.mouse.up();
   await expect(list.getByRole('listitem').last()).toContainText(
-    'Choose your Game 6 highlights',
+    'Choose your museum events',
   );
   await expect(handle).toBeFocused();
   await page.reload();
   await expect(list.getByRole('listitem').last()).toContainText(
-    'Choose your Game 6 highlights',
+    'Choose your museum events',
   );
 });
 test('interaction tools: pointer cancellation restores draft without saving', async ({
@@ -126,17 +126,17 @@ test('interaction tools: pointer cancellation restores draft without saving', as
     .dispatchEvent('pointercancel', { pointerId });
   await page.mouse.up();
   await expect(list.getByRole('listitem').first()).toContainText(
-    'Choose your Game 6 highlights',
+    'Choose your museum events',
   );
   await page.reload();
   await expect(list.getByRole('listitem').first()).toContainText(
-    'Choose your Game 6 highlights',
+    'Choose your museum events',
   );
 });
 test('interaction tools: reference controls hide inactive content and preserve form input', async ({
   page,
 }) => {
-  const carousel = page.getByRole('region', { name: 'Game 6 highlights' });
+  const carousel = page.getByRole('region', { name: 'museum events' });
   await expect(
     carousel.getByRole('button', { name: 'Open sharing details' }),
   ).toBeVisible();
@@ -144,7 +144,7 @@ test('interaction tools: reference controls hide inactive content and preserve f
   await expect(
     carousel.getByRole('button', { name: 'Open sharing details' }),
   ).toHaveCount(0);
-  const note = carousel.getByRole('textbox', { name: 'Your game note' });
+  const note = carousel.getByRole('textbox', { name: 'Your visit note' });
   await note.fill('Review access');
   await note.press('ArrowRight');
   await expect(note).toBeVisible();
@@ -170,7 +170,7 @@ test('interaction tools: viewport keys and RTL swipe direction are deliberate', 
   page,
 }) => {
   await page.locator('html').evaluate((el) => el.setAttribute('dir', 'rtl'));
-  const carousel = page.getByRole('region', { name: 'Game 6 highlights' });
+  const carousel = page.getByRole('region', { name: 'museum events' });
   const viewport = carousel.locator('.viewport');
   await viewport.focus();
   await viewport.press('ArrowLeft');
@@ -183,7 +183,7 @@ test('interaction tools: viewport keys and RTL swipe direction are deliberate', 
   ).toBeVisible();
   await viewport.press('Home');
   await expect(
-    carousel.getByRole('heading', { name: 'Share this game' }),
+    carousel.getByRole('heading', { name: 'Share your visit plan' }),
   ).toBeVisible();
   const box = await viewport.boundingBox();
   if (!box) throw new Error('Expected viewport');
@@ -202,18 +202,18 @@ test('interaction tools: mobile priorities and cards fit their containing page',
   await page.locator('html').evaluate((el) => el.setAttribute('dir', 'rtl'));
   await expect(
     page.getByRole('button', {
-      name: 'Move down: Choose your Game 6 highlights',
+      name: 'Move down: Choose your museum events',
     }),
   ).toBeVisible();
   await page
-    .getByRole('button', { name: 'Move down: Choose your Game 6 highlights' })
+    .getByRole('button', { name: 'Move down: Choose your museum events' })
     .click();
   await expect(
     page
       .getByRole('list', { name: 'Collection priorities' })
       .getByRole('listitem')
       .nth(1),
-  ).toContainText('Choose your Game 6 highlights');
+  ).toContainText('Choose your museum events');
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,
@@ -228,7 +228,7 @@ for (const direction of ['ltr', 'rtl'] as const) {
       .locator('html')
       .evaluate((el, dir) => el.setAttribute('dir', dir), direction);
     await page
-      .getByRole('button', { name: 'Reorder: Choose your Game 6 highlights' })
+      .getByRole('button', { name: 'Reorder: Choose your museum events' })
       .click();
     await page
       .getByRole('button', { name: 'Set priorities', exact: true })

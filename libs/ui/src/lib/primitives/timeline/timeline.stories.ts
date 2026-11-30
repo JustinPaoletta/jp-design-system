@@ -1,4 +1,4 @@
-import { GAME_SIX_MOMENTS } from '../game-six.example';
+import { MUSEUM_ACTIVITY } from '../science-museum.example';
 import {
   componentWrapperDecorator,
   moduleMetadata,
@@ -19,13 +19,13 @@ const meta: Meta<JpTimeline> = {
   ],
   parameters: { layout: 'padded' },
   args: {
-    label: 'The night Tampa Bay clinched',
-    emptyText: 'No moments in this collection. Add a Game 6 highlight.',
-    events: GAME_SIX_MOMENTS,
+    label: 'Inside the Planetarium',
+    emptyText: 'No moments in this collection. Add a museum event.',
+    events: MUSEUM_ACTIVITY,
   },
   render: (args) => ({
     props: args,
-    template: `<jp-card title="The night Tampa Bay clinched"><jp-timeline [label]="label" [events]="events" [emptyText]="emptyText" /></jp-card>`,
+    template: `<jp-card title="Inside the Planetarium"><jp-timeline [label]="label" [events]="events" [emptyText]="emptyText" /></jp-card>`,
   }),
 };
 export default meta;
@@ -34,7 +34,7 @@ export const Default: Story = {};
 export const Empty: Story = {
   args: {
     events: [],
-    emptyText: 'No moments in this collection. Add a Game 6 highlight.',
+    emptyText: 'No moments in this collection. Add a museum event.',
   },
 };
 export const Plain: Story = {

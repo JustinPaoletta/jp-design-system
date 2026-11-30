@@ -22,7 +22,7 @@ import {
 } from '../index';
 
 @Component({
-  selector: 'jp-guide-refresh-lineup',
+  selector: 'jp-guide-refresh-program-schedule',
   imports: [
     FormsModule,
     JpButton,
@@ -35,20 +35,21 @@ import {
     JpText,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './refresh-lineup.html',
+  templateUrl: './refresh-program-schedule.html',
 })
-class RefreshLineup {
+class RefreshProgramSchedule {
   private readonly destroyRef = inject(DestroyRef);
   private attempts = 0;
   protected readonly columns = [
-    { key: 'player', header: 'Player', sortable: true },
-    { key: 'position', header: 'Position' },
-    { key: 'group', header: 'Lineup group' },
+    { key: 'program', header: 'Program', sortable: true },
+    { key: 'time', header: 'Starts' },
+    { key: 'room', header: 'Room' },
   ];
   protected readonly filters = [
-    { value: 'all', label: 'All players' },
-    { value: 'Starting', label: 'Starting lineup' },
-    { value: 'Bench', label: 'Bench' },
+    { value: 'all', label: 'All rooms' },
+    { value: 'Planetarium', label: 'Planetarium' },
+    { value: 'River Lab', label: 'River Lab' },
+    { value: 'Light Lab', label: 'Light Lab' },
   ];
   protected readonly group = signal('all');
   protected readonly sort = signal<JpTableSort | null>(null);
@@ -56,19 +57,29 @@ class RefreshLineup {
     'ready',
   );
   private readonly rows = signal([
-    { id: 1, player: 'Casey Rivera', position: 'Catcher', group: 'Starting' },
-    { id: 2, player: 'Jordan Lee', position: 'Shortstop', group: 'Starting' },
+    {
+      id: 1,
+      program: 'Saturn and its rings',
+      time: '10:30 a.m.',
+      room: 'Planetarium',
+    },
+    {
+      id: 2,
+      program: 'Build a river bend',
+      time: '11 a.m.',
+      room: 'River Lab',
+    },
   ]);
   protected readonly visibleRows = computed(() => {
     const group = this.group();
     const sort = this.sort();
     const rows = this.rows().filter(
-      (row) => group === 'all' || row.group === group,
+      (row) => group === 'all' || row.room === group,
     );
-    if (sort?.key === 'player') {
+    if (sort?.key === 'program') {
       const direction = sort.direction === 'asc' ? 1 : -1;
       rows.sort(
-        (left, right) => direction * left.player.localeCompare(right.player),
+        (left, right) => direction * left.program.localeCompare(right.program),
       );
     }
     return rows;
@@ -86,47 +97,57 @@ class RefreshLineup {
       return;
     }
 
-    this.rows.update((rows) =>
-      rows.map((row) => (row.id === 2 ? { ...row, group: 'Bench' } : row)),
-    );
+    if (this.attempts === 2) {
+      this.rows.update((rows) => [
+        ...rows,
+        {
+          id: 3,
+          program: 'Make a colored shadow',
+          time: '2 p.m.',
+          room: 'Light Lab',
+        },
+      ]);
+    }
     this.state.set('updated');
   }
 }
 
 const meta = {
-  title: 'Compositions/Refresh Lineup',
-  component: RefreshLineup,
-} satisfies Meta<RefreshLineup>;
+  title: 'Compositions/Refresh Program Schedule',
+  component: RefreshProgramSchedule,
+} satisfies Meta<RefreshProgramSchedule>;
 
 export default meta;
-type Story = StoryObj<RefreshLineup>;
+type Story = StoryObj<RefreshProgramSchedule>;
 
 export const Default: Story = {};
 
 export const RefreshAndRetry: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const filter = canvas.getByRole('combobox', { name: 'Lineup group' });
+    const filter = canvas.getByRole('combobox', { name: 'Program room' });
     await userEvent.click(filter);
-    await userEvent.click(await canvas.findByRole('option', { name: 'Bench' }));
+    await userEvent.click(
+      await canvas.findByRole('option', { name: 'Light Lab' }),
+    );
     await expect(
-      await canvas.findByText('No players in this group'),
+      await canvas.findByText('No programs in this room'),
     ).toBeVisible();
     await userEvent.click(filter);
     await userEvent.click(
-      await canvas.findByRole('option', { name: 'All players' }),
+      await canvas.findByRole('option', { name: 'All rooms' }),
     );
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Refresh lineup' }),
+      canvas.getByRole('button', { name: 'Refresh programs' }),
     );
-    await expect(canvas.getByText('Casey Rivera')).toBeVisible();
+    await expect(canvas.getByText('Saturn and its rings')).toBeVisible();
     await expect(
-      await canvas.findByText('The lineup could not be refreshed.'),
+      await canvas.findByText('The program schedule could not be refreshed.'),
     ).toBeVisible();
     await userEvent.click(
       canvas.getByRole('button', { name: 'Retry refresh' }),
     );
-    await expect(await canvas.findByText('Lineup updated.')).toBeVisible();
-    await expect(canvas.getByText('Jordan Lee')).toBeVisible();
+    await expect(await canvas.findByText('Programs updated.')).toBeVisible();
+    await expect(canvas.getByText('Make a colored shadow')).toBeVisible();
   },
 };

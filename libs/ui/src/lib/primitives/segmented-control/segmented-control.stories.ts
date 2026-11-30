@@ -14,7 +14,7 @@ const meta: Meta<JpSegmentedControl> = {
   }),
   parameters: { layout: 'padded' },
   args: {
-    label: 'Game schedule period',
+    label: 'Program time',
     options: [
       { value: 'day', label: 'Day' },
       { value: 'week', label: 'Week' },

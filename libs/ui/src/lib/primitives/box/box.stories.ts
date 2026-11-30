@@ -60,12 +60,12 @@ const meta: Meta<BoxStoryArgs> = {
 
       <div class="jp-box-story__frame">
         <div class="jp-box-story__hint">
-          Clubhouse content sits inside the dashed layout boundary.
+          Staff center content sits inside the dashed layout boundary.
         </div>
         <div class="jp-box-story__viewport">
           <jp-box [as]="asTag" [padding]="padding" [paddingX]="paddingXValue" [paddingY]="paddingYValue" [maxWidth]="maxWidth">
             <div class="jp-box-story__content" data-testid="box-content">
-              Game 6 archive
+              Discovery Day
             </div>
           </jp-box>
         </div>

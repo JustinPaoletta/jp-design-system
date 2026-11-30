@@ -1,4 +1,4 @@
-import { gameSixAnswer } from '../game-six.example';
+import { museumAnswer } from '../science-museum.example';
 import type { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
@@ -23,33 +23,35 @@ import { JpAssistantService } from './assistant.service';
           type="button"
           variant="secondary"
           jpAssistantTrigger
-          [jpAssistantContext]="gameContext"
+          [jpAssistantContext]="museumContext"
         >
-          Ask about the game
+          Ask about your visit
         </jp-button>
         <jp-button type="button" variant="ghost" (click)="seed()">
-          Load game summary
+          Load visit summary
         </jp-button>
         <jp-button type="button" variant="ghost" (click)="openEmpty()">
           Open empty
         </jp-button>
       </jp-inline>
       <jp-assistant-panel
-        title="Game 6 companion"
-        emptyTitle="Ask about the lineup"
-        emptyDescription="Ask about players, the final score or the ALCS."
+        title="Discovery Day companion"
+        emptyTitle="Ask about your visit"
+        emptyDescription="Ask about museum hours, program times, or accessibility."
         (messageSubmit)="onSubmit($event)"
         ><jp-stack jpAssistantSuggestions gap="sm"
           ><jp-button
             variant="secondary"
-            (click)="ask('Summarize the final score')"
-            >Summarize the final score</jp-button
+            (click)="ask('Summarize Discovery Day')"
+            >Summarize Discovery Day</jp-button
           ><jp-button
             variant="secondary"
-            (click)="ask('Who is in the starting lineup?')"
-            >Review the starting lineup</jp-button
-          ><jp-button variant="secondary" (click)="ask('Who won the ALCS?')"
-            >Show the series result</jp-button
+            (click)="ask('What programs are on the schedule?')"
+            >Review the program schedule</jp-button
+          ><jp-button
+            variant="secondary"
+            (click)="ask('When does the museum open?')"
+            >Show museum hours</jp-button
           ></jp-stack
         ></jp-assistant-panel
       >
@@ -59,27 +61,27 @@ import { JpAssistantService } from './assistant.service';
 class AssistantStoryHost {
   private readonly assistant = inject(JpAssistantService);
 
-  readonly gameContext = {
-    label: '2026 ALCS Game 6',
-    description: 'Rays 7, Guardians 3. Final score.',
-    entityType: 'game',
-    entityId: '849815',
+  readonly museumContext = {
+    label: 'Discovery Day',
+    description: 'October 19, 2026 at Riverbend Science Museum.',
+    entityType: 'event',
+    entityId: 'RD-1019',
   };
 
   seed(): void {
-    this.assistant.open({ context: this.gameContext });
+    this.assistant.open({ context: this.museumContext });
     this.assistant.clearMessages();
     this.assistant.addMessage({
       role: 'system',
-      content: '2026 ALCS Game 6 loaded',
+      content: 'Discovery Day loaded',
     });
     this.assistant.addMessage({
       role: 'assistant',
-      content: 'I can summarize the score and key plays from 2026 ALCS Game 6.',
+      content: 'I can share Discovery Day hours and program details.',
     });
     this.assistant.addMessage({
       role: 'user',
-      content: 'Who drove in the go-ahead run?',
+      content: 'When does the museum open?',
     });
   }
 
@@ -95,7 +97,7 @@ class AssistantStoryHost {
   onSubmit(content: string): void {
     this.assistant.addMessage({
       role: 'assistant',
-      content: gameSixAnswer(content),
+      content: museumAnswer(content),
     });
   }
 }
@@ -114,9 +116,9 @@ class AssistantStoryHost {
         >
       </jp-inline>
       <jp-assistant-panel
-        title="Game 6 companion"
-        emptyTitle="Ask about the lineup"
-        emptyDescription="Ask about players, the final score or the ALCS."
+        title="Discovery Day companion"
+        emptyTitle="Ask about your visit"
+        emptyDescription="Ask about museum hours, program times, or accessibility."
         (messageSubmit)="respond()"
         (responseRetry)="retry($event.responseId)"
       />
@@ -133,7 +135,7 @@ class AssistantAsyncStoryHost {
     this.assistant.open({ context: null, clearMessages: true });
     this.assistant.addMessage({
       role: 'user',
-      content: 'Summarize this game.',
+      content: 'Summarize Discovery Day.',
     });
     this.respond();
   }
@@ -147,7 +149,7 @@ class AssistantAsyncStoryHost {
     } else {
       this.assistant.updateResponse(
         this.responseId,
-        'The Rays lead 5–3. Checking the eighth inning…',
+        'Checking Discovery Day attendance…',
       );
     }
   }
@@ -155,7 +157,7 @@ class AssistantAsyncStoryHost {
     this.responseId = id;
     this.assistant.completeResponse(
       id,
-      'The final score is Rays 7, Guardians 3. Richie Palacios put Tampa Bay ahead with a two-run double in the second.',
+      'The museum recorded 784 check-ins. Nine programs ran across the Planetarium, River Lab, and Light Lab.',
     );
   }
 }
@@ -211,9 +213,9 @@ export const MessageRoles: Story = {
         class="jp-assistant-panel__message-list"
         style="display:flex;flex-direction:column;gap:0.75rem;max-width:22rem;padding:1rem;"
       >
-        <jp-assistant-message messageRole="system" content="2026 ALCS Game 6 loaded" />
-        <jp-assistant-message messageRole="assistant" content="Junior Caminero drove in Taylor Walls in the eighth inning." />
-        <jp-assistant-message messageRole="user" content="Who drove in the go-ahead run?" />
+        <jp-assistant-message messageRole="system" content="Discovery Day loaded" />
+        <jp-assistant-message messageRole="assistant" content="Eli Torres led two Light Lab workshops." />
+        <jp-assistant-message messageRole="user" content="When does the museum open?" />
       </div>
     `,
   }),
@@ -230,7 +232,7 @@ export const EmptyState: Story = {
       (button) => button.textContent?.trim() === 'Open empty',
     );
     await userEvent.click(openEmpty as HTMLButtonElement);
-    await expect(canvasElement.textContent).toContain('Ask about the lineup');
+    await expect(canvasElement.textContent).toContain('Ask about your visit');
   },
 };
 
@@ -242,11 +244,11 @@ export const Conversation: Story = {
   }),
   play: async ({ canvasElement }) => {
     const seed = Array.from(canvasElement.querySelectorAll('button')).find(
-      (button) => button.textContent?.trim() === 'Load game summary',
+      (button) => button.textContent?.trim() === 'Load visit summary',
     );
     await userEvent.click(seed as HTMLButtonElement);
     await expect(canvasElement.textContent).toContain(
-      'I can summarize the score and key plays from 2026 ALCS Game 6.',
+      'I can share Discovery Day hours and program details.',
     );
     await expect(
       canvasElement.querySelectorAll('jp-assistant-message').length,
@@ -265,11 +267,11 @@ export const ContextTrigger: Story = {
   }),
   play: async ({ canvasElement }) => {
     const trigger = Array.from(canvasElement.querySelectorAll('button')).find(
-      (button) => button.textContent?.trim() === 'Ask about the game',
+      (button) => button.textContent?.trim() === 'Ask about your visit',
     );
     await userEvent.click(trigger as HTMLButtonElement);
 
-    await expect(canvasElement.textContent).toContain('2026 ALCS Game 6');
+    await expect(canvasElement.textContent).toContain('Discovery Day');
     await expect(
       canvasElement.querySelector('[role="complementary"]'),
     ).toBeTruthy();
@@ -297,7 +299,7 @@ export const ComposerInteraction: Story = {
   }),
   play: async ({ canvasElement }) => {
     const trigger = Array.from(canvasElement.querySelectorAll('button')).find(
-      (button) => button.textContent?.trim() === 'Ask about the game',
+      (button) => button.textContent?.trim() === 'Ask about your visit',
     );
     await userEvent.click(trigger as HTMLButtonElement);
 
@@ -306,7 +308,7 @@ export const ComposerInteraction: Story = {
     ) as HTMLTextAreaElement;
     await waitFor(() => expect(composer).toBeTruthy());
 
-    await userEvent.type(composer, 'What is the game score?');
+    await userEvent.type(composer, 'How many visitors checked in?');
     const send = canvasElement.querySelector(
       '.jp-assistant-panel__composer-actions button',
     ) as HTMLButtonElement;
@@ -314,10 +316,10 @@ export const ComposerInteraction: Story = {
 
     await userEvent.keyboard('{Enter}');
     await expect(canvasElement.textContent).toContain(
-      'What is the game score?',
+      'How many visitors checked in?',
     );
     await expect(canvasElement.textContent).toContain(
-      'Richie Palacios opened the scoring',
+      '784 check-ins across the galleries and labs',
     );
   },
 };
@@ -335,7 +337,7 @@ export const PendingAndStreaming: Story = {
     );
     await expect(canvas.getByRole('progressbar')).toBeInTheDocument();
     await expect(canvasElement.textContent).toContain(
-      'Checking the eighth inning',
+      'Checking Discovery Day attendance',
     );
     await userEvent.click(
       canvas.getByRole('button', { name: 'Stop response' }),
@@ -344,7 +346,7 @@ export const PendingAndStreaming: Story = {
     await expect(canvas.queryByRole('progressbar')).toBeNull();
     await userEvent.click(canvas.getByRole('button', { name: 'Retry' }));
     await expect(canvasElement.textContent).toContain(
-      'The final score is Rays 7, Guardians 3.',
+      'The museum recorded 784 check-ins.',
     );
     await expect(canvas.queryByRole('progressbar')).toBeNull();
     await userEvent.click(
@@ -374,7 +376,7 @@ export const FailedAndRetry: Story = {
     await expect(canvas.queryByRole('alert')).toBeNull();
     await expect(canvas.queryByRole('progressbar')).toBeNull();
     await expect(canvasElement.textContent).toContain(
-      'The final score is Rays 7, Guardians 3.',
+      'The museum recorded 784 check-ins.',
     );
     await userEvent.click(
       canvas.getByRole('button', { name: 'Close assistant' }),

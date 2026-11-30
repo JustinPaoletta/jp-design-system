@@ -80,7 +80,7 @@ export class WorkflowsPage {
     viewChild<ElementRef<HTMLElement>>('notificationRegion');
   readonly commandOpen = signal(false);
   readonly action = signal('No action selected');
-  readonly projectName = signal('The night Tampa Bay clinched');
+  readonly projectName = signal('Inside the Planetarium');
   failNextSave = true;
   readonly favorite = new FormControl(false);
   readonly launch = new FormControl('2026-10-19', { nonNullable: true });
@@ -88,7 +88,7 @@ export class WorkflowsPage {
     ['2026-10-12', '2026-10-19'],
     { nonNullable: true },
   );
-  readonly time = new FormControl('20:00', {
+  readonly time = new FormControl('10:00', {
     nonNullable: true,
     validators: [Validators.required],
   });
@@ -104,18 +104,18 @@ export class WorkflowsPage {
     {
       id: 'settings',
       label: 'Archive settings',
-      description: 'Manage the club',
+      description: 'Manage the program',
       section: 'Navigate',
     },
     {
       id: 'duplicate',
-      label: 'Duplicate club',
+      label: 'Duplicate program',
       section: 'Actions',
       shortcut: ['Mod', 'Shift', 'D'],
     },
     {
       id: 'archive',
-      label: 'Archive club',
+      label: 'Archive program',
       section: 'Actions',
       disabled: true,
     },
@@ -130,26 +130,26 @@ export class WorkflowsPage {
   readonly notifications = signal<readonly JpNotification[]>([
     {
       id: 'review',
-      title: 'Freddy Peralta starts Game 6',
-      description: 'Kevin Cash started Freddy Peralta against the Guardians.',
+      title: 'Maya Chen leads the first Saturn show Discovery Day',
+      description: 'Maya Chen confirmed the afternoon show schedule.',
       group: 'October 19',
       unread: true,
-      timeLabel: '8:08 p.m.',
-      dateTime: '2026-10-19T20:08:00-04:00',
+      timeLabel: '10:30 a.m.',
+      dateTime: '2026-10-19T10:30:00-04:00',
     },
     {
       id: 'release',
-      title: 'Tampa Bay wins the pennant',
+      title: 'Afternoon Saturn show fills',
       group: 'October 19',
       unread: true,
       href: '#workflow-main',
     },
     {
       id: 'invite',
-      title: 'Peralta named ALCS MVP',
+      title: 'Light Lab materials are ready',
       group: 'October 19',
       unread: false,
-      timeLabel: 'After Game 6',
+      timeLabel: 'After Discovery Day',
     },
   ]);
   readonly saveName = (_value: string, signal: AbortSignal) =>
@@ -210,7 +210,7 @@ export class WorkflowsPage {
         progress: status === 'uploading' ? 40 : 100,
         error:
           status === 'error'
-            ? 'The lineup upload stopped. Retry this file.'
+            ? 'The schedule upload stopped. Retry this file.'
             : undefined,
       })),
     );
@@ -244,7 +244,7 @@ export class WorkflowsPage {
         ? [
             {
               controlId: 'launch-date',
-              message: 'Choose a game date in October 2026.',
+              message: 'Choose an October 2026 visit date.',
             },
           ]
         : []),

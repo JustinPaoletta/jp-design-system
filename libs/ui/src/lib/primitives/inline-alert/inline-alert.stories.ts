@@ -21,18 +21,17 @@ export default meta;
 type Story = StoryObj<JpInlineAlert>;
 export const Information: Story = {
   args: {
-    title: 'Game 6 archive',
-    message:
-      'Explore the night Tampa Bay won the 2026 American League pennant.',
+    title: 'Discovery Day',
+    message: 'Explore Discovery Day at Riverbend Science Museum.',
     tone: 'info',
   },
 };
 export const Saved: Story = {
-  args: { message: 'Your Game 6 notes were saved.', tone: 'success' },
+  args: { message: 'Your visit notes were saved.', tone: 'success' },
 };
 export const Warning: Story = {
   args: {
-    title: 'Unsaved game notes',
+    title: 'Unsaved visit notes',
     message: 'Save before leaving this page.',
     tone: 'warning',
   },
@@ -51,7 +50,7 @@ export const RetryInteraction: Story = {
       @if (failed) {
         <jp-inline-alert tone="error" title="Could not save changes" message="Your draft is still available." actionLabel="Retry" (action)="retry()" />
       } @else {
-        <jp-inline-alert tone="success" message="Your Game 6 notes were saved." />
+        <jp-inline-alert tone="success" message="Your visit notes were saved." />
       }
     `,
     };
@@ -61,7 +60,7 @@ export const RetryInteraction: Story = {
     await userEvent.click(button);
     await waitFor(() =>
       expect(canvasElement.textContent).toContain(
-        'Your Game 6 notes were saved.',
+        'Your visit notes were saved.',
       ),
     );
   },
@@ -74,9 +73,9 @@ export const FailedWithRetry: Story = {
       props: { failed, retry: () => failed.set(false) },
       template: `<div style="max-width:40rem">
         @if (failed()) {
-          <jp-inline-alert tone="error" title="Could not save your game notes" message="Your draft is still available." actionLabel="Retry" (action)="retry()" />
+          <jp-inline-alert tone="error" title="Could not save your visit notes" message="Your draft is still available." actionLabel="Retry" (action)="retry()" />
         } @else {
-          <jp-inline-alert tone="success" message="Your Game 6 notes were saved." />
+          <jp-inline-alert tone="success" message="Your visit notes were saved." />
         }
       </div>`,
     };

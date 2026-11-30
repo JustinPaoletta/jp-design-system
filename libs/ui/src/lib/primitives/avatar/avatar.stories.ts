@@ -1,4 +1,4 @@
-import { GAME_SIX_ILLUSTRATIONS } from '../game-six.example';
+import { MUSEUM_ARTWORK } from '../science-museum.example';
 import { JpMedia } from '../media/media';
 import {
   componentWrapperDecorator,
@@ -11,14 +11,14 @@ import { JpAvatar } from './avatar';
 
 const illustrationCaption = componentWrapperDecorator(
   (story) =>
-    `<div style="max-width:40rem">${story}<p style="font-size:var(--jp-font-size-caption);color:var(--jp-color-text-muted)">AI-generated player illustrations.</p></div>`,
+    `<div style="max-width:40rem">${story}<p style="font-size:var(--jp-font-size-caption);color:var(--jp-color-text-muted)">AI-generated staff illustrations.</p></div>`,
 );
 
 const meta: Meta<JpAvatar> = {
   title: 'Primitives/Identity/Avatar',
   component: JpAvatar,
   parameters: { layout: 'padded' },
-  args: { name: 'Freddy Peralta' },
+  args: { name: 'Maya Chen' },
 };
 export default meta;
 type Story = StoryObj<JpAvatar>;
@@ -28,13 +28,13 @@ export const BrokenImage: Story = {
   play: async ({ canvasElement }) => {
     await waitFor(() => expect(canvasElement.querySelector('img')).toBeNull());
     await expect(
-      within(canvasElement).getByRole('img', { name: 'Freddy Peralta' }),
-    ).toHaveTextContent('FP');
+      within(canvasElement).getByRole('img', { name: 'Maya Chen' }),
+    ).toHaveTextContent('MC');
   },
 };
 export const Illustration: Story = {
   decorators: [illustrationCaption],
-  args: { src: GAME_SIX_ILLUSTRATIONS.peralta.src, size: 'lg' },
+  args: { src: MUSEUM_ARTWORK.maya.src, size: 'lg' },
   play: async ({ canvasElement }) => {
     await waitFor(() =>
       expect(canvasElement.querySelector('img')).toHaveClass('loaded'),
@@ -43,41 +43,44 @@ export const Illustration: Story = {
     await expect(img.naturalWidth).toBeGreaterThan(0);
     await expect(getComputedStyle(img).objectFit).toBe('cover');
     await expect(
-      within(canvasElement).getByRole('img', { name: 'Freddy Peralta' }),
+      within(canvasElement).getByRole('img', { name: 'Maya Chen' }),
     ).not.toHaveAttribute('aria-busy');
   },
 };
 export const IllustrationSizes: Story = {
   decorators: [illustrationCaption],
   render: () => ({
-    props: { artwork: GAME_SIX_ILLUSTRATIONS.peralta },
+    props: { artwork: MUSEUM_ARTWORK.maya },
     template: `<div style="display:flex;align-items:center;gap:var(--jp-space-md)">
-      <jp-avatar name="Freddy Peralta" [src]="artwork.src" size="sm" />
-      <jp-avatar name="Freddy Peralta" [src]="artwork.src" />
-      <jp-avatar name="Freddy Peralta" [src]="artwork.src" size="lg" />
+      <jp-avatar name="Maya Chen" [src]="artwork.src" size="sm" />
+      <jp-avatar name="Maya Chen" [src]="artwork.src" />
+      <jp-avatar name="Maya Chen" [src]="artwork.src" size="lg" />
     </div>`,
   }),
 };
 
-export const PlayerPortraits: Story = {
+export const StaffPortraits: Story = {
   decorators: [illustrationCaption, moduleMetadata({ imports: [JpMedia] })],
   render: () => ({
     props: {
-      players: [
-        { name: 'Freddy Peralta', ...GAME_SIX_ILLUSTRATIONS.peralta },
-        { name: 'Yandy Díaz', ...GAME_SIX_ILLUSTRATIONS.diaz },
-        { name: 'Junior Caminero', ...GAME_SIX_ILLUSTRATIONS.caminero },
+      staff: [
+        { name: 'Maya Chen', ...MUSEUM_ARTWORK.maya },
+        { name: 'Samira Reed', ...MUSEUM_ARTWORK.samira },
+        { name: 'Eli Torres', ...MUSEUM_ARTWORK.eli },
       ],
     },
     template: `
-      <section aria-label="Game 6 player portraits" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:var(--jp-space-lg)">
-        @for (player of players; track player.name) {
+      <section aria-label="Museum staff portraits" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:var(--jp-space-lg)">
+        @for (person of staff; track person.name) {
           <div style="display:grid;gap:var(--jp-space-md)">
-            <jp-media [src]="player.src" [alt]="player.alt" [caption]="player.name" [aspectRatio]="1" loading="eager" />
+            <figure style="margin:0;display:grid;gap:var(--jp-space-xs)">
+              <jp-media [src]="person.src" [alt]="person.alt" [aspectRatio]="1" loading="eager" style="display:block;clip-path:circle(49%)" />
+              <figcaption style="font-size:var(--jp-font-size-caption);color:var(--jp-color-text-secondary)">{{ person.name }}</figcaption>
+            </figure>
             <div style="display:flex;align-items:center;gap:var(--jp-space-md)">
-              <jp-avatar [name]="player.name" [src]="player.src" size="sm" />
-              <jp-avatar [name]="player.name" [src]="player.src" />
-              <jp-avatar [name]="player.name" [src]="player.src" size="lg" />
+              <jp-avatar [name]="person.name" [src]="person.src" size="sm" />
+              <jp-avatar [name]="person.name" [src]="person.src" />
+              <jp-avatar [name]="person.name" [src]="person.src" size="lg" />
             </div>
           </div>
         }

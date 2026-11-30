@@ -7,11 +7,11 @@ const meta: Meta<JpBreadcrumbs> = {
   component: JpBreadcrumbs,
   parameters: { layout: 'padded' },
   args: {
-    ariaLabel: 'Club structure',
+    ariaLabel: 'Museum sections',
     maxItems: 5,
     items: [
-      { label: 'Clubs', href: '#projects' },
-      { label: 'Tampa Bay Rays', href: '#design-system' },
+      { label: 'Museums', href: '#projects' },
+      { label: 'Riverbend Science Museum', href: '#design-system' },
       { label: 'Settings' },
     ],
   },
@@ -23,7 +23,7 @@ export const ProjectSettings: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(
-      canvas.getByRole('navigation', { name: 'Club structure' }),
+      canvas.getByRole('navigation', { name: 'Museum sections' }),
     ).toBeVisible();
     await expect(canvas.getAllByRole('link')).toHaveLength(2);
     await expect(canvas.getByText('Settings')).toHaveAttribute(
@@ -35,11 +35,11 @@ export const ProjectSettings: Story = {
 export const LongHierarchy: Story = {
   args: {
     items: [
-      { label: 'League', href: '#organization' },
-      { label: 'Clubhouse', href: '#workspace' },
-      { label: 'Clubs', href: '#projects' },
-      { label: 'Tampa Bay Rays', href: '#design-system' },
-      { label: 'Game 6 notification preferences' },
+      { label: 'Programs', href: '#organization' },
+      { label: 'Staff center', href: '#workspace' },
+      { label: 'Museums', href: '#projects' },
+      { label: 'Riverbend Science Museum', href: '#design-system' },
+      { label: 'Discovery Day notification preferences' },
     ],
   },
 };
@@ -60,15 +60,17 @@ export const NarrowContainer: Story = {
     );
     const trigger = canvas.getByRole('button', { name: 'Show 2 more items' });
     await userEvent.click(trigger);
-    const first = canvas.getByRole('menuitem', { name: 'Clubhouse' });
+    const first = canvas.getByRole('menuitem', { name: 'Staff center' });
     await expect(first).toHaveFocus();
     await expect(first).toHaveAttribute('href', '#workspace');
     await userEvent.keyboard('{ArrowDown}');
-    await expect(canvas.getByRole('menuitem', { name: 'Clubs' })).toHaveFocus();
+    await expect(
+      canvas.getByRole('menuitem', { name: 'Museums' }),
+    ).toHaveFocus();
     await userEvent.keyboard('{Escape}');
     await expect(trigger).toHaveFocus();
     await expect(
-      canvas.getByText('Game 6 notification preferences'),
+      canvas.getByText('Discovery Day notification preferences'),
     ).toHaveAttribute('aria-current', 'page');
   },
 };

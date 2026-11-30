@@ -6,11 +6,11 @@ const meta: Meta<JpOverflowChip> = {
   component: JpOverflowChip,
   parameters: { layout: 'padded' },
   args: {
-    label: 'Other players',
+    label: 'Other educators',
     items: [
-      { id: 'ada', label: 'Freddy Peralta', href: '#reviewer-ada' },
-      { id: 'grace', label: 'Yandy Díaz' },
-      { id: 'linus', label: 'Taylor Walls' },
+      { id: 'ada', label: 'Maya Chen', href: '#reviewer-ada' },
+      { id: 'grace', label: 'Samira Reed' },
+      { id: 'linus', label: 'Nora Patel' },
     ],
   },
 };
@@ -22,14 +22,14 @@ export const Open: Story = {
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
     const button = c.getByRole('button', {
-      name: 'Show 3 more items: Other players',
+      name: 'Show 3 more items: Other educators',
     });
     await userEvent.click(button);
     await expect(button).toHaveAttribute('aria-expanded', 'true');
-    await expect(c.getByRole('link', { name: 'Freddy Peralta' })).toBeVisible();
+    await expect(c.getByRole('link', { name: 'Maya Chen' })).toBeVisible();
     await userEvent.keyboard('{Escape}');
     await expect(button).toHaveAttribute('aria-expanded', 'false');
     await userEvent.click(button);
-    await expect(c.getByRole('link', { name: 'Freddy Peralta' })).toBeVisible();
+    await expect(c.getByRole('link', { name: 'Maya Chen' })).toBeVisible();
   },
 };

@@ -63,7 +63,7 @@ const meta: Meta<JpText> = {
         </div>
         <div class="jp-text-story__sample">
           <jp-text [as]="asTag" [size]="size" [tone]="tone" [weight]="weight" [truncate]="truncate" [mono]="mono">
-            On October 19, 2026, Tampa Bay beat Cleveland 7–3 at Tropicana Field and won the American League pennant.
+            On October 19, 2026, visitors explored the Planetarium, River Lab, and Light Lab.
           </jp-text>
         </div>
       </div>
@@ -143,9 +143,9 @@ export const Sizes: Story = {
       </style>
 
       <div class="jp-text-story__scale">
-        <jp-text size="body-lg">The pennant belongs to Tampa Bay.</jp-text>
-        <jp-text size="body">The Rays beat Cleveland 7–3 in Game 6 to win the 2026 ALCS, four games to two.</jp-text>
-        <jp-text size="caption">October 19, 2026 · Tropicana Field · St. Petersburg, Florida</jp-text>
+        <jp-text size="body-lg">Explore Discovery Day at Riverbend Science Museum.</jp-text>
+        <jp-text size="body">The museum recorded 784 check-ins across nine programs and the galleries.</jp-text>
+        <jp-text size="caption">October 19, 2026 · Riverbend Science Museum · St. Petersburg, Florida</jp-text>
       </div>
     `,
   }),
@@ -172,9 +172,9 @@ export const Tones: Story = {
       </style>
 
       <div class="jp-text-story__tones">
-        <jp-text tone="primary">The Rays won 7–3.</jp-text>
-        <jp-text tone="secondary">Freddy Peralta earned the win and ALCS MVP honors.</jp-text>
-        <jp-text tone="muted">Final score · October 19, 2026.</jp-text>
+        <jp-text tone="primary">Discovery Day recorded 784 check-ins.</jp-text>
+        <jp-text tone="secondary">Maya Chen leads the Saturn shows at 10:30 a.m. and 3 p.m.</jp-text>
+        <jp-text tone="muted">Visit summary · October 19, 2026.</jp-text>
         <jp-text tone="disabled">Last season is archived.</jp-text>
       </div>
     `,
@@ -230,7 +230,7 @@ export const Truncated: Story = {
         </div>
         <div class="jp-text-story__sample">
           <jp-text [as]="asTag" [size]="size" [tone]="tone" [weight]="weight" [truncate]="truncate" [mono]="mono">
-            Tampa Bay won Game 6 at Tropicana Field. Freddy Peralta started, Yandy Díaz and Junior Caminero homered, and the Rays became American League champions.
+            Maya Chen led the planetarium shows. Samira Reed ran the stream table, and Eli Torres taught the Light Lab workshops.
           </jp-text>
         </div>
       </div>

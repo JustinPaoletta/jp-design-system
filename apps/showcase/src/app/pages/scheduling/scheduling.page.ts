@@ -42,43 +42,43 @@ export class SchedulingPage {
   readonly appointments: readonly JpCalendarEvent[] = [
     {
       id: 'planning',
-      title: 'Review Game 6 notes',
+      title: 'Review visit notes',
       start: '2026-10-19T09:00:00-04:00',
       end: '2026-10-19T10:30:00-04:00',
       description:
-        'Review your notes about Tampa Bay’s 7–3 pennant-clinching win. Example reminder time.',
+        'Review your notes about the programs you visited on Discovery Day. Example reminder time.',
     },
     {
       id: 'review',
-      title: 'Organize Game 6 photos',
+      title: 'Organize exhibit illustrations',
       start: '2026-10-19T09:30:00-04:00',
       end: '2026-10-19T11:00:00-04:00',
       description:
-        'Add captions and source credits to the Game 6 photographs. Example reminder time.',
+        'Add captions and source credits to the Discovery Day photographs. Example reminder time.',
     },
     {
       id: 'handoff',
-      title: 'Read the pitching recap',
+      title: 'Review the planetarium schedule',
       start: '2026-10-19T10:00:00-04:00',
       end: '2026-10-19T10:45:00-04:00',
       description:
-        'Read about Peralta’s 5⅓ innings and ALCS MVP award. Example reminder time.',
+        'Check the start times for Saturn and its rings. Example reminder time.',
     },
     {
       id: 'office',
-      title: 'Finish the game collection',
+      title: 'Finish your visit collection',
       start: '2026-10-20T13:00:00-04:00',
       end: '2026-10-20T14:00:00-04:00',
-      description: 'Bring your Game 6 notes and photographs together.',
+      description: 'Bring your visit notes and photographs together.',
     },
     {
       id: 'release',
-      title: 'Game 6 archive project',
+      title: 'Discovery Day project',
       allDay: true,
       start: '2026-10-21',
       end: '2026-10-23',
       description:
-        'A personal project to preserve Game 6. These are example project dates.',
+        'A personal project to preserve Discovery Day. These are example project dates.',
     },
     {
       id: 'overnight',

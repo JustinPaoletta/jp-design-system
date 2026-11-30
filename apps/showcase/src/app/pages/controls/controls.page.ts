@@ -36,7 +36,7 @@ import { injectDocumentTheme } from '../../shared/document-theme';
 export class ControlsPage {
   readonly theme = injectDocumentTheme();
   readonly defaults = {
-    email: 'fan@rays.example',
+    email: 'visitor@riverbend.example',
     notes: '',
     role: 'editor',
     subscribe: true,
@@ -44,7 +44,7 @@ export class ControlsPage {
   saved: typeof this.defaults | null = { ...this.defaults };
   feedback = '';
 
-  email = 'fan@rays.example';
+  email = 'visitor@riverbend.example';
   notes = '';
   role = 'editor';
   subscribe = true;
@@ -53,7 +53,7 @@ export class ControlsPage {
   save(form: NgForm): void {
     this.saved = { ...form.value };
     form.form.markAsPristine();
-    this.feedback = 'Game notes saved in this preview.';
+    this.feedback = 'Visit notes saved in this preview.';
   }
 
   cancel(form: NgForm): void {
@@ -63,18 +63,18 @@ export class ControlsPage {
 
   reset(form: NgForm): void {
     form.resetForm(this.defaults);
-    this.feedback = 'Default lineup restored.';
+    this.feedback = 'Default schedule restored.';
   }
 
-  deleteLineup(form: NgForm): void {
+  deleteSchedule(form: NgForm): void {
     this.saved = null;
     form.resetForm(this.defaults);
-    this.feedback = 'Saved lineup removed from this preview.';
+    this.feedback = 'Saved schedule removed from this preview.';
   }
 
   readonly roleOptions = [
     { value: 'admin', label: 'Manager' },
-    { value: 'editor', label: 'Scorekeeper' },
-    { value: 'viewer', label: 'Fan' },
+    { value: 'editor', label: 'Program coordinator' },
+    { value: 'viewer', label: 'Visitor' },
   ];
 }

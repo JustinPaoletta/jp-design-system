@@ -104,7 +104,7 @@ describe('App', () => {
     expect(router.url).toBe('/layout-dashboard');
     expect(compiled.querySelector('app-layout-dashboard-page')).toBeTruthy();
     expect(compiled.querySelector('h1')?.textContent).toContain(
-      'Game overview',
+      'Discovery Day overview',
     );
   });
 
@@ -201,7 +201,7 @@ describe('Showcase dashboard pages', () => {
     fixture.detectChanges();
 
     assistant.open({
-      context: { label: '2026 ALCS Game 6' },
+      context: { label: 'Discovery Day' },
     });
     assistant.addMessage({ role: 'user', content: 'hello' });
     expect(assistant.isOpen()).toBe(true);
@@ -228,9 +228,9 @@ describe('Showcase dashboard pages', () => {
     page.showEmpty = true;
     fixture.detectChanges();
     expect(page.visibleRows.length).toBe(0);
-    expect(page.statusTone('Starter')).toBe('success');
-    expect(page.statusTone('Home run')).toBe('warning');
-    expect(page.statusTone('Relief')).toBe('error');
+    expect(page.statusTone('Scheduled')).toBe('success');
+    expect(page.statusTone('Confirmed')).toBe('warning');
+    expect(page.statusTone('On call')).toBe('error');
     expect(page.statusTone('Unknown')).toBe('neutral');
   });
 
@@ -245,13 +245,13 @@ describe('Showcase dashboard pages', () => {
     const page = fixture.componentInstance;
     expect(page.dialogOpen).toBe(false);
     page.onMenuEdit();
-    expect(page.lastAction).toBe('Edit player');
+    expect(page.lastAction).toBe('Edit educator');
     page.onMenuDelete();
     expect(page.dialogOpen).toBe(true);
     expect(page.lastAction).toBe('Remove from collection');
     page.confirmDelete();
     expect(page.dialogOpen).toBe(false);
-    expect(page.lastAction).toBe('Player removed');
+    expect(page.lastAction).toBe('Educator removed');
   });
 
   it('seeds tone demo and records assistant replies', async () => {

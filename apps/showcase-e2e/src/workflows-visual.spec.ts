@@ -3,7 +3,7 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/workflows');
   await expect(
-    page.getByRole('heading', { name: 'Club operations', exact: true }),
+    page.getByRole('heading', { name: 'Museum operations', exact: true }),
   ).toBeVisible();
 });
 for (const accent of ['gold', 'neon', 'cobalt'])
@@ -48,9 +48,7 @@ test('workflow visual commands', async ({ page }) => {
 });
 test('workflow visual context menu', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 1400 });
-  await page
-    .getByRole('button', { name: 'More actions: Game 6 notes' })
-    .click();
+  await page.getByRole('button', { name: 'More actions: visit notes' }).click();
   await expect(page.getByRole('menuitem', { name: 'Rename' })).toBeFocused();
   await expect(page).toHaveScreenshot('workflow-context.png', {
     animations: 'disabled',
@@ -75,7 +73,7 @@ test('workflow visual failed inline save', async ({ page }) => {
 });
 test('workflow visual failed upload', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 1600 });
-  await page.getByLabel('Lineup files', { exact: true }).setInputFiles({
+  await page.getByLabel('Schedule files', { exact: true }).setInputFiles({
     name: 'notes.txt',
     mimeType: 'text/plain',
     buffer: Buffer.from('notes'),
@@ -107,13 +105,13 @@ for (const view of [
       );
       await page
         .getByRole('button', {
-          name: control === 'date' ? 'Choose Game date' : 'Choose time',
+          name: control === 'date' ? 'Choose Visit date' : 'Choose time',
           exact: true,
         })
         .click();
       await expect(
         page.getByRole('dialog', {
-          name: control === 'date' ? 'Game date calendar' : 'Replay reminder',
+          name: control === 'date' ? 'Visit date calendar' : 'Replay reminder',
           exact: true,
         }),
       ).toBeVisible();

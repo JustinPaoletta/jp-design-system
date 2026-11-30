@@ -12,22 +12,22 @@ import { JpTreeView, type JpTreeNode, type JpTreeSelection } from './tree-view';
 const assets: readonly JpTreeNode[] = [
   {
     key: 'brand',
-    label: 'Game 6 documents',
+    label: 'Museum documents',
     children: [
       {
         key: 'logos',
-        label: 'Lineup sheets',
+        label: 'Program schedules',
         children: [
-          { key: 'wordmark', label: 'Lineup.svg' },
+          { key: 'wordmark', label: 'Floor-map.svg' },
           { key: 'symbol', label: 'Field.svg' },
         ],
       },
-      { key: 'type', label: 'Club-rules.pdf' },
+      { key: 'type', label: 'Visitor-guide.pdf' },
     ],
   },
   {
     key: 'product',
-    label: 'Game 6 records',
+    label: 'Museum records',
     children: [{ key: 'icons', label: 'Field-positions.svg' }],
   },
   {
@@ -36,7 +36,7 @@ const assets: readonly JpTreeNode[] = [
     hasChildren: true,
     loadState: 'idle',
   },
-  { key: 'archived', label: 'Previous season', disabled: true },
+  { key: 'archived', label: 'Previous events', disabled: true },
 ];
 @Component({
   selector: 'jp-tree-story',
@@ -45,7 +45,7 @@ const assets: readonly JpTreeNode[] = [
   template: `
     <jp-tree-view
       id="story-assets"
-      label="Game 6 documents"
+      label="Museum documents"
       [nodes]="nodes()"
       [disabled]="disabled()"
       [selection]="selection()"
@@ -104,7 +104,7 @@ const meta: Meta<JpTreeView> = {
   component: JpTreeView,
   decorators: [moduleMetadata({ imports: [TreeStory] })],
   parameters: { layout: 'padded' },
-  args: { id: 'tree-states', label: 'Game 6 documents', nodes: assets },
+  args: { id: 'tree-states', label: 'Museum documents', nodes: assets },
 };
 export default meta;
 type Story = StoryObj<JpTreeView>;
@@ -112,19 +112,19 @@ export const AssetBrowser: Story = {
   render: () => ({ template: '<jp-tree-story />' }),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const brand = canvas.getByRole('treeitem', { name: 'Game 6 documents' });
+    const brand = canvas.getByRole('treeitem', { name: 'Museum documents' });
     brand.focus();
     await userEvent.keyboard('{ArrowDown}');
-    const logos = canvas.getByRole('treeitem', { name: 'Lineup sheets' });
+    const logos = canvas.getByRole('treeitem', { name: 'Program schedules' });
     await expect(logos).toHaveFocus();
     await expect(logos).toHaveAttribute('aria-selected', 'false');
     await userEvent.keyboard('{ArrowRight}{ArrowRight} ');
-    const wordmark = canvas.getByRole('treeitem', { name: 'Lineup.svg' });
+    const wordmark = canvas.getByRole('treeitem', { name: 'Floor-map.svg' });
     await expect(wordmark).toHaveFocus();
     await expect(wordmark).toHaveAttribute('aria-selected', 'true');
     await userEvent.keyboard('{Enter}');
     await expect(canvas.getByRole('status')).toHaveTextContent(
-      'Opened: Lineup.svg',
+      'Opened: Floor-map.svg',
     );
   },
 };
@@ -170,7 +170,7 @@ export const RightToLeft: Story = {
   render: () => ({ template: '<div dir="rtl"><jp-tree-story /></div>' }),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const product = canvas.getByRole('treeitem', { name: 'Game 6 records' });
+    const product = canvas.getByRole('treeitem', { name: 'Museum records' });
     product.focus();
     await userEvent.keyboard('{ArrowLeft}{ArrowLeft}');
     await expect(

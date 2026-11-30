@@ -1,4 +1,4 @@
-import { gameSixAnswer } from '@jp-design-system/ui/primitives/game-six.example';
+import { museumAnswer } from '@jp-design-system/ui/primitives/science-museum.example';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -36,22 +36,22 @@ export class AssistantPage implements OnDestroy {
   lastReply = 'None yet';
 
   readonly deploymentContext: JpAssistantContext = {
-    label: '2026 ALCS Game 6',
-    description: 'Rays 7, Guardians 3. Final score.',
-    entityType: 'game',
-    entityId: '849815',
+    label: 'Discovery Day',
+    description: 'October 19, 2026 at Riverbend Science Museum.',
+    entityType: 'event',
+    entityId: 'RD-1019',
   };
 
   readonly tableRowContext: JpAssistantContext = {
-    label: 'Player Freddy Peralta',
-    description: 'Pitcher · Active roster · Started Game 6',
-    entityType: 'player',
+    label: 'Educator Maya Chen',
+    description: 'Planetarium educator · On duty',
+    entityType: 'educator',
     entityId: '642547',
   };
 
   readonly filterContext: JpAssistantContext = {
-    label: 'Squad filters',
-    description: 'Active roster and bullpen',
+    label: 'Program filters',
+    description: 'All museum educators',
     entityType: 'filters',
   };
 
@@ -67,16 +67,16 @@ export class AssistantPage implements OnDestroy {
     this.assistant.open({ clearMessages: true, context: null });
     this.assistant.addMessage({
       role: 'system',
-      content: 'The Rays won 7–3 against the Cleveland Guardians.',
+      content:
+        'Discovery Day recorded 784 check-ins across the galleries and labs.',
     });
     this.assistant.addMessage({
       role: 'assistant',
-      content:
-        'The Rays won 7–3. Yandy Díaz and Junior Caminero drove in runs.',
+      content: 'The Planetarium, River Lab, and Light Lab ran nine programs.',
     });
     this.assistant.addMessage({
       role: 'user',
-      content: 'Who started Game 6?',
+      content: 'What programs ran on Discovery Day?',
     });
   }
 
@@ -84,7 +84,7 @@ export class AssistantPage implements OnDestroy {
     this.lastReply = content;
     this.assistant.addMessage({
       role: 'assistant',
-      content: gameSixAnswer(content),
+      content: museumAnswer(content),
     });
   }
 }

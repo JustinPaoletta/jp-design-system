@@ -26,9 +26,9 @@ for (const dir of ['ltr', 'rtl']) {
       document.documentElement.dir = direction;
       document.documentElement.style.fontSize = '200%';
     }, dir);
-    const date = page.getByLabel('Game date', { exact: true });
+    const date = page.getByLabel('Visit date', { exact: true });
     await date.press('ArrowDown');
-    const calendar = page.getByRole('dialog', { name: 'Game date calendar' });
+    const calendar = page.getByRole('dialog', { name: 'Visit date calendar' });
     // Wait for keyboard focus before checking layout.
     await expect(calendar.locator('[data-date="2026-10-19"]')).toBeFocused();
     await expectFits(page, calendar.locator('..'));
@@ -55,7 +55,7 @@ for (const dir of ['ltr', 'rtl']) {
       .getByRole('spinbutton', { name: 'Minute', exact: true })
       .press('ArrowUp');
     await popup.getByRole('button', { name: 'Apply', exact: true }).click();
-    await expect(time).toHaveValue('20:15');
+    await expect(time).toHaveValue('10:15');
     await expect(time).toBeFocused();
     expect(
       await page.evaluate(
@@ -85,9 +85,9 @@ for (const accent of ['gold', 'neon', 'cobalt']) {
       (value) => document.documentElement.setAttribute('data-jp-accent', value),
       accent,
     );
-    const date = page.getByLabel('Game date', { exact: true });
+    const date = page.getByLabel('Visit date', { exact: true });
     await date.press('ArrowDown');
-    const calendar = page.getByRole('dialog', { name: 'Game date calendar' });
+    const calendar = page.getByRole('dialog', { name: 'Visit date calendar' });
     const selected = calendar.locator('[data-date="2026-10-19"]');
     await expect(selected).toBeFocused();
     await expect(selected.locator('..')).toHaveAttribute(
@@ -121,7 +121,7 @@ for (const accent of ['gold', 'neon', 'cobalt']) {
     ).toBeDisabled();
     await minute.fill('15');
     await popup.getByRole('button', { name: 'Apply', exact: true }).click();
-    await expect(time).toHaveValue('20:15');
+    await expect(time).toHaveValue('10:15');
     await expect(time).toBeFocused();
     await page.goto('/scheduling');
     const zone = page.getByRole('combobox', { name: 'Time zone', exact: true });
@@ -149,13 +149,13 @@ test.describe('picker acceptance touch', () => {
   test('narrow touch emulation', async ({ page }) => {
     await page.goto('/workflows');
     await page
-      .getByRole('button', { name: 'Choose Game date', exact: true })
+      .getByRole('button', { name: 'Choose Visit date', exact: true })
       .tap();
-    const calendar = page.getByRole('dialog', { name: 'Game date calendar' });
+    const calendar = page.getByRole('dialog', { name: 'Visit date calendar' });
     await expect(calendar).toBeVisible();
     await expectFits(page, calendar.locator('..'));
     await calendar.locator('[data-date="2026-10-20"]').tap();
-    await expect(page.getByLabel('Game date', { exact: true })).toHaveValue(
+    await expect(page.getByLabel('Visit date', { exact: true })).toHaveValue(
       '2026-10-20',
     );
     await page.getByRole('button', { name: 'Choose time', exact: true }).tap();
@@ -173,6 +173,6 @@ test.describe('picker acceptance touch', () => {
     await popup.getByRole('button', { name: 'Apply', exact: true }).tap();
     await expect(
       page.getByRole('textbox', { name: 'Replay reminder', exact: true }),
-    ).toHaveValue('20:15');
+    ).toHaveValue('10:15');
   });
 });

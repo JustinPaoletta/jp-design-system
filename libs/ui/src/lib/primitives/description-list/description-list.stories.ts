@@ -21,15 +21,18 @@ const meta: Meta<JpDescriptionList> = {
   parameters: { layout: 'padded' },
   args: {
     items: [
-      { term: 'Manager', description: 'Kevin Cash' },
-      { term: 'Home field', description: 'Tropicana Field' },
-      { term: 'Game 6', description: 'October 19, 2026 at Tropicana Field' },
-      { term: 'Rays errors', description: 0 },
+      { term: 'Manager', description: 'Devon Brooks' },
+      { term: 'Home field', description: 'Riverbend Science Museum' },
+      {
+        term: 'Discovery Day',
+        description: 'October 19, 2026 at Riverbend Science Museum',
+      },
+      { term: 'Riverbend errors', description: 0 },
     ],
   },
   render: (args) => ({
     props: args,
-    template: `<jp-card title="Tampa Bay Rays"><jp-description-list [items]="items" /></jp-card>`,
+    template: `<jp-card title="Riverbend Science Museum"><jp-description-list [items]="items" /></jp-card>`,
   }),
 };
 export default meta;
@@ -38,7 +41,7 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     await expect(
       within(canvasElement).getByRole('heading', {
-        name: 'Tampa Bay Rays',
+        name: 'Riverbend Science Museum',
       }),
     ).toBeVisible();
     await expect(canvasElement.querySelector('dd:last-child')).toBeVisible();
@@ -57,17 +60,17 @@ export const LongContent: Story = {
   args: {
     items: [
       {
-        term: 'Club',
-        description: '2026 American League champions',
+        term: 'Museum',
+        description: 'Discovery Day',
       },
       {
         term: 'Contact',
-        description: 'archive@rays.example',
+        description: 'archive@riverbend.example',
       },
       {
-        term: 'Game 6 field',
+        term: 'Discovery Day field',
         description:
-          'Tropicana Field, St. Petersburg. First pitch was 8:08 p.m.',
+          'Riverbend Science Museum. Doors open at 10 a.m. Eastern time.',
       },
     ],
   },

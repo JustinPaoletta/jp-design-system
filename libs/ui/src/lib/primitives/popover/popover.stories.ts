@@ -14,8 +14,8 @@ import { JpPopover, JpPopoverContent, JpPopoverTrigger } from './popover';
       <jp-button jpPopoverTrigger type="button" variant="secondary">
         Filters
       </jp-button>
-      <div jpPopoverContent aria-label="Game 6 player filters">
-        <p>Choose a squad and player position.</p>
+      <div jpPopoverContent aria-label="Museum program filters">
+        <p>Filter educators by room or role.</p>
       </div>
     </jp-popover>
   `,
@@ -66,7 +66,7 @@ export const PanelOpen: Story = {
     await userEvent.click(trigger);
     const content = canvasElement.querySelector('[jppopovercontent]');
     await expect(content?.textContent).toContain(
-      'Choose a squad and player position.',
+      'Filter educators by room or role.',
     );
   },
 };
@@ -88,7 +88,7 @@ export const ViewportEdge: Story = {
 export const NestedPanels: Story = {
   render: () => ({
     props: { outer: false, inner: false },
-    template: `<jp-popover [open]="outer" (openChange)="outer = $event"><jp-button variant="secondary" jpPopoverTrigger>Open roster</jp-button><div jpPopoverContent aria-label="Roster actions"><p>Escape closes the child first.</p><jp-popover [open]="inner" (openChange)="inner = $event"><jp-button variant="secondary" jpPopoverTrigger>Open player details</jp-button><div jpPopoverContent aria-label="Player details">Freddy Peralta earned the win and ALCS MVP honors.</div></jp-popover></div></jp-popover>`,
+    template: `<jp-popover [open]="outer" (openChange)="outer = $event"><jp-button variant="secondary" jpPopoverTrigger>Open schedule</jp-button><div jpPopoverContent aria-label="Schedule actions"><p>Escape closes the child first.</p><jp-popover [open]="inner" (openChange)="inner = $event"><jp-button variant="secondary" jpPopoverTrigger>Open educator details</jp-button><div jpPopoverContent aria-label="Educator details">Maya Chen leads the Saturn shows at 10:30 a.m. and 3 p.m.</div></jp-popover></div></jp-popover>`,
   }),
   play: async ({ canvasElement }) => {
     const triggers = canvasElement.querySelectorAll('[jppopovertrigger]');

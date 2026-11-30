@@ -63,27 +63,25 @@ async function expectSelectFits(page: Page, name: string) {
 const exercise: Record<(typeof routes)[number], (page: Page) => Promise<void>> =
   {
     hierarchy: async (page) => {
-      await page
-        .getByRole('button', { name: 'Expand Position players' })
-        .click();
+      await page.getByRole('button', { name: 'Expand Gallery team' }).click();
       await expect(
-        page.getByRole('checkbox', { name: 'Select Infield' }),
+        page.getByRole('checkbox', { name: 'Select River Lab', exact: true }),
       ).toBeVisible();
     },
     scheduling: async (page) => {
       await expectSelectFits(page, 'Time zone');
       // The schedule becomes an agenda at narrow widths; events stay operable.
-      const event = page.getByRole('button', { name: /Review Game 6 notes,/ });
+      const event = page.getByRole('button', { name: /Review visit notes,/ });
       await event.focus();
       await event.press('Enter');
       await expect(
         page.getByRole('complementary', { name: 'Appointment details' }),
-      ).toContainText('Review Game 6 notes');
+      ).toContainText('Review visit notes');
     },
     'interaction-tools': async (page) => {
       await page
         .getByRole('button', {
-          name: 'Move down: Choose your Game 6 highlights',
+          name: 'Move down: Choose your museum events',
         })
         .click();
       await page
@@ -91,7 +89,7 @@ const exercise: Record<(typeof routes)[number], (page: Page) => Promise<void>> =
         .getByRole('button', { name: 'Next slide' })
         .click();
       await expect(
-        page.getByRole('textbox', { name: 'Your game note' }),
+        page.getByRole('textbox', { name: 'Your visit note' }),
       ).toBeVisible();
     },
     'data-performance': async (page) => {
@@ -166,7 +164,7 @@ test.describe('acceptance forced colors', () => {
     page,
   }) => {
     const item = page.getByRole('treeitem', {
-      name: 'Lineup.svg',
+      name: 'Floor-map.svg',
       exact: true,
     });
     await item.focus();
@@ -176,18 +174,21 @@ test.describe('acceptance forced colors', () => {
     await expectOutline(row);
     await expect(row).toHaveCSS('border-top-width', '1px');
     await page
-      .getByRole('checkbox', { name: 'Select 2026 Rays', exact: true })
+      .getByRole('checkbox', {
+        name: 'Select Riverbend Science Museum',
+        exact: true,
+      })
       .check();
     const selected = page.locator('jp-tree-table tr.selected');
     await expectOutline(selected);
     const disclosure = page.locator('#project-breakdown-row-design button');
-    await expect(disclosure).toHaveAccessibleName('Expand Position players');
+    await expect(disclosure).toHaveAccessibleName('Expand Gallery team');
     await disclosure.focus();
     await disclosure.press('Enter');
-    await expect(disclosure).toHaveAccessibleName('Collapse Position players');
+    await expect(disclosure).toHaveAccessibleName('Collapse Gallery team');
     await expectOutline(disclosure);
     await expect(
-      page.getByRole('checkbox', { name: 'Select Infield' }),
+      page.getByRole('checkbox', { name: 'Select River Lab', exact: true }),
     ).toBeVisible();
     await expectDefaultColorSemantics(page);
   });
@@ -209,7 +210,7 @@ test.describe('acceptance forced colors', () => {
         .getByRole('list', { name: 'Collection priorities' })
         .getByRole('listitem')
         .nth(1),
-    ).toContainText('Choose your Game 6 highlights');
+    ).toContainText('Choose your museum events');
     await expect(handle).toBeFocused();
     const next = page
       .locator('jp-carousel')
@@ -218,7 +219,7 @@ test.describe('acceptance forced colors', () => {
     await next.press('Enter');
     await expectOutline(next);
     await expect(
-      page.getByRole('textbox', { name: 'Your game note' }),
+      page.getByRole('textbox', { name: 'Your visit note' }),
     ).toBeVisible();
     await expect(
       page.locator('jp-carousel .pickers button.current'),
@@ -234,13 +235,13 @@ test.describe('acceptance forced colors', () => {
     await agenda.click();
     await expect(agenda).toHaveAttribute('aria-pressed', 'true');
     await expectOutline(agenda);
-    const event = page.getByRole('button', { name: /Review Game 6 notes,/ });
+    const event = page.getByRole('button', { name: /Review visit notes,/ });
     await event.focus();
     await event.press('Enter');
     await expectOutline(event);
     await expect(
       page.getByRole('complementary', { name: 'Appointment details' }),
-    ).toContainText('Review Game 6 notes');
+    ).toContainText('Review visit notes');
     await expectDefaultColorSemantics(page);
   });
 
@@ -251,7 +252,9 @@ test.describe('acceptance forced colors', () => {
     const chart = page.locator('jp-chart');
     await expect(chart.locator('.plot')).toBeHidden();
     await expect(chart.locator('details')).toHaveAttribute('open', '');
-    const data = chart.getByRole('table', { name: 'Game 6 · Cumulative runs' });
+    const data = chart.getByRole('table', {
+      name: 'Check-ins throughout the day',
+    });
     await expect(data).toBeVisible();
     await expect(data.getByRole('row')).toHaveCount(10);
     await chart
@@ -260,19 +263,19 @@ test.describe('acceptance forced colors', () => {
     const choices = page.getByRole('listbox');
     await expect(choices).toBeVisible();
     await expect(
-      choices.getByRole('option', { name: '1st', exact: true }),
+      choices.getByRole('option', { name: '10 a.m.', exact: true }),
     ).toHaveAttribute('aria-selected', 'true');
     const category = chart.getByRole('combobox', { name: 'Inspect category' });
     await expectOutline(category);
     await category.press('End');
     await category.press('Enter');
-    await expect(category).toHaveText('9th');
+    await expect(category).toHaveText('6 p.m.');
     await expect(choices).toBeHidden();
     await expect(chart.locator('dl')).toContainText('7');
     const table = page.locator('jp-virtual-table');
     await table
       .getByRole('checkbox', {
-        name: 'Select Ben Williamson 00001',
+        name: 'Select Brass refractor 00001',
         exact: true,
       })
       .check();
@@ -280,7 +283,7 @@ test.describe('acceptance forced colors', () => {
     await table.getByRole('button', { name: 'Paginated rows' }).click();
     await expect(
       table.getByRole('checkbox', {
-        name: 'Select Ben Williamson 00001',
+        name: 'Select Brass refractor 00001',
         exact: true,
       }),
     ).toBeChecked();

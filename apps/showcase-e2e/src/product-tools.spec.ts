@@ -15,33 +15,35 @@ test('product tools: wizard validates, focuses recovery, and preserves values on
     .click();
   const email = page.getByRole('textbox', { name: 'Your email' });
   await expect(email).toBeFocused();
-  await email.fill('lineup@rays.example');
-  const seats = page.getByRole('spinbutton', { name: 'Players' });
+  await email.fill('schedule@riverbend.example');
+  const seats = page.getByRole('spinbutton', { name: 'Educators' });
   await seats.fill('11');
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await expect(summary).toBeFocused();
   await summary
-    .getByRole('link', { name: 'Choose between one and ten players.' })
+    .getByRole('link', { name: 'Choose one to ten visitors.' })
     .click();
   await expect(seats).toBeFocused();
   await seats.fill('3');
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await expect(
-    page.getByRole('heading', { name: 'Review club', exact: true }),
+    page.getByRole('heading', { name: 'Review the visit', exact: true }),
   ).toBeFocused();
   await page.getByRole('button', { name: 'Back', exact: true }).click();
-  await expect(email).toHaveValue('lineup@rays.example');
+  await expect(email).toHaveValue('schedule@riverbend.example');
   await expect(seats).toHaveValue('3');
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
-  await page.getByRole('button', { name: 'Save club', exact: true }).click();
+  await page
+    .getByRole('button', { name: 'Save the visit', exact: true })
+    .click();
   await expect(
-    page.getByRole('status').filter({ hasText: 'Club saved.' }),
+    page.getByRole('status').filter({ hasText: 'Visit saved.' }),
   ).toBeVisible();
 });
 test('product tools: nested checklist exposes mixed completion and keeps disabled tasks unchanged', async ({
   page,
 }) => {
-  const parent = page.getByRole('checkbox', { name: 'Game 6 collection' });
+  const parent = page.getByRole('checkbox', { name: 'Museum collection' });
   expect(
     await parent.evaluate((el: HTMLInputElement) => el.indeterminate),
   ).toBe(true);
@@ -55,7 +57,9 @@ test('product tools: nested checklist exposes mixed completion and keeps disable
   await expect(
     page.getByRole('status').filter({ hasText: '2 of 4 completed' }),
   ).toBeVisible();
-  await page.getByRole('checkbox', { name: 'Read the box score' }).uncheck();
+  await page
+    .getByRole('checkbox', { name: 'Read the program schedule' })
+    .uncheck();
   await expect(
     page.getByRole('status').filter({ hasText: '1 of 4 completed' }),
   ).toBeVisible();
@@ -83,7 +87,7 @@ test('product tools: numeric stepping and range keyboard/exact entry stay bounde
   await from.focus();
   await page.keyboard.press('ArrowRight');
   await expect(from).toHaveValue('25');
-  const to = page.getByRole('spinbutton', { name: 'To' });
+  const to = page.getByRole('spinbutton', { name: 'To', exact: true });
   await to.fill('10');
   await to.press('Tab');
   await expect(to).toHaveValue('25');
@@ -91,13 +95,13 @@ test('product tools: numeric stepping and range keyboard/exact entry stay bounde
     'aria-valuemin',
     '25',
   );
-  const seats = page.getByRole('spinbutton', { name: 'Players' });
+  const seats = page.getByRole('spinbutton', { name: 'Educators' });
   await seats.fill('10');
   await expect(
-    page.getByRole('button', { name: 'Increase Players' }),
+    page.getByRole('button', { name: 'Increase Educators' }),
   ).toBeDisabled();
   await seats.fill('');
-  await page.getByRole('button', { name: 'Increase Players' }).click();
+  await page.getByRole('button', { name: 'Increase Educators' }).click();
   await expect(seats).toHaveValue('1');
 });
 test('product tools: overflow content is reachable by keyboard and restores focus on escape', async ({
@@ -105,16 +109,14 @@ test('product tools: overflow content is reachable by keyboard and restores focu
   browserName,
 }) => {
   const opener = page.getByRole('button', {
-    name: 'Show 3 more items: Other players',
+    name: 'Show 3 more items: Other educators',
   });
   await opener.focus();
   await page.keyboard.press('Space');
   await expect(opener).toHaveAttribute('aria-expanded', 'true');
   // WebKit follows macOS link navigation: Option+Tab includes links.
   await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
-  await expect(
-    page.getByRole('link', { name: 'Freddy Peralta' }),
-  ).toBeFocused();
+  await expect(page.getByRole('link', { name: 'Maya Chen' })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(opener).toHaveAttribute('aria-expanded', 'false');
   await expect(opener).toBeFocused();
@@ -145,10 +147,10 @@ test('product tools: code copy announces denial then recovery against a controll
   );
   await expect(page.locator('html')).toHaveAttribute(
     'data-copied-text',
-    '<jp-number-stepper label="Players" [min]="1" [max]="10" [formControl]="seats" />',
+    '<jp-number-stepper label="Educators" [min]="1" [max]="10" [formControl]="seats" />',
   );
   await expect(page.locator('jp-code-block code')).toHaveText(
-    '<jp-number-stepper label="Players" [min]="1" [max]="10" [formControl]="seats" />',
+    '<jp-number-stepper label="Educators" [min]="1" [max]="10" [formControl]="seats" />',
   );
 });
 test('product tools: default, overflow, and invalid states pass WCAG AA across themes', async ({
@@ -172,7 +174,7 @@ test('product tools: default, overflow, and invalid states pass WCAG AA across t
       ).toEqual([]);
     }
   await page
-    .getByRole('button', { name: 'Show 3 more items: Other players' })
+    .getByRole('button', { name: 'Show 3 more items: Other educators' })
     .click();
   expect(
     (
@@ -199,7 +201,7 @@ test('product tools: mobile RTL reflows without page-level overflow', async ({
     document.documentElement.setAttribute('dir', 'rtl'),
   );
   await expect(
-    page.getByRole('heading', { name: 'Game day tools', exact: true }),
+    page.getByRole('heading', { name: 'Museum opening tools', exact: true }),
   ).toBeVisible();
   expect(
     await page.evaluate(
@@ -207,12 +209,14 @@ test('product tools: mobile RTL reflows without page-level overflow', async ({
     ),
   ).toBe(true);
   await page
-    .getByRole('button', { name: 'Show 3 more items: Other players' })
+    .getByRole('button', { name: 'Show 3 more items: Other educators' })
     .click();
   expect(
-    await page.getByRole('region', { name: 'Other players' }).evaluate((el) => {
-      const r = el.getBoundingClientRect();
-      return r.left >= 0 && r.right <= window.innerWidth;
-    }),
+    await page
+      .getByRole('region', { name: 'Other educators' })
+      .evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        return r.left >= 0 && r.right <= window.innerWidth;
+      }),
   ).toBe(true);
 });

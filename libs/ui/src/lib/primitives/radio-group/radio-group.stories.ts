@@ -10,10 +10,10 @@ const meta: Meta<JpRadioGroup> = {
   parameters: { layout: 'padded' },
   args: {
     label: 'Archive role',
-    hint: 'Choose access for this club member.',
+    hint: 'Choose access for this museum member.',
     options: [
-      { value: 'viewer', label: 'Fan' },
-      { value: 'editor', label: 'Scorekeeper' },
+      { value: 'viewer', label: 'Visitor' },
+      { value: 'editor', label: 'Program coordinator' },
       { value: 'admin', label: 'Manager', disabled: true },
     ],
     disabled: false,
@@ -29,7 +29,7 @@ type Story = StoryObj<JpRadioGroup>;
 export const Default: Story = {};
 export const Disabled: Story = { args: { disabled: true } };
 export const Invalid: Story = {
-  args: { error: 'Select a club role before saving.' },
+  args: { error: 'Select a museum role before saving.' },
 };
 export const KeyboardSelection: Story = {
   play: async ({ canvasElement }) => {

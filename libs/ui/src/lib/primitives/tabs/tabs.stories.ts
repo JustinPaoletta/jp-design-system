@@ -17,9 +17,9 @@ const meta: Meta<JpTabs> = {
     ariaLabel: 'Archive account',
     selectedValue: 'profile',
     tabs: [
-      { value: 'profile', label: 'Player profile' },
-      { value: 'billing', label: 'Club dues', disabled: true },
-      { value: 'security', label: 'Club access' },
+      { value: 'profile', label: 'Educator profile' },
+      { value: 'billing', label: 'Membership', disabled: true },
+      { value: 'security', label: 'Museum access' },
     ],
   },
   render: (args) => ({
@@ -27,11 +27,11 @@ const meta: Meta<JpTabs> = {
     template: `
       <jp-tabs [tabs]="tabs" [ariaLabel]="ariaLabel" [(selectedValue)]="selectedValue">
         <ng-template jpTabPanel="profile">
-          <p>Player profile information</p>
-          <jp-input label="Player name" placeholder="Freddy Peralta" />
+          <p>Educator profile information</p>
+          <jp-input label="Educator name" placeholder="Maya Chen" />
         </ng-template>
-        <ng-template jpTabPanel="billing"><p>Club dues information</p></ng-template>
-        <ng-template jpTabPanel="security"><p>Club access and sign-in</p></ng-template>
+        <ng-template jpTabPanel="billing"><p>Membership information</p></ng-template>
+        <ng-template jpTabPanel="security"><p>Museum access and sign-in</p></ng-template>
       </jp-tabs>
     `,
   }),
@@ -42,9 +42,11 @@ type Story = StoryObj<JpTabs>;
 export const AccountSettings: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const profile = canvas.getByRole('tab', { name: 'Player profile' });
-    const security = canvas.getByRole('tab', { name: 'Club access' });
-    await expect(canvas.getByRole('tab', { name: 'Club dues' })).toBeDisabled();
+    const profile = canvas.getByRole('tab', { name: 'Educator profile' });
+    const security = canvas.getByRole('tab', { name: 'Museum access' });
+    await expect(
+      canvas.getByRole('tab', { name: 'Membership' }),
+    ).toBeDisabled();
     await userEvent.click(profile);
     await userEvent.keyboard('{ArrowRight}');
     await expect(security).toHaveFocus();
@@ -52,7 +54,7 @@ export const AccountSettings: Story = {
     await userEvent.keyboard('{Enter}');
     await expect(security).toHaveAttribute('aria-selected', 'true');
     await expect(canvas.getByRole('tabpanel')).toHaveTextContent(
-      'Club access and sign-in',
+      'Museum access and sign-in',
     );
   },
 };
@@ -68,7 +70,7 @@ export const NarrowContainer: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const list = canvas.getByRole('tablist');
-    const security = canvas.getByRole('tab', { name: 'Club access' });
+    const security = canvas.getByRole('tab', { name: 'Museum access' });
     const visible = async (tab: HTMLElement) => {
       await waitFor(() => {
         const frame = list.getBoundingClientRect();
@@ -85,7 +87,7 @@ export const NarrowContainer: Story = {
     if (!container) throw new Error('Expected a tab container.');
     container.style.inlineSize = '13rem';
     await visible(security);
-    const profile = canvas.getByRole('tab', { name: 'Player profile' });
+    const profile = canvas.getByRole('tab', { name: 'Educator profile' });
     await userEvent.click(profile);
     await visible(profile);
     await userEvent.keyboard('{End}');

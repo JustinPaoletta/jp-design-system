@@ -23,34 +23,34 @@ type DataDisplayArgs = {
 };
 
 const columns = [
-  { key: 'name', header: 'Player' },
-  { key: 'status', header: 'Game 6' },
+  { key: 'name', header: 'Educator' },
+  { key: 'status', header: 'Discovery Day' },
 ];
 
 const rows = [
   {
-    name: 'Freddy Peralta',
-    env: 'Active roster',
-    status: 'Starter',
-    region: 'Pitcher',
+    name: 'Maya Chen',
+    env: 'Active schedule',
+    status: 'Scheduled',
+    region: 'Planetarium educator',
   },
   {
-    name: 'Yandy Díaz',
-    env: 'Active roster',
-    status: 'Home run',
-    region: 'Designated hitter',
+    name: 'Samira Reed',
+    env: 'Active schedule',
+    status: 'Confirmed',
+    region: 'River Lab educator',
   },
   {
-    name: 'Taylor Walls',
-    env: 'Active roster',
-    status: 'Starter',
-    region: 'Shortstop',
+    name: 'Nora Patel',
+    env: 'Active schedule',
+    status: 'Scheduled',
+    region: 'Coordinator',
   },
   {
-    name: 'Bryan Baker',
-    env: 'Bullpen',
-    status: 'Relief',
-    region: 'Pitcher',
+    name: 'Theo Price',
+    env: 'Light Lab',
+    status: 'On call',
+    region: 'Planetarium educator',
   },
 ];
 
@@ -97,18 +97,18 @@ const meta: Meta<DataDisplayArgs> = {
           showEmpty()
             ? []
             : rows.filter(
-                (row) => !availableOnly() || row.env === 'Active roster',
+                (row) => !availableOnly() || row.env === 'Active schedule',
               ),
         columns,
         rows,
         statusTone(status: string) {
-          if (status === 'Starter') {
+          if (status === 'Scheduled') {
             return 'success';
           }
-          if (status === 'Home run') {
+          if (status === 'Confirmed') {
             return 'warning';
           }
-          if (status === 'Relief') return 'error';
+          if (status === 'On call') return 'error';
           return 'neutral';
         },
         onSidebarCollapsedChange(next: boolean) {
@@ -122,35 +122,35 @@ const meta: Meta<DataDisplayArgs> = {
         },
       },
       template: `
-      <style>.roster-page {
+      <style>.schedule-page {
   box-sizing: border-box;
   max-inline-size: 60rem;
   margin-inline: auto;
   padding: var(--jp-space-xl) var(--jp-space-lg);
 }
-.roster-page__header {
+.schedule-page__header {
   margin-block-end: var(--jp-space-lg);
 }
-.roster-page__count,
-.roster-page__detail,
-.roster-page__actions > span {
+.schedule-page__count,
+.schedule-page__detail,
+.schedule-page__actions > span {
   color: var(--jp-color-text-secondary);
   font-size: var(--jp-font-size-caption);
 }
-.roster-page__table {
+.schedule-page__table {
   margin-block-start: var(--jp-space-lg);
 }
-.roster-page__name,
-.roster-page__detail {
+.schedule-page__name,
+.schedule-page__detail {
   display: block;
 }
-.roster-page__name {
+.schedule-page__name {
   font-weight: var(--jp-font-weight-medium);
 }
-.roster-page__detail {
+.schedule-page__detail {
   margin-block-start: var(--jp-space-2xs);
 }
-.roster-page__actions {
+.schedule-page__actions {
   display: flex;
   flex: 1 1 100%;
   align-items: center;
@@ -173,7 +173,7 @@ const meta: Meta<DataDisplayArgs> = {
   font-size: var(--jp-font-size-body-sm);
 }
 @media (width <= 48rem) {
-  .roster-page {
+  .schedule-page {
     padding: var(--jp-space-lg) var(--jp-space-md);
   }
 }
@@ -184,7 +184,7 @@ const meta: Meta<DataDisplayArgs> = {
         (sidebarCollapsedChange)="onSidebarCollapsedChange($event)"
         (mobileNavOpenChange)="onMobileNavOpenChange($event)"
       >
-        <span jpAppShellBrand>Tampa Bay Rays</span>
+        <span jpAppShellBrand>Riverbend Science Museum</span>
       <nav jpAppShellSidebar>
           <jp-stack gap="2xs">
             <jp-app-shell-nav-item
@@ -216,16 +216,16 @@ const meta: Meta<DataDisplayArgs> = {
         </nav>
 
         <main jpAppShellMain>
-<div class="roster-page">
-  <header class="roster-page__header">
-    <jp-heading as="h1">Game 6 roster</jp-heading>
+<div class="schedule-page">
+  <header class="schedule-page__header">
+    <jp-heading as="h1">program schedule</jp-heading>
   </header>
-  <jp-card title="2026 ALCS">
-    <span jpCardHeader class="roster-page__count">{{ visibleRows().length }} players</span>
-    <p>Review the players and their Game 6 contributions.</p>
+  <jp-card title="Discovery Day">
+    <span jpCardHeader class="schedule-page__count">{{ visibleRows().length }} educators</span>
+    <p>Review educator assignments for Discovery Day.</p>
     <jp-table
-      class="roster-page__table"
-      caption="Rays roster"
+      class="schedule-page__table"
+      caption="Riverbend schedule"
       [captionHidden]="true"
       [framed]="false"
       [columns]="columns"
@@ -233,19 +233,19 @@ const meta: Meta<DataDisplayArgs> = {
       [striped]="false"
     >
       <ng-template jpTableCell="name" let-value let-row="row">
-        <span class="roster-page__name">{{ value }}</span>
-        <span class="roster-page__detail">{{ row.region }} · {{ row.env }}</span>
+        <span class="schedule-page__name">{{ value }}</span>
+        <span class="schedule-page__detail">{{ row.region }} · {{ row.env }}</span>
       </ng-template>
       <ng-template jpTableCell="status" let-value>
         <jp-badge [tone]="statusTone('' + value)">{{ value }}</jp-badge>
       </ng-template>
-      <jp-empty-state title="No matching Game 6 players" description="Clear the filters to return to the Game 6 roster.">
+      <jp-empty-state title="No matching programs" description="Clear the filters to return to the program schedule.">
         <jp-button variant="secondary" type="button" (click)="showEmpty.set(false); availableOnly.set(false)">Clear filters</jp-button>
       </jp-empty-state>
     </jp-table>
-    <div jpCardActions class="roster-page__actions">
-      <jp-button [disabled]="showEmpty()" (click)="availableOnly.set(!availableOnly())">{{ availableOnly() ? 'Show all players' : 'Show starters' }}</jp-button>
-      <span role="status">{{ availableOnly() ? 'Game 6 starters' : 'Active roster and bullpen' }}</span>
+    <div jpCardActions class="schedule-page__actions">
+      <jp-button [disabled]="showEmpty()" (click)="availableOnly.set(!availableOnly())">{{ availableOnly() ? 'Show all educators' : 'Show scheduled staff' }}</jp-button>
+      <span role="status">{{ availableOnly() ? 'Scheduled educators' : 'All museum educators' }}</span>
     </div>
   </jp-card>
   <jp-disclosure class="preview-settings" title="Preview settings">
@@ -268,42 +268,38 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     await expect(canvasElement.querySelector('jp-app-shell')).toBeTruthy();
     await expect(canvasElement.querySelector('h1')?.textContent).toContain(
-      'Game 6 roster',
+      'program schedule',
     );
     await expect(canvasElement.querySelector('caption')?.textContent).toContain(
-      'Rays roster',
+      'Riverbend schedule',
     );
     await expect(canvasElement.querySelector('jp-badge')).toBeTruthy();
 
     const canvas = within(canvasElement);
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Show starters' }),
+      canvas.getByRole('button', { name: 'Show scheduled staff' }),
     );
-    await expect(
-      canvas.queryByRole('cell', { name: /Bryan Baker/ }),
-    ).toBeNull();
+    await expect(canvas.queryByRole('cell', { name: /Theo Price/ })).toBeNull();
     await expect(canvas.getByRole('status')).toHaveTextContent(
-      'Game 6 starters',
+      'Scheduled educators',
     );
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Show all players' }),
+      canvas.getByRole('button', { name: 'Show all educators' }),
     );
     await expect(
-      canvas.getByRole('table', { name: 'Rays roster' }),
+      canvas.getByRole('table', { name: 'Riverbend schedule' }),
     ).toBeVisible();
     const settings = canvas.getByText('Preview settings');
     await userEvent.click(settings);
     const toggle = canvas.getByRole('switch', { name: 'Show empty state' });
     await userEvent.click(toggle);
-    await expect(canvas.getByText('No matching Game 6 players')).toBeVisible();
+    await expect(canvas.getByText('No matching programs')).toBeVisible();
     await userEvent.click(toggle);
-    await expect(
-      canvas.getByRole('cell', { name: /Freddy Peralta/ }),
-    ).toBeVisible();
+    await expect(canvas.getByRole('cell', { name: /Maya Chen/ })).toBeVisible();
     await userEvent.click(settings);
     (canvasElement.ownerDocument.activeElement as HTMLElement | null)?.blur();
   },
 };
 
-export const Starter: Story = { args: { availableOnly: true } };
+export const Scheduled: Story = { args: { availableOnly: true } };
 export const Empty: Story = { args: { showEmpty: true } };
