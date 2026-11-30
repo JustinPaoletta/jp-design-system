@@ -22,7 +22,7 @@ const meta: Meta<JpTooltip> = {
     await expect(host.querySelector('[role="tooltip"]')).toBeVisible();
   },
   args: {
-    content: 'Copy game ID',
+    content: 'Copy event ID',
     placement: 'top',
   },
   render: (args) => ({
@@ -49,7 +49,7 @@ export const TopInteractive: Story = {
     await userEvent.hover(host);
     await expect(host.classList.contains('jp-tooltip--open')).toBe(true);
     await expect(host.querySelector('[role="tooltip"]')?.textContent).toContain(
-      'Copy game ID',
+      'Copy event ID',
     );
   },
 };

@@ -4,14 +4,14 @@
   (sidebarCollapsedChange)="sidebarCollapsed = $event"
   (mobileNavOpenChange)="mobileNavOpen = $event"
 >
-  <span jpAppShellBrand>Tampa Bay Rays</span>
+  <span jpAppShellBrand>Riverbend Science Museum</span>
   <nav jpAppShellSidebar aria-label="Primary">
     <jp-stack gap="2xs">
       <jp-app-shell-nav-item
         href="/product-tools"
         [active]="isActive('/product-tools')"
         (click)="onNavClick($event, '/product-tools')"
-        >Game day tools</jp-app-shell-nav-item
+        >Museum opening tools</jp-app-shell-nav-item
       >
       <jp-app-shell-nav-item
         href="/component-expansion"
@@ -159,7 +159,7 @@
           <rect x="3" y="14" width="7" height="7" />
           <rect x="14" y="14" width="7" height="7" />
         </svg>
-        Rays
+        Riverbend
       </jp-app-shell-nav-item>
 
       <jp-app-shell-nav-item

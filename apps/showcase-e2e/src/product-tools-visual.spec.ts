@@ -3,7 +3,7 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/product-tools');
   await expect(
-    page.getByRole('heading', { name: 'Game day tools', exact: true }),
+    page.getByRole('heading', { name: 'Museum opening tools', exact: true }),
   ).toBeVisible();
 });
 for (const accent of ['gold', 'neon', 'cobalt'])
@@ -57,10 +57,10 @@ test('product tools visual open overflow', async ({ page }) => {
   // opening the panel, rather than measuring fallback-font positions.
   await page.evaluate(() => document.fonts.ready);
   await page
-    .getByRole('button', { name: 'Show 3 more items: Other players' })
+    .getByRole('button', { name: 'Show 3 more items: Other educators' })
     .click();
   await expect(
-    page.getByRole('region', { name: 'Other players' }),
+    page.getByRole('region', { name: 'Other educators' }),
   ).toBeVisible();
   await expect(page).toHaveScreenshot('product-tools-overflow.png', {
     fullPage: true,

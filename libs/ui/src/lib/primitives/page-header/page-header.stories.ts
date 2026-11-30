@@ -20,15 +20,15 @@ const meta: Meta<JpPageHeader> = {
   ],
   parameters: { layout: 'padded' },
   args: {
-    title: 'Game 6 roster',
+    title: 'program schedule',
     headingLevel: 'h1',
-    description: 'Explore the Rays who won the 2026 American League pennant.',
+    description: 'Plan your visit to Riverbend Science Museum.',
   },
   render: (args) => ({
     props: { ...args, saved: false },
     template: `<jp-page-header [title]="title" [description]="description" [headingLevel]="headingLevel">
-      <span jpPageMeta role="status">{{ saved ? 'Roster saved in this preview.' : '2026 ALCS · Game 6' }}</span>
-      <jp-button jpPageActions [disabled]="saved" (click)="saved = true">{{ saved ? 'Roster saved' : 'Save roster' }}</jp-button>
+      <span jpPageMeta role="status">{{ saved ? 'Schedule saved in this preview.' : 'Discovery Day' }}</span>
+      <jp-button jpPageActions [disabled]="saved" (click)="saved = true">{{ saved ? 'Schedule saved' : 'Save schedule' }}</jp-button>
     </jp-page-header>`,
   }),
 };
@@ -38,19 +38,21 @@ export const Default: Story = {};
 export const Saved: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole('button', { name: 'Save roster' }));
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Save schedule' }),
+    );
     await expect(
-      canvas.getByRole('button', { name: 'Roster saved' }),
+      canvas.getByRole('button', { name: 'Schedule saved' }),
     ).toBeDisabled();
     await expect(canvas.getByRole('status')).toHaveTextContent(
-      'Roster saved in this preview.',
+      'Schedule saved in this preview.',
     );
   },
 };
 export const LongContent: Story = {
   args: {
-    title: 'The Game 6 players',
+    title: 'The Discovery Day educators',
     description:
-      'Explore the players who helped Tampa Bay win Game 6 at Tropicana Field on October 19, 2026.',
+      'Find program times and room details for Discovery Day on October 19, 2026.',
   },
 };

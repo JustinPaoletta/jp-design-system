@@ -20,7 +20,7 @@ const meta: Meta<JpDatePicker> = {
   }),
   parameters: { layout: 'padded' },
   args: {
-    label: 'Game date',
+    label: 'Visit date',
     hint: 'Enter YYYY-MM-DD or choose a date.',
     min: '2026-10-01',
     max: '2026-10-31',
@@ -37,7 +37,7 @@ type Story = StoryObj<JpDatePicker>;
 export const Default: Story = {
   play: async ({ canvasElement }) => {
     await expect(
-      within(canvasElement).getByLabelText('Game date'),
+      within(canvasElement).getByLabelText('Visit date'),
     ).toHaveAttribute('type', 'text');
   },
 };
@@ -47,7 +47,7 @@ export const Disabled: Story = {
     const c = within(canvasElement);
     await expect(c.getByRole('combobox')).toBeDisabled();
     await expect(
-      c.getByRole('button', { name: 'Choose Game date' }),
+      c.getByRole('button', { name: 'Choose Visit date' }),
     ).toBeDisabled();
   },
 };
@@ -57,7 +57,7 @@ export const Readonly: Story = {
     const c = within(canvasElement);
     await expect(c.getByRole('combobox')).toHaveAttribute('readonly');
     await expect(
-      c.getByRole('button', { name: 'Choose Game date' }),
+      c.getByRole('button', { name: 'Choose Visit date' }),
     ).toBeDisabled();
   },
 };
@@ -65,9 +65,9 @@ export const Invalid: Story = { args: { error: 'Choose a valid date.' } };
 export const OpenCalendar: Story = {
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
-    await userEvent.click(c.getByRole('button', { name: 'Choose Game date' }));
+    await userEvent.click(c.getByRole('button', { name: 'Choose Visit date' }));
     await expect(
-      c.getByRole('dialog', { name: 'Game date calendar' }),
+      c.getByRole('dialog', { name: 'Visit date calendar' }),
     ).toBeVisible();
     await expect(
       c.getByRole('button', { name: 'Monday, October 19, 2026' }),
@@ -77,7 +77,7 @@ export const OpenCalendar: Story = {
 export const KeyboardSelection: Story = {
   play: async ({ canvasElement }) => {
     const c = within(canvasElement),
-      field = c.getByRole('combobox', { name: 'Game date' });
+      field = c.getByRole('combobox', { name: 'Visit date' });
     await userEvent.click(field);
     await userEvent.keyboard('{ArrowDown}{ArrowLeft}{Enter}');
     await expect(field).toHaveValue('2026-10-18');
@@ -92,7 +92,7 @@ export const ConstrainedDates: Story = {
     min: '2026-10-01',
     max: '2026-10-31',
     step: 2,
-    hint: 'Choose an available game day in October.',
+    hint: 'Choose an available museum opening in October.',
   },
   render: (args) => ({
     props: { ...args, selectedDate: '2026-10-19' },
@@ -100,7 +100,7 @@ export const ConstrainedDates: Story = {
   }),
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
-    await userEvent.click(c.getByRole('button', { name: 'Choose Game date' }));
+    await userEvent.click(c.getByRole('button', { name: 'Choose Visit date' }));
     await expect(
       c.getByRole('button', { name: 'Tuesday, October 20, 2026' }),
     ).toHaveAttribute('aria-disabled', 'true');
@@ -115,7 +115,7 @@ export const NarrowCalendar: Story = {
   args: { locale: 'fr-FR', weekStartsOn: 1 },
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
-    await userEvent.click(c.getByRole('button', { name: 'Choose Game date' }));
+    await userEvent.click(c.getByRole('button', { name: 'Choose Visit date' }));
     await expect(c.getByRole('dialog')).toBeVisible();
     await expect(c.getByRole('grid')).toHaveAccessibleName('octobre 2026');
   },
@@ -123,23 +123,23 @@ export const NarrowCalendar: Story = {
 export const InsideDialog: Story = {
   render: (args) => ({
     props: { ...args, selectedDate: '2026-10-19', visible: true },
-    template: `<jp-dialog title="Save a Game 6 memory" [open]="visible" (openChange)="visible = $event"><div style="height: 7rem; padding: 4px; overflow: hidden;"><jp-date-picker label="Game date" [(ngModel)]="selectedDate" /></div></jp-dialog>`,
+    template: `<jp-dialog title="Save a Discovery Day memory" [open]="visible" (openChange)="visible = $event"><div style="height: 7rem; padding: 4px; overflow: hidden;"><jp-date-picker label="Visit date" [(ngModel)]="selectedDate" /></div></jp-dialog>`,
   }),
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
     await userEvent.click(
-      await c.findByRole('button', { name: 'Choose Game date' }),
+      await c.findByRole('button', { name: 'Choose Visit date' }),
     );
     await expect(
-      c.getByRole('dialog', { name: 'Game date calendar' }),
+      c.getByRole('dialog', { name: 'Visit date calendar' }),
     ).toBeVisible();
     await userEvent.keyboard('{Escape}');
     await expect(
-      c.getByRole('dialog', { name: 'Save a Game 6 memory' }),
+      c.getByRole('dialog', { name: 'Save a Discovery Day memory' }),
     ).toBeVisible();
     await expect(
-      c.getByRole('button', { name: 'Choose Game date' }),
+      c.getByRole('button', { name: 'Choose Visit date' }),
     ).toHaveFocus();
-    await userEvent.click(c.getByRole('button', { name: 'Choose Game date' }));
+    await userEvent.click(c.getByRole('button', { name: 'Choose Visit date' }));
   },
 };

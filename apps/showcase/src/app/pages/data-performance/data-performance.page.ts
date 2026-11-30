@@ -1,8 +1,8 @@
 import {
-  GAME_SIX_INNINGS,
-  GAME_SIX_SCORE_SERIES,
-  GAME_SIX_ROSTER,
-} from '@jp-design-system/ui/primitives/game-six.example';
+  MUSEUM_HOURS,
+  MUSEUM_VISIT_SERIES,
+  MUSEUM_COLLECTION,
+} from '@jp-design-system/ui/primitives/science-museum.example';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -25,8 +25,6 @@ import {
   type JpTableSort,
 } from '@jp-design-system/ui';
 
-const WORLD_SERIES_ROSTER = GAME_SIX_ROSTER;
-
 @Component({
   selector: 'app-data-performance-page',
   imports: [
@@ -47,11 +45,11 @@ const WORLD_SERIES_ROSTER = GAME_SIX_ROSTER;
 })
 export class DataPerformancePage {
   readonly type = signal<'bar' | 'line'>('bar');
-  readonly labels = GAME_SIX_INNINGS;
-  readonly series: JpChartSeries[] = GAME_SIX_SCORE_SERIES;
+  readonly labels = MUSEUM_HOURS;
+  readonly series: JpChartSeries[] = MUSEUM_VISIT_SERIES;
   readonly columns: JpSortableTableColumn[] = [
-    { key: 'name', header: 'Player', sortable: true, width: 260 },
-    { key: 'region', header: 'Position', width: 180 },
+    { key: 'name', header: 'Object', sortable: true, width: 260 },
+    { key: 'region', header: 'Gallery', width: 180 },
     {
       key: 'requests',
       header: 'Row',
@@ -61,11 +59,11 @@ export class DataPerformancePage {
     },
   ];
   readonly inventory = Array.from({ length: 10000 }, (_, i) => {
-    const player = WORLD_SERIES_ROSTER[i % WORLD_SERIES_ROSTER.length];
+    const item = MUSEUM_COLLECTION[i % MUSEUM_COLLECTION.length];
     return {
       id: 'service-' + (i + 1),
-      name: player.name + ' ' + String(i + 1).padStart(5, '0'),
-      region: player.position,
+      name: item.name + ' ' + String(i + 1).padStart(5, '0'),
+      region: item.room,
       requests: i + 1,
     };
   });

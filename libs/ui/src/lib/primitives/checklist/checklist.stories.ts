@@ -6,21 +6,21 @@ const meta: Meta<JpChecklist> = {
   component: JpChecklist,
   parameters: { layout: 'padded' },
   args: {
-    label: 'Game 6 checklist',
+    label: 'Opening checklist',
     items: [
       {
         id: 'quality',
-        label: 'Game 6 collection',
+        label: 'Museum collection',
         children: [
-          { id: 'test', label: 'Read the box score' },
+          { id: 'test', label: 'Read the program schedule' },
           { id: 'a11y', label: 'Add photo credits' },
           { id: 'blocked', label: 'Publish collection', disabled: true },
         ],
       },
       {
         id: 'publish',
-        label: 'Save the game recap',
-        description: 'After you review the box score',
+        label: 'Save your visit notes',
+        description: 'After you review the program schedule',
       },
     ],
   },
@@ -34,17 +34,17 @@ export const NestedCompletion: Story = {
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
     await userEvent.click(
-      c.getByRole('checkbox', { name: 'Game 6 collection' }),
+      c.getByRole('checkbox', { name: 'Museum collection' }),
     );
     await expect(
-      c.getByRole('checkbox', { name: 'Read the box score' }),
+      c.getByRole('checkbox', { name: 'Read the program schedule' }),
     ).toBeChecked();
     await expect(
       c.getByRole('checkbox', { name: 'Publish collection' }),
     ).not.toBeChecked();
     await expect(c.getByRole('status')).toHaveTextContent('2 of 4 completed');
     await userEvent.click(
-      c.getByRole('checkbox', { name: 'Read the box score' }),
+      c.getByRole('checkbox', { name: 'Read the program schedule' }),
     );
     await expect(c.getByRole('status')).toHaveTextContent('1 of 4 completed');
   },

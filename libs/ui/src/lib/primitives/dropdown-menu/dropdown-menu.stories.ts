@@ -23,10 +23,10 @@ import {
   template: `
     <jp-dropdown-menu [open]="open" (openChange)="open = $event">
       <jp-button jpDropdownTrigger type="button" variant="secondary">
-        Player actions <jp-icon name="chevron-down" size="sm" />
+        Educator actions <jp-icon name="chevron-down" size="sm" />
       </jp-button>
       <button type="button" jpDropdownMenuItem (itemSelect)="open = false">
-        Edit player
+        Edit educator
       </button>
       <div role="separator"></div>
       <button
@@ -114,11 +114,11 @@ export const WithDisabledItem: Story = {
     template: `
       <jp-dropdown-menu [open]="true">
         <jp-button jpDropdownTrigger type="button" variant="secondary">
-          Player actions
+          Educator actions
         </jp-button>
-        <button type="button" jpDropdownMenuItem>Edit player</button>
+        <button type="button" jpDropdownMenuItem>Edit educator</button>
         <button type="button" jpDropdownMenuItem disabled>Remove from collection</button>
-        <button type="button" jpDropdownMenuItem>Duplicate player</button>
+        <button type="button" jpDropdownMenuItem>Duplicate educator</button>
       </jp-dropdown-menu>
     `,
   }),

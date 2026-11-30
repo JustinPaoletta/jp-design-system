@@ -55,10 +55,10 @@ export class OverlaysPage {
 
   showToast(tone: 'neutral' | 'success' | 'warning' | 'error' | 'info'): void {
     const messages = {
-      neutral: 'Roster update queued',
-      success: 'Game notes saved',
-      warning: 'Roster nearly full',
-      error: 'Lineup unavailable',
+      neutral: 'Schedule update queued',
+      success: 'Visit notes saved',
+      warning: 'Schedule nearly full',
+      error: 'Schedule unavailable',
       info: 'New version available',
     } as const;
     this.toasts.show({ message: messages[tone], tone });
@@ -66,12 +66,12 @@ export class OverlaysPage {
 
   confirmDelete(): void {
     this.dialogOpen = false;
-    this.lastAction = 'Player removed';
-    this.toasts.show({ message: 'Player removed', tone: 'success' });
+    this.lastAction = 'Educator removed';
+    this.toasts.show({ message: 'Educator removed', tone: 'success' });
   }
 
   onMenuEdit(): void {
-    this.lastAction = 'Edit player';
+    this.lastAction = 'Edit educator';
   }
 
   onMenuDelete(): void {

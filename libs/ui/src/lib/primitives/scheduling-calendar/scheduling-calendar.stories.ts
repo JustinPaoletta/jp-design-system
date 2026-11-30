@@ -6,7 +6,7 @@ const meta: Meta<JpSchedulingCalendar> = {
   component: JpSchedulingCalendar,
   parameters: { layout: 'padded' },
   args: {
-    label: 'Game 6 archive reminders',
+    label: 'Discovery Day reminders',
     date: '2026-10-19',
     today: '2026-10-19',
     view: 'week',
@@ -18,19 +18,19 @@ const meta: Meta<JpSchedulingCalendar> = {
     events: [
       {
         id: 'planning',
-        title: 'Review Game 6 notes',
+        title: 'Review visit notes',
         start: '2026-10-19T09:00:00Z',
         end: '2026-10-19T10:30:00Z',
       },
       {
         id: 'review',
-        title: 'Organize Game 6 photos',
+        title: 'Organize exhibit illustrations',
         start: '2026-10-19T09:30:00Z',
         end: '2026-10-19T11:00:00Z',
       },
       {
         id: 'release',
-        title: 'Game 6 archive project',
+        title: 'Discovery Day project',
         start: '2026-10-20',
         end: '2026-10-22',
         allDay: true,
@@ -90,11 +90,11 @@ export const Navigation: Story = {
     const c = within(canvasElement);
     await userEvent.click(c.getByRole('button', { name: 'Next' }));
     await expect(
-      c.queryByRole('button', { name: /Review Game 6 notes,/ }),
+      c.queryByRole('button', { name: /Review visit notes,/ }),
     ).not.toBeInTheDocument();
     await userEvent.click(c.getByRole('button', { name: 'Today' }));
     await expect(
-      c.getByRole('button', { name: /Review Game 6 notes,/ }),
+      c.getByRole('button', { name: /Review visit notes,/ }),
     ).toBeVisible();
     await userEvent.click(c.getByRole('button', { name: 'Day' }));
     await expect(c.getByRole('button', { name: 'Day' })).toHaveAttribute(
@@ -115,8 +115,8 @@ export const BusyAllDay: Story = {
     view: 'day',
     events: [
       ...Array.from({ length: 11 }, (_, index) => ({
-        id: 'squad-' + index,
-        title: 'Rays layout ' + (index + 1),
+        id: 'slot-' + index,
+        title: 'Program slot ' + (index + 1),
         start: '2026-10-19',
         end: '2026-10-20',
         allDay: true,
@@ -124,7 +124,7 @@ export const BusyAllDay: Story = {
       {
         id: 'practice',
         title:
-          'Freddy Peralta, Yandy Díaz and Junior Caminero helped Tampa Bay clinch the 2026 American League pennant',
+          'Maya Chen, Samira Reed, and Eli Torres are leading a museum orientation for new volunteers',
         start: '2026-10-19T09:00:00Z',
         end: '2026-10-19T09:45:00Z',
       },
@@ -134,14 +134,14 @@ export const BusyAllDay: Story = {
     const canvas = within(canvasElement);
     const allDay = canvasElement.querySelector('.day .all-day') as HTMLElement;
     const frame = canvasElement.querySelector('.days') as HTMLElement;
-    const timed = canvas.getByRole('button', { name: /Freddy Peralta.*,/ });
+    const timed = canvas.getByRole('button', { name: /Maya Chen.*,/ });
     const slot = timed.closest('.timed li');
     if (!slot)
       throw new globalThis.Error('The timed appointment must have a slot.');
     const schedule = getComputedStyle(slot).position === 'absolute';
     if (schedule)
       await expect(allDay.clientHeight).toBeLessThan(frame.clientHeight / 2);
-    const last = canvas.getByRole('button', { name: /Rays layout 11,/ });
+    const last = canvas.getByRole('button', { name: /Program slot 11,/ });
     last.focus();
     if (schedule)
       await waitFor(() => expect(allDay.scrollTop).toBeGreaterThan(0));
@@ -184,7 +184,7 @@ export const CrowdedWeek: Story = {
       ...(meta.args?.events ?? []),
       {
         id: 'pitching',
-        title: 'Freddy Peralta started Game 6',
+        title: 'Maya Chen leads the Saturn show',
         start: '2026-10-19T10:00:00Z',
         end: '2026-10-19T10:45:00Z',
       },
@@ -202,7 +202,7 @@ export const CrowdedWeek: Story = {
     ) as HTMLElement;
     const frame = canvasElement.querySelector('.days') as HTMLElement;
     const appointment = canvas.getByRole('button', {
-      name: /Review Game 6 notes,/,
+      name: /Review visit notes,/,
     });
     const title = appointment.querySelector('strong') as HTMLElement;
     const time = appointment.querySelector('span') as HTMLElement;
@@ -227,7 +227,7 @@ export const CrowdedWeek: Story = {
     await expect(appointment).not.toHaveAttribute('title');
     appointment.focus();
     await expect(await canvas.findByRole('tooltip')).toHaveTextContent(
-      /Review Game 6 notes.*9:00.*10:30/,
+      /Review visit notes.*9:00.*10:30/,
     );
     await userEvent.keyboard('{Escape}');
     await waitFor(() =>

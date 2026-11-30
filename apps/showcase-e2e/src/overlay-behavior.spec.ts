@@ -5,7 +5,7 @@ test.describe('native overlay behavior', () => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/overlays');
     await expect(
-      page.getByRole('heading', { name: 'Club alerts' }),
+      page.getByRole('heading', { name: 'Museum alerts' }),
     ).toBeVisible();
   });
 
@@ -158,7 +158,7 @@ test.describe('native overlay behavior', () => {
       element.setAttribute('aria-describedby', 'existing-description'),
     );
     await trigger.hover();
-    const tooltip = page.getByRole('tooltip', { name: 'Copy game ID' });
+    const tooltip = page.getByRole('tooltip', { name: 'Copy event ID' });
     await expect(tooltip).toBeVisible();
     expect(
       await tooltip.evaluate((element) => element.matches(':popover-open')),

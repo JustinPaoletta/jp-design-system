@@ -1,5 +1,5 @@
 import { Meta, Story } from '@storybook/addon-docs/blocks';
-import * as Lineup from './refresh-lineup.stories';
+import * as Schedule from './refresh-program-schedule.stories';
 
 <Meta title="Guide/Data and navigation" />
 
@@ -21,8 +21,8 @@ Choose a layout for the user's data, then add the controls that move between rec
 
 ```html
 <jp-table
-  id="batting-results"
-  caption="Game 6 batting results"
+  id="program-bookings"
+  caption="Discovery Day bookings"
   [columns]="columns"
   [rows]="rows()"
   [sort]="sort()"
@@ -46,15 +46,15 @@ Use a command palette for cross-screen commands. Give common actions a visible c
 
 ## Try the refresh flow
 
-Select **Bench** to see the empty state. Select **All players** to see the rows again.
-Select **Refresh lineup**. The first request fails on purpose and the table keeps its rows.
-Select **Retry refresh** to update the lineup.
+Select **Light Lab** to see the empty state. Select **All rooms** to see the rows again.
+Select **Refresh programs**. The first request fails on purpose and the table keeps its rows.
+Select **Retry refresh** to update the schedule.
 
-<Story of={Lineup.Default} meta={Lineup} inline={false} height="530px" />
+<Story of={Schedule.Default} meta={Schedule} inline={false} height="530px" />
 
-- [Open the refresh flow in Canvas](?path=/story/compositions-refresh-lineup--default)
+- [Open the refresh flow in Canvas](?path=/story/compositions-refresh-program-schedule--default)
 - [App shell dashboard](?path=/story/compositions-app-shell-dashboard--dashboard)
 - [Table controls](?path=/story/primitives-data-display-table--advanced-controls)
 - [Data display composition](?path=/story/compositions-data-display--default)
-- [Chart data and plot](?path=/story/primitives-data-display-scatter-chart--batted-balls)
+- [Chart data and plot](?path=/story/primitives-data-display-scatter-chart--stream-table)
 - [Table and chart contracts](https://github.com/JustinPaoletta/jp-design-system/blob/main/docs/DATA_PERFORMANCE_COMPONENTS.md)

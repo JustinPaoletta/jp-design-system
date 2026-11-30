@@ -74,9 +74,9 @@ const meta: Meta<JpInline> = {
           </div>
           <div class="jp-inline-story__viewport">
             <jp-inline [as]="asTag" [gap]="gap" [align]="align" [justify]="justify" [wrap]="wrap">
-              <span class="jp-inline-story__item">Freddy Peralta</span>
-              <span class="jp-inline-story__item">Yandy Díaz</span>
-              <span class="jp-inline-story__item">Taylor Walls</span>
+              <span class="jp-inline-story__item">Maya Chen</span>
+              <span class="jp-inline-story__item">Samira Reed</span>
+              <span class="jp-inline-story__item">Nora Patel</span>
             </jp-inline>
           </div>
         </div>
@@ -191,9 +191,9 @@ export const WrapStress: Story = {
           </div>
           <div class="jp-inline-story__viewport">
             <jp-inline [as]="asTag" [gap]="gap" [align]="align" [justify]="justify" [wrap]="wrap">
-              <span class="jp-inline-story__item">Freddy Peralta</span>
-              <span class="jp-inline-story__item">Yandy Díaz</span>
-              <span class="jp-inline-story__item">Taylor Walls</span>
+              <span class="jp-inline-story__item">Maya Chen</span>
+              <span class="jp-inline-story__item">Samira Reed</span>
+              <span class="jp-inline-story__item">Nora Patel</span>
               <span class="jp-inline-story__item">Delta</span>
               <span class="jp-inline-story__item">Epsilon</span>
               <span class="jp-inline-story__item">Zeta</span>
@@ -291,11 +291,11 @@ export const NoWrap: Story = {
             aria-label="Horizontally scrollable inline demo"
           >
             <jp-inline [as]="asTag" [gap]="gap" [align]="align" [justify]="justify" [wrap]="wrap">
-              <span class="jp-inline-story__item">Freddy Peralta</span>
-              <span class="jp-inline-story__item">Yandy Díaz</span>
-              <span class="jp-inline-story__item">Taylor Walls</span>
-              <span class="jp-inline-story__item">Junior Caminero</span>
-              <span class="jp-inline-story__item">Bryan Baker</span>
+              <span class="jp-inline-story__item">Maya Chen</span>
+              <span class="jp-inline-story__item">Samira Reed</span>
+              <span class="jp-inline-story__item">Nora Patel</span>
+              <span class="jp-inline-story__item">Eli Torres</span>
+              <span class="jp-inline-story__item">Theo Price</span>
             </jp-inline>
           </div>
         </div>

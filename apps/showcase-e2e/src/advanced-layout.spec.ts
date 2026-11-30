@@ -10,7 +10,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/advanced-layout');
   await expect(
     page.getByRole('heading', {
-      name: 'Club roster workspace',
+      name: 'Program operations',
       exact: true,
     }),
   ).toBeVisible();
@@ -24,7 +24,7 @@ test('advanced layout: table visibility and exact widths persist, normalize, and
     page.getByRole('columnheader', { name: 'Manager', exact: true }),
   ).toHaveCount(0);
   const width = page.getByRole('spinbutton', {
-    name: 'Width in pixels: Player',
+    name: 'Width in pixels: Educator',
   });
   await width.fill('330');
   await width.press('Tab');
@@ -40,10 +40,10 @@ test('advanced layout: table visibility and exact widths persist, normalize, and
   await expect(
     page.getByRole('checkbox', { name: 'Manager', exact: true }),
   ).not.toBeChecked();
-  await page.getByRole('checkbox', { name: 'Position', exact: true }).uncheck();
+  await page.getByRole('checkbox', { name: 'Role', exact: true }).uncheck();
   await page.getByRole('checkbox', { name: 'Status', exact: true }).uncheck();
   await expect(
-    page.getByRole('checkbox', { name: 'Player', exact: true }),
+    page.getByRole('checkbox', { name: 'Educator', exact: true }),
   ).toBeDisabled();
   await page.getByRole('button', { name: 'Reset preferences' }).click();
   await expect(width).toHaveValue('220');
@@ -60,7 +60,7 @@ test('advanced layout: table visibility and exact widths persist, normalize, and
   await page.getByText('Columns', { exact: true }).click();
   await expect(width).toHaveValue('480');
   await expect(
-    page.getByRole('columnheader', { name: 'Player', exact: true }),
+    page.getByRole('columnheader', { name: 'Educator', exact: true }),
   ).toBeVisible();
 });
 test('advanced layout: row details and selection stay independent', async ({
@@ -72,23 +72,23 @@ test('advanced layout: row details and selection stay independent', async ({
   await expand.click();
   await expect(expand).toHaveAttribute('aria-expanded', 'true');
   const row = page.locator('.jp-table__detail-row');
-  await expect(row).toContainText('plays pitcher. Manager: Kevin Cash.');
-  await row.getByRole('button', { name: 'Review game' }).click();
-  await expect(page.getByRole('status')).toContainText(
-    'Reviewed Freddy Peralta',
+  await expect(row).toContainText(
+    'Planetarium educator. Manager: Devon Brooks.',
   );
+  await row.getByRole('button', { name: 'Review program' }).click();
+  await expect(page.getByRole('status')).toContainText('Reviewed Maya Chen');
   await page
-    .getByRole('checkbox', { name: 'Select Freddy Peralta', exact: true })
+    .getByRole('checkbox', { name: 'Select Maya Chen', exact: true })
     .check();
   await expect(
-    page.getByRole('checkbox', { name: 'Select Freddy Peralta', exact: true }),
+    page.getByRole('checkbox', { name: 'Select Maya Chen', exact: true }),
   ).toBeChecked();
   await page
-    .getByRole('button', { name: 'Hide details: Freddy Peralta', exact: true })
+    .getByRole('button', { name: 'Hide details: Maya Chen', exact: true })
     .click();
   await expect(row).toHaveCount(0);
   await expect(
-    page.getByRole('checkbox', { name: 'Select Freddy Peralta', exact: true }),
+    page.getByRole('checkbox', { name: 'Select Maya Chen', exact: true }),
   ).toBeChecked();
 });
 for (const dir of ['ltr', 'rtl'])
@@ -96,9 +96,12 @@ for (const dir of ['ltr', 'rtl'])
     'advanced layout: pointer resizing and sticky regions ' + dir,
     async ({ page }) => {
       await page.evaluate((dir) => (document.documentElement.dir = dir), dir);
-      const frame = page.getByRole('region', { name: 'Players', exact: true });
+      const frame = page.getByRole('region', {
+        name: 'Educators',
+        exact: true,
+      });
       const header = page.getByRole('columnheader', {
-        name: 'Player',
+        name: 'Educator',
         exact: true,
       });
       const cell = page
@@ -130,7 +133,7 @@ for (const dir of ['ltr', 'rtl'])
       await page.mouse.up();
       await page.getByText('Columns', { exact: true }).click();
       await expect(
-        page.getByRole('spinbutton', { name: 'Width in pixels: Player' }),
+        page.getByRole('spinbutton', { name: 'Width in pixels: Educator' }),
       ).toHaveValue('280');
     },
   );
@@ -140,7 +143,7 @@ for (const dir of ['ltr', 'rtl'])
     async ({ page }) => {
       await page.evaluate((dir) => (document.documentElement.dir = dir), dir);
       const separator = page.getByRole('separator', {
-        name: 'Tropicana Field',
+        name: 'Riverbend Science Museum',
       });
       await separator.focus();
       await separator.press(dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight');
@@ -150,7 +153,10 @@ for (const dir of ['ltr', 'rtl'])
       await separator.press('Enter');
       await expect(separator).toHaveAttribute('aria-valuenow', '0');
       await expect(
-        page.getByRole('heading', { name: 'Tropicana Field', exact: true }),
+        page.getByRole('heading', {
+          name: 'Riverbend Science Museum',
+          exact: true,
+        }),
       ).toHaveCount(0);
       await separator.press('Enter');
       await expect(separator).toHaveAttribute('aria-valuenow', '70');
@@ -179,16 +185,21 @@ for (const dir of ['ltr', 'rtl'])
 test('advanced layout: mobile stacking restores both panes and focuses hidden separator safely', async ({
   page,
 }) => {
-  const separator = page.getByRole('separator', { name: 'Tropicana Field' });
+  const separator = page.getByRole('separator', {
+    name: 'Riverbend Science Museum',
+  });
   await separator.focus();
   await separator.press('Enter');
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(separator).toHaveCount(0);
   await expect(
-    page.getByRole('heading', { name: 'Tropicana Field', exact: true }),
+    page.getByRole('heading', {
+      name: 'Riverbend Science Museum',
+      exact: true,
+    }),
   ).toBeVisible();
   await expect(
-    page.getByRole('heading', { name: '2026 Rays roster', exact: true }),
+    page.getByRole('heading', { name: 'Museum collection', exact: true }),
   ).toBeVisible();
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - window.innerWidth,
@@ -197,7 +208,7 @@ test('advanced layout: mobile stacking restores both panes and focuses hidden se
   await expect(page.locator('#service-workspace-primary')).toBeFocused();
   for (const dir of ['ltr', 'rtl']) {
     await page.evaluate((dir) => (document.documentElement.dir = dir), dir);
-    const frame = page.getByRole('region', { name: 'Players', exact: true });
+    const frame = page.getByRole('region', { name: 'Educators', exact: true });
     await frame.evaluate((el) => {
       el.scrollTop = 0;
       el.scrollLeft = 0;
@@ -219,7 +230,7 @@ test('advanced layout: meaningful image fallback and source recovery', async ({
 }) => {
   await expect(
     page.getByRole('img', {
-      name: 'Cartoon illustration of Rays teammates celebrating the Game 6 win beneath the Tropicana Field dome.',
+      name: 'An illustration of Saturn and its rings projected above a seated planetarium audience.',
     }),
   ).toBeVisible();
   await expect(page.locator('jp-media [aria-busy]')).toHaveAttribute(
@@ -229,7 +240,7 @@ test('advanced layout: meaningful image fallback and source recovery', async ({
   await page.getByRole('button', { name: 'Show image error' }).click();
   await expect(
     page.getByRole('img', {
-      name: 'Cartoon illustration of Rays teammates celebrating the Game 6 win beneath the Tropicana Field dome.',
+      name: 'An illustration of Saturn and its rings projected above a seated planetarium audience.',
     }),
   ).toHaveText('Image unavailable');
   await page.getByRole('button', { name: 'Restore image' }).click();
@@ -254,7 +265,7 @@ for (const accent of ['neon', 'cobalt'])
         await page.getByText('Columns', { exact: true }).click();
         await page
           .getByRole('button', {
-            name: 'Show details: Freddy Peralta',
+            name: 'Show details: Maya Chen',
             exact: true,
           })
           .click();

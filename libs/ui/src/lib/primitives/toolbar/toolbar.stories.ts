@@ -7,12 +7,12 @@ const meta: Meta<JpToolbar> = {
   title: 'Primitives/Controls/Toolbar',
   component: JpToolbar,
   args: {
-    label: 'Lineup actions',
+    label: 'Schedule actions',
     actions: [
-      { id: 'add', label: 'Add player', icon: 'plus' },
-      { id: 'publish', label: 'Publish lineup', disabled: true },
-      { id: 'pin', label: 'Pin lineup', pressed: false },
-      { id: 'copy', label: 'Copy lineup', icon: 'copy' },
+      { id: 'add', label: 'Add staff', icon: 'plus' },
+      { id: 'publish', label: 'Publish', disabled: true },
+      { id: 'pin', label: 'Pin schedule', pressed: false },
+      { id: 'copy', label: 'Copy schedule', icon: 'copy' },
     ],
   },
   parameters: { layout: 'padded' },
@@ -24,7 +24,7 @@ const meta: Meta<JpToolbar> = {
         ...args,
         actions,
         moreLabel: args.moreLabel ?? 'More actions',
-        width: parameters['toolbarWidth'] ?? '32rem',
+        width: parameters['toolbarWidth'] ?? '36rem',
         direction: parameters['direction'] ?? 'ltr',
         status,
         select: (id: string) => {
@@ -36,9 +36,9 @@ const meta: Meta<JpToolbar> = {
                 item.id === id ? { ...item, pressed } : item,
               ),
             );
-            status.set(pressed ? 'Lineup pinned.' : 'Lineup unpinned.');
+            status.set(pressed ? 'Schedule pinned.' : 'Schedule unpinned.');
           } else {
-            status.set(id === 'add' ? 'Player added.' : 'Lineup copied.');
+            status.set(id === 'add' ? 'Educator added.' : 'Schedule copied.');
           }
         },
       },
@@ -56,10 +56,10 @@ type Story = StoryObj<JpToolbar>;
 export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const add = await canvas.findByRole('button', { name: 'Add player' });
+    const add = await canvas.findByRole('button', { name: 'Add staff' });
     add.focus();
     await userEvent.keyboard('{ArrowRight}');
-    const pin = canvas.getByRole('button', { name: 'Pin lineup' });
+    const pin = canvas.getByRole('button', { name: 'Pin schedule' });
     await expect(pin).toHaveFocus();
     await userEvent.keyboard('{Enter}');
     await waitFor(() => expect(pin).toHaveAttribute('aria-pressed', 'true'));
@@ -73,7 +73,7 @@ export const Overflow: Story = {
     const trigger = await canvas.findByRole('button', { name: 'More actions' });
     trigger.focus();
     await userEvent.keyboard('{Enter}');
-    const copy = await canvas.findByRole('menuitem', { name: 'Copy lineup' });
+    const copy = await canvas.findByRole('menuitem', { name: 'Copy schedule' });
     await userEvent.keyboard('{End}');
     await expect(copy).toHaveFocus();
     await userEvent.keyboard('{Escape}');
@@ -86,15 +86,15 @@ export const RightToLeft: Story = {
   parameters: { direction: 'rtl' },
   args: {
     actions: [
-      { id: 'add', label: 'Add player', icon: 'plus' },
-      { id: 'pin', label: 'Pin lineup', pressed: false },
+      { id: 'add', label: 'Add staff', icon: 'plus' },
+      { id: 'pin', label: 'Pin schedule', pressed: false },
       { id: 'copy', label: 'Copy', icon: 'copy' },
     ],
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const add = await canvas.findByRole('button', { name: 'Add player' });
-    const pin = await canvas.findByRole('button', { name: 'Pin lineup' });
+    const add = await canvas.findByRole('button', { name: 'Add staff' });
+    const pin = await canvas.findByRole('button', { name: 'Pin schedule' });
     add.focus();
     await userEvent.keyboard('{ArrowLeft}');
     await expect(pin).toHaveFocus();

@@ -31,7 +31,7 @@ type ChipStoryArgs = {
   `,
 })
 class ChipStoryHost {
-  readonly labels = signal(['Starter', 'Bench', 'Bullpen']);
+  readonly labels = signal(['Scheduled', 'Bench', 'Light Lab']);
 
   remove(label: string): void {
     this.labels.update((current) => current.filter((item) => item !== label));
@@ -62,7 +62,7 @@ const meta: Meta<ChipStoryArgs> = {
     },
   },
   args: {
-    label: 'Starter',
+    label: 'Scheduled',
     size: 'md',
     disabled: false,
   },
@@ -80,7 +80,7 @@ type Story = StoryObj<ChipStoryArgs>;
 export const Default: Story = {
   play: async ({ canvasElement }) => {
     const button = canvasElement.querySelector('button');
-    await expect(button?.getAttribute('aria-label')).toBe('Remove Starter');
+    await expect(button?.getAttribute('aria-label')).toBe('Remove Scheduled');
     await expect(button?.getAttribute('type')).toBe('button');
   },
 };
@@ -97,17 +97,17 @@ export const Small: Story = {
 };
 
 export const Disabled: Story = {
-  args: { disabled: true, label: 'Bullpen' },
+  args: { disabled: true, label: 'Light Lab' },
   play: async ({ canvasElement }) => {
     const button = canvasElement.querySelector('button');
     await expect(button?.disabled).toBe(true);
-    await expect(button?.getAttribute('aria-label')).toBe('Remove Bullpen');
+    await expect(button?.getAttribute('aria-label')).toBe('Remove Light Lab');
   },
 };
 
 export const LongLabel: Story = {
   args: {
-    label: 'Freddy Peralta started Game 6 for the Tampa Bay Rays',
+    label: 'Maya Chen leads the Saturn show for the Riverbend Science Museum',
   },
 };
 

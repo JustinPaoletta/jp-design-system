@@ -90,7 +90,7 @@ import { JpTooltip } from './tooltip/tooltip';
       (sidebarCollapsedChange)="sidebarCollapsed = $event"
       (mobileNavOpenChange)="mobileNavOpen = $event"
     >
-      <span jpAppShellBrand>Tampa Bay Rays</span>
+      <span jpAppShellBrand>Riverbend Science Museum</span>
       <nav jpAppShellSidebar>
         <jp-app-shell-nav-item
           href="#"
@@ -119,17 +119,18 @@ import { JpTooltip } from './tooltip/tooltip';
         <div class="example-page">
           <div class="example-page__cards">
             <header class="example-page__header">
-              <jp-heading as="h1">Club alerts</jp-heading>
-              <p>Review Game 6 updates and player actions.</p>
+              <jp-heading as="h1">Museum alerts</jp-heading>
+              <p>Review Discovery Day updates and educator actions.</p>
             </header>
 
-            <jp-card title="2026 ALCS Game 6">
+            <jp-card title="Discovery Day">
               <p>
-                Rays 7, Guardians 3. Review the final lineup and Game 6 updates.
+                Discovery Day · October 19, 2026. Review the final schedule and
+                Discovery Day updates.
               </p>
               <jp-inline jpCardActions gap="sm" wrap="true">
-                <jp-tooltip content="Copy game ID" placement="top">
-                  <jp-copy-button text="849815" label="Copy ID" />
+                <jp-tooltip content="Copy event ID" placement="top">
+                  <jp-copy-button text="RD-1019" label="Copy ID" />
                 </jp-tooltip>
                 <jp-button
                   type="button"
@@ -154,8 +155,7 @@ import { JpTooltip } from './tooltip/tooltip';
                   >
                   <div jpPopoverContent>
                     <p>
-                      The ALCS roster includes 12 pitchers and 14 position
-                      players.
+                      Discovery Day includes nine programs across three rooms.
                     </p>
                   </div>
                 </jp-popover>
@@ -194,7 +194,8 @@ import { JpTooltip } from './tooltip/tooltip';
       (openChange)="dialogOpen = $event"
     >
       <p>
-        This removes the selected player from the roster. This cannot be undone.
+        This removes the selected educator from the schedule. This cannot be
+        undone.
       </p>
       <div jpDialogActions>
         <jp-button
@@ -225,7 +226,7 @@ class FeedbackOverlaysCompositionHost {
   menuOpen = false;
 
   showToast(): void {
-    this.toasts.show({ message: 'Game notes saved', tone: 'success' });
+    this.toasts.show({ message: 'Visit notes saved', tone: 'success' });
   }
 }
 
@@ -248,7 +249,7 @@ type Story = StoryObj;
 export const Default: Story = {
   play: async ({ canvasElement }) => {
     await expect(canvasElement.querySelector('h1')?.textContent).toContain(
-      'Club alerts',
+      'Museum alerts',
     );
     const deleteButton = Array.from(
       canvasElement.querySelectorAll('button'),

@@ -15,19 +15,21 @@ const meta: Meta<JpPasswordField> = {
   ],
   component: JpPasswordField,
   parameters: { layout: 'padded' },
-  args: { label: 'Club password', autocomplete: 'current-password' },
+  args: { label: 'Museum account password', autocomplete: 'current-password' },
 };
 export default meta;
 type Story = StoryObj<JpPasswordField>;
 export const Default: Story = {};
 export const Disabled: Story = { args: { disabled: true } };
 export const Invalid: Story = {
-  args: { error: 'Use at least 12 characters for the club password.' },
+  args: {
+    error: 'Use at least 12 characters for your museum account password.',
+  },
 };
 
 export const Populated: Story = {
   render: (args) => ({
     props: args,
-    template: `<jp-password-field [label]="label" [ngModel]="'RaysClub2026'" />`,
+    template: `<jp-password-field [label]="label" [ngModel]="'RaysMuseum2026'" />`,
   }),
 };

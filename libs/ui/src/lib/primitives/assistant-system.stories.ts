@@ -1,4 +1,4 @@
-import { gameSixAnswer } from './game-six.example';
+import { museumAnswer } from './science-museum.example';
 import type { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
 import { expect, userEvent } from 'storybook/test';
@@ -70,7 +70,7 @@ import { JpCard } from './card/card';
       (sidebarCollapsedChange)="sidebarCollapsed = $event"
       (mobileNavOpenChange)="mobileNavOpen = $event"
     >
-      <span jpAppShellBrand>Tampa Bay Rays</span>
+      <span jpAppShellBrand>Riverbend Science Museum</span>
       <nav jpAppShellSidebar>
         <jp-app-shell-nav-item
           href="#"
@@ -99,15 +99,12 @@ import { JpCard } from './card/card';
         <div class="example-page">
           <div class="example-page__cards">
             <header class="example-page__header">
-              <jp-heading as="h1">Game 6 companion</jp-heading>
-              <p>Ask about the Rays game or roster.</p>
+              <jp-heading as="h1">Discovery Day companion</jp-heading>
+              <p>Ask about the museum and its programs.</p>
             </header>
 
-            <jp-card title="Explore Game 6">
-              <p>
-                Explore the final score, starting lineup and plays that won the
-                pennant.
-              </p>
+            <jp-card title="Explore Discovery Day">
+              <p>Check program times or plan an accessible visit.</p>
               <jp-inline jpCardActions gap="sm" wrap="true">
                 <jp-button
                   type="button"
@@ -115,7 +112,7 @@ import { JpCard } from './card/card';
                   jpAssistantTrigger
                   [jpAssistantContext]="deploymentContext"
                 >
-                  Ask about the game
+                  Ask about your visit
                 </jp-button>
                 <jp-button
                   type="button"
@@ -124,7 +121,7 @@ import { JpCard } from './card/card';
                   [jpAssistantContext]="filterContext"
                   [jpAssistantClearMessages]="true"
                 >
-                  Ask about the roster
+                  Ask about your visit
                 </jp-button>
               </jp-inline>
             </jp-card>
@@ -134,9 +131,9 @@ import { JpCard } from './card/card';
     </jp-app-shell>
 
     <jp-assistant-panel
-      title="Game 6 companion"
-      emptyTitle="Ask about the lineup"
-      emptyDescription="Ask about players, the final score or the ALCS."
+      title="Discovery Day companion"
+      emptyTitle="Ask about your visit"
+      emptyDescription="Ask about museum hours, program times, or accessibility."
       (messageSubmit)="onSubmit($event)"
     />
   `,
@@ -148,22 +145,22 @@ class AssistantCompositionHost {
   mobileNavOpen = false;
 
   readonly deploymentContext = {
-    label: '2026 ALCS Game 6',
-    description: 'Rays 7, Guardians 3. Final score.',
-    entityType: 'game',
-    entityId: '849815',
+    label: 'Discovery Day',
+    description: 'October 19, 2026 at Riverbend Science Museum.',
+    entityType: 'event',
+    entityId: 'RD-1019',
   };
 
   readonly filterContext = {
-    label: 'Squad filters',
-    description: 'Active roster and bullpen',
+    label: 'Program filters',
+    description: 'All museum educators',
     entityType: 'filters',
   };
 
   onSubmit(content: string): void {
     this.assistant.addMessage({
       role: 'assistant',
-      content: gameSixAnswer(content),
+      content: museumAnswer(content),
     });
   }
 }
@@ -187,15 +184,15 @@ type Story = StoryObj<JpAppShell>;
 export const Default: Story = {
   play: async ({ canvasElement }) => {
     await expect(canvasElement.querySelector('h1')?.textContent).toContain(
-      'Game 6 companion',
+      'Discovery Day companion',
     );
     const trigger = Array.from(canvasElement.querySelectorAll('button')).find(
-      (button) => button.textContent?.trim() === 'Ask about the game',
+      (button) => button.textContent?.trim() === 'Ask about your visit',
     );
     await expect(trigger).toBeTruthy();
     if (trigger) {
       await userEvent.click(trigger);
-      await expect(canvasElement.textContent).toContain('2026 ALCS Game 6');
+      await expect(canvasElement.textContent).toContain('Discovery Day');
       await expect(
         canvasElement.querySelector('[role="complementary"]'),
       ).toBeTruthy();

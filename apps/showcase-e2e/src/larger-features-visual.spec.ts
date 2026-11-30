@@ -44,7 +44,7 @@ for (const route of routes) {
           const calendarFrame = page.locator('jp-scheduling-calendar .days');
           if (route === 'scheduling') {
             await expect(
-              page.getByRole('button', { name: /^Review Game 6 notes,/ }),
+              page.getByRole('button', { name: /^Review visit notes,/ }),
             ).toBeInViewport();
             initialCalendarScroll = await calendarFrame.evaluate(
               (element) => element.scrollTop,

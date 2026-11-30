@@ -123,15 +123,15 @@ const meta: Meta<JpSurface> = {
                 <div class="jp-surface-story__sample">
                   <div class="jp-surface-story__label">none (reference)</div>
                   <jp-surface [as]="asTag" [tone]="tone" [padding]="padding" [radius]="radius" border="subtle" elevation="none">
-                    <div class="jp-surface-story__eyebrow">Game 6 archive</div>
+                    <div class="jp-surface-story__eyebrow">Discovery Day</div>
                     <div>No elevation</div>
                   </jp-surface>
                 </div>
                 <div class="jp-surface-story__sample">
                   <div class="jp-surface-story__label">{{ elevation }} (control)</div>
                   <jp-surface [as]="asTag" [tone]="tone" [padding]="padding" [radius]="radius" [border]="border" [elevation]="elevation">
-                    <div class="jp-surface-story__eyebrow">Game 6 archive</div>
-                    <div>Game 6 archive</div>
+                    <div class="jp-surface-story__eyebrow">Discovery Day</div>
+                    <div>Discovery Day</div>
                   </jp-surface>
                 </div>
               </div>
@@ -273,7 +273,7 @@ export const ElevationLadder: Story = {
               <div>
                 <div class="jp-surface-story__label">none</div>
                 <jp-surface tone="subtle" padding="lg" radius="lg" border="subtle" elevation="none">
-                  Card — game report
+                  Card — visit report
                 </jp-surface>
               </div>
               <div>
@@ -285,13 +285,13 @@ export const ElevationLadder: Story = {
               <div>
                 <div class="jp-surface-story__label">floating</div>
                 <jp-surface tone="raised" padding="md" radius="lg" border="subtle" elevation="floating">
-                  Floating panel — player actions
+                  Floating panel — educator actions
                 </jp-surface>
               </div>
               <div>
                 <div class="jp-surface-story__label">overlay</div>
                 <jp-surface tone="raised" padding="md" radius="lg" border="subtle" elevation="overlay">
-                  Overlay — confirm lineup
+                  Overlay — confirm schedule
                 </jp-surface>
               </div>
             </div>

@@ -8,14 +8,14 @@ describe('HierarchyPage', () => {
       fixture.nativeElement
         .querySelector('[role=tree]')
         .getAttribute('aria-label'),
-    ).toBe('Game 6 documents');
+    ).toBe('Museum documents');
     expect(
       fixture.nativeElement.querySelector('caption').textContent.trim(),
-    ).toBe('2026 Rays roster');
+    ).toBe('Museum collection');
     fixture.componentInstance.selectedAsset.set('wordmark');
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain(
-      'Selected document: Lineup.svg',
+      'Selected document: Floor-map.svg',
     );
   });
   it('keeps lazy loading and its retry in the consumer', () => {

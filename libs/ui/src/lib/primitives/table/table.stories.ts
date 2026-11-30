@@ -1,5 +1,4 @@
-import { JpLink } from '../link/link';
-import { GAME_SIX_BATTING, GAME_SIX_PITCHING } from '../game-six.example';
+import { MUSEUM_PROGRAMS, MUSEUM_ROOM_CHECKS } from '../science-museum.example';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -26,15 +25,15 @@ type TableArgs = {
 };
 
 const columns = [
-  { key: 'name', header: 'Player' },
+  { key: 'name', header: 'Educator' },
   { key: 'status', header: 'Status' },
-  { key: 'region', header: 'Position', align: 'end' as const },
+  { key: 'region', header: 'Role', align: 'end' as const },
 ];
 
 const rows = [
-  { name: 'Freddy Peralta', status: 'Starter', region: 'Pitcher' },
-  { name: 'Yandy Díaz', status: 'Home run', region: 'Designated hitter' },
-  { name: 'Taylor Walls', status: 'Starter', region: 'Shortstop' },
+  { name: 'Maya Chen', status: 'Scheduled', region: 'Planetarium educator' },
+  { name: 'Samira Reed', status: 'Confirmed', region: 'River Lab educator' },
+  { name: 'Nora Patel', status: 'Scheduled', region: 'Program coordinator' },
 ];
 
 const meta: Meta<TableArgs> = {
@@ -42,21 +41,14 @@ const meta: Meta<TableArgs> = {
   component: JpTable,
   decorators: [
     moduleMetadata({
-      imports: [
-        JpTable,
-        JpTableCellDef,
-        JpBadge,
-        JpEmptyState,
-        JpButton,
-        JpLink,
-      ],
+      imports: [JpTable, JpTableCellDef, JpBadge, JpEmptyState, JpButton],
     }),
   ],
   parameters: {
     layout: 'padded',
   },
   args: {
-    caption: 'Rays roster',
+    caption: 'Riverbend schedule',
     striped: true,
     empty: false,
   },
@@ -66,10 +58,10 @@ const meta: Meta<TableArgs> = {
       columns,
       rows: args.empty ? [] : rows,
       statusTone(value: string) {
-        if (value === 'Starter') {
+        if (value === 'Scheduled') {
           return 'success';
         }
-        if (value === 'Home run') {
+        if (value === 'Confirmed') {
           return 'warning';
         }
         return 'neutral';
@@ -86,8 +78,8 @@ const meta: Meta<TableArgs> = {
           <jp-badge [tone]="statusTone(value)">{{ value }}</jp-badge>
         </ng-template>
         <jp-empty-state
-          title="No matching Game 6 players"
-          description="Clear the filters to return to the Game 6 roster."
+          title="No matching programs"
+          description="Clear the filters to return to the program schedule."
         >
           <jp-button variant="secondary">Clear filters</jp-button>
         </jp-empty-state>
@@ -102,7 +94,7 @@ type Story = StoryObj<TableArgs>;
 export const Populated: Story = {
   play: async ({ canvasElement }) => {
     await expect(canvasElement.querySelector('caption')?.textContent).toContain(
-      'Rays roster',
+      'Riverbend schedule',
     );
     await expect(canvasElement.querySelectorAll('tbody tr').length).toBe(3);
     await expect(canvasElement.querySelector('jp-badge')).toBeTruthy();
@@ -126,48 +118,48 @@ export const Empty: Story = {
     await expect(canvasElement.querySelector('tbody')).toBeNull();
     await expect(
       canvasElement.querySelector('.jp-empty-state__title')?.textContent,
-    ).toContain('No matching Game 6 players');
+    ).toContain('No matching programs');
   },
 };
 
 const wideColumns = [
-  { key: 'name', header: 'Player' },
-  { key: 'env', header: 'Squad' },
+  { key: 'name', header: 'Educator' },
+  { key: 'env', header: 'Team' },
   { key: 'status', header: 'Status' },
-  { key: 'region', header: 'Position' },
+  { key: 'region', header: 'Role' },
   { key: 'owner', header: 'Manager' },
-  { key: 'lastDeploy', header: 'Last game' },
+  { key: 'lastDeploy', header: 'Last shift' },
   { key: 'requests', header: 'At bats', align: 'end' as const },
   { key: 'latency', header: 'Hits', align: 'end' as const },
 ];
 
 const wideRows = [
   {
-    name: 'Freddy Peralta',
-    env: 'Active roster',
-    status: 'Starter',
-    region: 'Pitcher',
-    owner: 'Kevin Cash',
+    name: 'Maya Chen',
+    env: 'Active schedule',
+    status: 'Scheduled',
+    region: 'Planetarium educator',
+    owner: 'Devon Brooks',
     lastDeploy: 'Oct 19, 2026',
     requests: 0,
     latency: 0,
   },
   {
-    name: 'Yandy Díaz',
-    env: 'Active roster',
-    status: 'Home run',
-    region: 'Designated hitter',
-    owner: 'Kevin Cash',
+    name: 'Samira Reed',
+    env: 'Active schedule',
+    status: 'Confirmed',
+    region: 'River Lab educator',
+    owner: 'Devon Brooks',
     lastDeploy: 'Oct 19, 2026',
     requests: 4,
     latency: 1,
   },
   {
-    name: 'Taylor Walls',
-    env: 'Active roster',
-    status: 'Starter',
-    region: 'Shortstop',
-    owner: 'Kevin Cash',
+    name: 'Nora Patel',
+    env: 'Active schedule',
+    status: 'Scheduled',
+    region: 'Program coordinator',
+    owner: 'Devon Brooks',
     lastDeploy: 'Oct 19, 2026',
     requests: 1,
     latency: 0,
@@ -180,10 +172,10 @@ export const Scrollable: Story = {
       columns: wideColumns,
       rows: wideRows,
       statusTone(value: string) {
-        if (value === 'Starter') {
+        if (value === 'Scheduled') {
           return 'success';
         }
-        if (value === 'Home run') {
+        if (value === 'Confirmed') {
           return 'warning';
         }
         return 'neutral';
@@ -192,7 +184,7 @@ export const Scrollable: Story = {
     template: `
       <div style="max-width: 32rem;">
         <jp-table
-          caption="Player statistics (scroll horizontally)"
+          caption="Educator statistics (scroll horizontally)"
           [columns]="columns"
           [rows]="rows"
           [striped]="true"
@@ -234,7 +226,7 @@ export const Scrollable: Story = {
     >
       <jp-input
         jpTableSearch
-        label="Search players"
+        label="Search educators"
         type="search"
         [ngModel]="search()"
         (ngModelChange)="setSearch($event)"
@@ -247,7 +239,7 @@ export const Scrollable: Story = {
       >
     </jp-table-toolbar>
     <jp-table
-      caption="2026 Rays roster"
+      caption="Museum collection"
       [columns]="columns"
       [rows]="visible()"
       rowKey="name"
@@ -256,8 +248,8 @@ export const Scrollable: Story = {
       (sortChange)="setSort($event)"
       [selectedKeys]="selected()"
       (selectionChange)="selected.set($event)"
-      emptyTitle="No matching players"
-      emptyDescription="Clear the search to show all players."
+      emptyTitle="No matching educators"
+      emptyDescription="Clear the search to show all educators."
     />
     <jp-pagination
       [page]="page()"
@@ -269,9 +261,9 @@ export const Scrollable: Story = {
 })
 class TableToolkitExample {
   readonly columns = [
-    { key: 'name', header: 'Player', sortable: true },
+    { key: 'name', header: 'Educator', sortable: true },
     { key: 'status', header: 'Status' },
-    { key: 'region', header: 'Position' },
+    { key: 'region', header: 'Role' },
   ];
   readonly search = signal('');
   readonly sort = signal<JpTableSort | null>(null);
@@ -307,21 +299,21 @@ export const ControlledToolkit: Story = {
   render: () => ({ template: '<jp-table-toolkit-example />' }),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole('button', { name: /^Player$/ }));
+    await userEvent.click(canvas.getByRole('button', { name: /^Educator$/ }));
     await expect(canvasElement.querySelector('th[aria-sort]')).toHaveAttribute(
       'aria-sort',
       'ascending',
     );
     await userEvent.click(
-      canvas.getByRole('checkbox', { name: 'Select Freddy Peralta' }),
+      canvas.getByRole('checkbox', { name: 'Select Maya Chen' }),
     );
     await expect(canvas.getByRole('status')).toHaveTextContent('1 selected');
     await userEvent.click(canvas.getByRole('button', { name: /^Next$/ }));
     await expect(canvasElement.querySelector('tbody')).toHaveTextContent(
-      'Yandy Díaz',
+      'Samira Reed',
     );
     await userEvent.type(
-      canvas.getByRole('searchbox', { name: 'Search players' }),
+      canvas.getByRole('searchbox', { name: 'Search educators' }),
       'missing',
     );
     await expect(canvasElement.querySelector('tbody')).toBeNull();
@@ -338,7 +330,7 @@ export const ControlledToolkit: Story = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<jp-table
     id="advanced-table-story"
-    caption="Rays roster details"
+    caption="Riverbend schedule details"
     [columns]="columns"
     [rows]="rows"
     columnChooser
@@ -363,22 +355,22 @@ export const ControlledToolkit: Story = {
 })
 class AdvancedTableExample {
   readonly columns = [
-    { key: 'name', header: 'Player', width: 240 },
+    { key: 'name', header: 'Educator', width: 240 },
     { key: 'owner', header: 'Manager', width: 220 },
-    { key: 'region', header: 'Position', width: 220 },
+    { key: 'region', header: 'Role', width: 220 },
   ];
   readonly rows = [
     {
       id: 'api',
-      name: 'Freddy Peralta',
-      owner: 'Kevin Cash',
-      region: 'Pitcher',
+      name: 'Maya Chen',
+      owner: 'Devon Brooks',
+      region: 'Planetarium educator',
     },
     {
       id: 'jobs',
-      name: 'Yandy Díaz',
-      owner: 'Kevin Cash',
-      region: 'Designated hitter',
+      name: 'Samira Reed',
+      owner: 'Devon Brooks',
+      region: 'River Lab educator',
     },
   ];
   readonly visible = signal(['name', 'owner', 'region']);
@@ -394,58 +386,54 @@ export const AdvancedControls: Story = {
     await userEvent.click(c.getByRole('checkbox', { name: 'Manager' }));
     await expect(c.queryByRole('columnheader', { name: 'Manager' })).toBeNull();
     const width = c.getByRole('spinbutton', {
-      name: 'Width in pixels: Player',
+      name: 'Width in pixels: Educator',
     });
     await userEvent.clear(width);
     await userEvent.type(width, '320');
     await userEvent.tab();
     await expect(width).toHaveValue(320);
     const expand = c.getByRole('button', {
-      name: 'Show details: Freddy Peralta',
+      name: 'Show details: Maya Chen',
     });
     await userEvent.click(expand);
     await expect(expand).toHaveAttribute('aria-expanded', 'true');
     await expect(
-      c.getByRole('button', { name: 'Review Freddy Peralta' }),
+      c.getByRole('button', { name: 'Review Maya Chen' }),
     ).toBeVisible();
     await userEvent.click(expand);
     await expect(
-      c.queryByRole('button', { name: 'Review Freddy Peralta' }),
+      c.queryByRole('button', { name: 'Review Maya Chen' }),
     ).toBeNull();
   },
 };
 
-export const GameSixBatting: Story = {
+export const ProgramAttendance: Story = {
   render: () => ({
     props: {
-      rows: GAME_SIX_BATTING,
+      rows: MUSEUM_PROGRAMS,
       columns: [
-        { key: 'name', header: 'Player' },
-        { key: 'position', header: 'Position' },
-        { key: 'atBats', header: 'AB', align: 'end' },
-        { key: 'runs', header: 'R', align: 'end' },
-        { key: 'hits', header: 'H', align: 'end' },
-        { key: 'rbi', header: 'RBI', align: 'end' },
-        { key: 'homeRuns', header: 'HR', align: 'end' },
+        { key: 'name', header: 'Program' },
+        { key: 'room', header: 'Room' },
+        { key: 'time', header: 'Starts' },
+        { key: 'booked', header: 'Seats booked', align: 'end' },
+        { key: 'capacity', header: 'Capacity', align: 'end' },
       ],
     },
-    template: `<div style="max-inline-size:64rem;margin-inline:auto"><jp-table caption="Tampa Bay batting · 2026 ALCS Game 6" [columns]="columns" [rows]="rows"><ng-template jpTableCell="name" let-value><span style="white-space:nowrap">{{ value }}</span></ng-template><ng-template jpTableCell="position" let-value><span style="white-space:nowrap">{{ value }}</span></ng-template></jp-table><p>AB: at-bats · R: runs · H: hits · RBI: runs batted in · HR: home runs</p><p>Team totals: 30 at-bats, 7 runs, 7 hits, 7 RBI, 2 home runs. <a jpLink href="https://www.mlb.com/gameday/guardians-vs-rays/2026/10/19/849815/final/box" target="_blank" rel="noopener noreferrer">MLB box score</a></p></div>`,
+    template: `<div style="max-inline-size:64rem;margin-inline:auto"><jp-table caption="Discovery Day bookings" [columns]="columns" [rows]="rows"><ng-template jpTableCell="time" let-value><span style="white-space:nowrap">{{ value }}</span></ng-template></jp-table><p>All times are in Eastern time.</p></div>`,
   }),
 };
-export const GameSixPitching: Story = {
+
+export const RoomChecks: Story = {
   render: () => ({
     props: {
-      rows: GAME_SIX_PITCHING,
+      rows: MUSEUM_ROOM_CHECKS,
       columns: [
-        { key: 'name', header: 'Pitcher' },
-        { key: 'innings', header: 'IP', align: 'end' },
-        { key: 'hits', header: 'H', align: 'end' },
-        { key: 'earnedRuns', header: 'ER', align: 'end' },
-        { key: 'strikeouts', header: 'K', align: 'end' },
-        { key: 'walks', header: 'BB', align: 'end' },
-        { key: 'pitches', header: 'Pitches', align: 'end' },
+        { key: 'name', header: 'Check' },
+        { key: 'room', header: 'Room' },
+        { key: 'lead', header: 'Assigned to' },
+        { key: 'status', header: 'Status' },
       ],
     },
-    template: `<div style="max-inline-size:64rem;margin-inline:auto"><jp-table caption="Tampa Bay pitching · 2026 ALCS Game 6" [columns]="columns" [rows]="rows"><ng-template jpTableCell="name" let-value><span style="white-space:nowrap">{{ value }}</span></ng-template></jp-table><p>IP: innings pitched · H: hits · ER: earned runs · K: strikeouts · BB: walks</p><p>In baseball notation, 5.1 means 5⅓ innings. Freddy Peralta earned the win. <a jpLink href="https://www.mlb.com/gameday/guardians-vs-rays/2026/10/19/849815/final/box" target="_blank" rel="noopener noreferrer">MLB box score</a></p></div>`,
+    template: `<div style="max-inline-size:64rem;margin-inline:auto"><jp-table caption="Exhibit opening checks" [columns]="columns" [rows]="rows" /></div>`,
   }),
 };

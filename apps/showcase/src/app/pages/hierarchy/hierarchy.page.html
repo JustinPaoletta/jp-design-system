@@ -1,12 +1,12 @@
 <div class="page">
   <jp-page-header
-    title="2026 Rays roster"
-    description="Browse game documents and the 26-player ALCS roster."
+    title="Museum collection"
+    description="Browse museum documents and the Discovery Day program schedule."
   />
   <div class="workspace">
-    <jp-card title="Game 6 documents">
+    <jp-card title="Museum documents">
       <p>
-        Arrow keys move focus without selecting. Enter opens a game document;
+        Arrow keys move focus without selecting. Enter opens a museum document;
         Space selects it. Use the disclosure arrow to expand a folder.
       </p>
       <div class="actions">
@@ -16,7 +16,7 @@
       </div>
       <jp-tree-view
         id="asset-browser"
-        label="Game 6 documents"
+        label="Museum documents"
         [nodes]="assets()"
         [expandedKeys]="folders()"
         (expandedKeysChange)="folders.set($event)"
@@ -34,14 +34,14 @@
       </p>
       <p role="status">{{ opened() }}</p>
     </jp-card>
-    <jp-card title="Roster groups">
+    <jp-card title="Schedule groups">
       <p>
-        Expand roster groups using their buttons. Each checkbox selects one row;
-        selecting a parent does not select its children.
+        Expand schedule groups using their buttons. Each checkbox selects one
+        row; selecting a parent does not select its children.
       </p>
       <jp-tree-table
         id="project-breakdown"
-        caption="2026 Rays roster"
+        caption="Museum collection"
         nameHeader="Group"
         [rows]="projects"
         [columns]="columns"

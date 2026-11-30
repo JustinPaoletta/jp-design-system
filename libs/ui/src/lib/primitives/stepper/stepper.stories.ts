@@ -7,10 +7,10 @@ const meta: Meta<JpStepper> = {
   component: JpStepper,
   parameters: { layout: 'padded' },
   args: {
-    label: 'Club registration',
+    label: 'Group visit registration',
     currentId: 'details',
     steps: [
-      { id: 'intro', label: 'Clubhouse', state: 'complete' },
+      { id: 'intro', label: 'Staff center', state: 'complete' },
       {
         id: 'details',
         label: 'Details',
@@ -45,7 +45,7 @@ export const Navigable: Story = {
 export const Error: Story = {
   args: {
     steps: [
-      { id: 'intro', label: 'Clubhouse', state: 'complete' },
+      { id: 'intro', label: 'Staff center', state: 'complete' },
       {
         id: 'details',
         label: 'Details',

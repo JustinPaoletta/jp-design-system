@@ -1,4 +1,4 @@
-import { GAME_SIX_INNINGS, GAME_SIX_SCORE_SERIES } from '../game-six.example';
+import { MUSEUM_HOURS, MUSEUM_VISIT_SERIES } from '../science-museum.example';
 import type { Meta, StoryObj } from '@storybook/angular';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { JpChart } from './chart';
@@ -8,10 +8,11 @@ const meta: Meta<JpChart> = {
   parameters: { layout: 'padded' },
   args: {
     id: 'story-chart',
-    label: 'Game 6 · Cumulative runs',
-    description: 'Score after each inning. Tampa Bay did not bat in the ninth.',
-    labels: GAME_SIX_INNINGS,
-    series: GAME_SIX_SCORE_SERIES,
+    label: 'Check-ins throughout the day',
+    description:
+      'Cumulative check-ins for the galleries and labs on Discovery Day.',
+    labels: MUSEUM_HOURS,
+    series: MUSEUM_VISIT_SERIES,
   },
 };
 export default meta;
@@ -20,15 +21,16 @@ export const Default: Story = {};
 export const Line: Story = { args: { type: 'line' } };
 export const Stacked: Story = {
   args: {
-    label: 'Game 6 · Runs by inning',
-    description: 'Runs scored by each club in each inning.',
+    label: 'Check-ins by hour',
+    description:
+      'Check-ins by hour for galleries and labs. The last lab entry is unavailable.',
     stacked: true,
     formatOptions: { maximumFractionDigits: 0 },
-    series: GAME_SIX_SCORE_SERIES.map(({ id, label, values }) => ({
+    series: MUSEUM_VISIT_SERIES.map(({ id, label, values }) => ({
       id,
       label,
       values: values.map((value, index) =>
-        id === 'rays' && index === 8 ? null : value - (values[index - 1] ?? 0),
+        id === 'labs' && index === 8 ? null : value - (values[index - 1] ?? 0),
       ),
     })),
   },
@@ -43,7 +45,7 @@ export const Stacked: Story = {
     await userEvent.click(
       chart.getByText('View chart data', { selector: 'summary' }),
     );
-    const table = chart.getByRole('table', { name: 'Game 6 · Runs by inning' });
+    const table = chart.getByRole('table', { name: 'Check-ins by hour' });
     await expect(within(table).getByText('No value')).toBeVisible();
   },
 };
@@ -73,7 +75,7 @@ export const Loading: Story = {
 };
 export const Refreshing: Story = { args: { loading: true } };
 export const Error: Story = {
-  args: { error: 'Player statistics are temporarily unavailable. Try again.' },
+  args: { error: 'Check-ins could not be loaded. Try again.' },
 };
 export const AccessibleData: Story = {
   play: async ({ canvasElement }) => {
@@ -84,22 +86,22 @@ export const AccessibleData: Story = {
         'true',
       ),
     );
-    await userEvent.click(c.getByRole('button', { name: 'Rays' }));
-    await expect(c.getByRole('button', { name: 'Rays' })).toHaveAttribute(
+    await userEvent.click(c.getByRole('button', { name: 'Galleries' }));
+    await expect(c.getByRole('button', { name: 'Galleries' })).toHaveAttribute(
       'aria-pressed',
       'false',
     );
     await userEvent.click(
       c.getByRole('combobox', { name: 'Inspect category' }),
     );
-    await userEvent.click(await c.findByRole('option', { name: '8th' }));
-    await expect(c.getByText('Guardians · 8th')).toBeVisible();
+    await userEvent.click(await c.findByRole('option', { name: '5 p.m.' }));
+    await expect(c.getByText('Labs · 5 p.m.')).toBeVisible();
     await userEvent.click(
       c.getByText('View chart data', { selector: 'summary' }),
     );
     await expect(
-      c.getByRole('table', { name: 'Game 6 · Cumulative runs' }),
+      c.getByRole('table', { name: 'Check-ins throughout the day' }),
     ).toBeVisible();
-    await expect(c.getAllByRole('cell', { name: '7' })[0]).toBeVisible();
+    await expect(c.getAllByRole('cell', { name: '470' })[0]).toBeVisible();
   },
 };

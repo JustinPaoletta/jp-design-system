@@ -26,8 +26,8 @@ const meta: Meta<JpTextarea> = {
     rows: { control: 'number' },
   },
   args: {
-    label: 'Your game notes',
-    hint: 'Add notes for the coaches.',
+    label: 'Your visit notes',
+    hint: 'Add notes for the museum team.',
     error: '',
     rows: 4,
     size: 'md',
@@ -68,7 +68,7 @@ export const Default: Story = {
 export const Invalid: Story = {
   args: {
     invalid: true,
-    error: 'Add notes for the coaches.',
+    error: 'Add notes for the museum team.',
     hint: '',
   },
   play: async ({ canvasElement }) => {

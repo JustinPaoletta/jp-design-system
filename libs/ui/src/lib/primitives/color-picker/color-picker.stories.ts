@@ -9,11 +9,11 @@ import { expect, userEvent, within } from 'storybook/test';
 import { JpColorPicker, type JpColorPreset } from './color-picker';
 
 const infield = '#C69A54'; // jp-allow-color-literal
-const dugout = '#164BA0'; // jp-allow-color-literal
+const planetariumBlue = '#164BA0'; // jp-allow-color-literal
 const presets: readonly JpColorPreset[] = [
-  { label: 'Infield gold', value: infield },
-  { label: 'Dugout blue', value: dugout },
-  { label: 'Outfield green', value: '#45764A' }, // jp-allow-color-literal
+  { label: 'Sandstone gold', value: infield },
+  { label: 'Planetarium blue', value: planetariumBlue },
+  { label: 'Watershed green', value: '#45764A' }, // jp-allow-color-literal
 ];
 
 const meta: Meta<JpColorPicker> = {
@@ -38,7 +38,7 @@ const meta: Meta<JpColorPicker> = {
   parameters: { layout: 'padded' },
   args: {
     label: 'Jersey color',
-    hint: 'Choose the color for the Game 6 jersey lettering.',
+    hint: 'Choose an accent for the exhibit sign.',
     presets,
     disabled: false,
     readonly: false,
@@ -78,11 +78,11 @@ export const ApplyAndCancel: Story = {
     await userEvent.click(trigger);
     const panel = await canvas.findByRole('dialog', { name: 'Jersey color' });
     await userEvent.click(
-      within(panel).getByRole('button', { name: 'Dugout blue' }),
+      within(panel).getByRole('button', { name: 'Planetarium blue' }),
     );
     await expect(
       within(panel).getByRole('textbox', { name: 'Hex color' }),
-    ).toHaveValue(dugout);
+    ).toHaveValue(planetariumBlue);
     await expect(trigger).toHaveTextContent(infield);
     await userEvent.click(
       within(panel).getByRole('button', { name: 'Cancel' }),
@@ -102,9 +102,9 @@ export const ApplyAndCancel: Story = {
     await expect(apply).toBeDisabled();
     await expect(hex).toHaveAttribute('aria-invalid', 'true');
     await userEvent.clear(hex);
-    await userEvent.type(hex, dugout.toLowerCase());
+    await userEvent.type(hex, planetariumBlue.toLowerCase());
     await userEvent.click(apply);
-    await expect(trigger).toHaveTextContent(dugout);
+    await expect(trigger).toHaveTextContent(planetariumBlue);
     await expect(trigger).toHaveFocus();
   },
 };

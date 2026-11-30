@@ -22,7 +22,7 @@ import { JpToastService } from './toast.service';
 class ToastStoryHost {
   private readonly toasts = inject(JpToastService);
 
-  @Input() message = 'Game notes saved';
+  @Input() message = 'Visit notes saved';
   @Input() tone: (typeof JP_TOAST_TONES)[number] = 'success';
 
   show(): void {
@@ -48,25 +48,25 @@ type Story = StoryObj;
 
 export const Neutral: Story = {
   render: () => ({
-    template: `<jp-toast message="The Rays roster is up to date." tone="neutral" />`,
+    template: `<jp-toast message="The museum schedule is up to date." tone="neutral" />`,
   }),
 };
 
 export const Success: Story = {
   render: () => ({
-    template: `<jp-toast message="Rays game notes saved." tone="success" />`,
+    template: `<jp-toast message="Visit notes saved." tone="success" />`,
   }),
 };
 
 export const Warning: Story = {
   render: () => ({
-    template: `<jp-toast message="Choose a starting pitcher before saving." tone="warning" />`,
+    template: `<jp-toast message="Assign an educator before saving." tone="warning" />`,
   }),
 };
 
 export const Error: Story = {
   render: () => ({
-    template: `<jp-toast message="Lineup unavailable" tone="error" />`,
+    template: `<jp-toast message="Schedule unavailable" tone="error" />`,
   }),
 };
 
@@ -81,7 +81,7 @@ export const ViaService: Story = {
     },
   },
   args: {
-    message: 'Game notes saved',
+    message: 'Visit notes saved',
     tone: 'success',
   },
   render: (args) => ({
@@ -92,7 +92,7 @@ export const ViaService: Story = {
 
 export const ViaServiceInteractive: Story = {
   args: {
-    message: 'Game notes saved',
+    message: 'Visit notes saved',
     tone: 'success',
   },
   render: (args) => ({
@@ -102,6 +102,6 @@ export const ViaServiceInteractive: Story = {
   play: async ({ canvasElement }) => {
     const button = canvasElement.querySelector('button') as HTMLButtonElement;
     await userEvent.click(button);
-    await expect(canvasElement.textContent).toContain('Game notes saved');
+    await expect(canvasElement.textContent).toContain('Visit notes saved');
   },
 };

@@ -39,34 +39,34 @@ export class DataPage {
   availableOnly = false;
 
   readonly columns: JpTableColumn[] = [
-    { key: 'name', header: 'Player' },
-    { key: 'status', header: 'Game 6' },
+    { key: 'name', header: 'Educator' },
+    { key: 'status', header: 'Discovery Day' },
   ];
 
   readonly rows = [
     {
-      name: 'Freddy Peralta',
-      env: 'Active roster',
-      status: 'Starter',
-      region: 'Pitcher',
+      name: 'Maya Chen',
+      env: 'Active schedule',
+      status: 'Scheduled',
+      region: 'Planetarium educator',
     },
     {
-      name: 'Yandy Díaz',
-      env: 'Active roster',
-      status: 'Home run',
-      region: 'Designated hitter',
+      name: 'Samira Reed',
+      env: 'Active schedule',
+      status: 'Confirmed',
+      region: 'River Lab educator',
     },
     {
-      name: 'Taylor Walls',
-      env: 'Active roster',
-      status: 'Starter',
-      region: 'Shortstop',
+      name: 'Nora Patel',
+      env: 'Active schedule',
+      status: 'Scheduled',
+      region: 'Coordinator',
     },
     {
-      name: 'Bryan Baker',
-      env: 'Bullpen',
-      status: 'Relief',
-      region: 'Pitcher',
+      name: 'Theo Price',
+      env: 'Light Lab',
+      status: 'On call',
+      region: 'Planetarium educator',
     },
   ];
 
@@ -74,17 +74,17 @@ export class DataPage {
     return this.showEmpty
       ? []
       : this.rows.filter(
-          (row) => !this.availableOnly || row.env === 'Active roster',
+          (row) => !this.availableOnly || row.env === 'Active schedule',
         );
   }
 
   statusTone(status: string): JpBadgeTone {
     switch (status) {
-      case 'Starter':
+      case 'Scheduled':
         return 'success';
-      case 'Home run':
+      case 'Confirmed':
         return 'warning';
-      case 'Relief':
+      case 'On call':
         return 'error';
       default:
         return 'neutral';

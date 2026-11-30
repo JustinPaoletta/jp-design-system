@@ -34,14 +34,13 @@ export class InteractionToolsPage {
   readonly priorities: JpReorderItem[] = [
     {
       id: 'audit',
-      label: 'Choose your Game 6 highlights',
-      description: 'Start with the plays you want to remember.',
+      label: 'Choose your museum events',
+      description: 'Start with the exhibits you want to see.',
     },
     {
       id: 'docs',
-      label: 'Read the Game 6 lineup',
-      description:
-        'Review the players and batting order from the official box score.',
+      label: 'Read the Discovery Day schedule',
+      description: 'Review program times and room assignments.',
     },
     {
       id: 'release',
@@ -50,8 +49,8 @@ export class InteractionToolsPage {
     },
     {
       id: 'feedback',
-      label: 'Finish the game collection',
-      description: 'Bring the score, photographs and your own notes together.',
+      label: 'Finish your visit collection',
+      description: 'Keep the programs and your observations in one place.',
     },
   ];
   readonly order = signal<readonly string[]>(

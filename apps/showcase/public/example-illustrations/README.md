@@ -1,11 +1,25 @@
-# Game 6 illustrations
+# Example illustrations
 
-These images support the 2026 ALCS Game 6 examples.
+## Riverbend Science Museum
+
+These images illustrate the fictional science museum in Storybook and Showcase.
+
+- [Planetarium](science-museum/planetarium.webp)
+- [River Lab](science-museum/river-lab.webp)
+- [Maya Chen](science-museum/maya-chen.webp)
+- [Samira Reed](science-museum/samira-reed.webp)
+- [Eli Torres](science-museum/eli-torres.webp)
+
+The [museum source record](science-museum/sources.json) contains the prompts and file hashes.
+
+## Game 6 archive
+
+These images illustrated the earlier 2026 ALCS Game 6 examples.
 They are original AI-generated illustrations, not photographs or exact reconstructions.
 Their compositions, player appearances and stadium details are interpretations.
 The [example content guide](../../../../docs/content/BASEBALL_EXAMPLES.md) identifies the sources for game facts.
 
-## Images
+### Images
 
 | File                                                  | Subject                               | Use                                          |
 | ----------------------------------------------------- | ------------------------------------- | -------------------------------------------- |
@@ -15,7 +29,7 @@ The [example content guide](../../../../docs/content/BASEBALL_EXAMPLES.md) ident
 | [yandy-diaz.webp](game-six/yandy-diaz.webp)           | Yandy Díaz portrait.                  | Avatar group example.                        |
 | [junior-caminero.webp](game-six/junior-caminero.webp) | Junior Caminero portrait.             | Avatar group example.                        |
 
-## Source record
+### Source record
 
 OpenAI image generation produced the five images from text on October 22, 2026.
 The three player portraits were revised on October 23, 2026, with the original generated illustrations as inputs.
@@ -25,7 +39,7 @@ The [source record](game-six/sources.json) contains each prompt, generation date
 It also contains hashes for the original PNG outputs.
 The repository stores WebP copies at the original image dimensions.
 
-The Avatar story "Player Portraits" shows all three portraits beside their small, medium and large avatar crops.
+The earlier Avatar story "Player Portraits" showed all three portraits beside their small, medium and large avatar crops.
 Check facial features, expressions and silhouettes together when you change these assets.
 
 Keep the illustration label in visible captions and describe each image in its alternative text.

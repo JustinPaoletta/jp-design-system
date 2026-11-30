@@ -4,7 +4,10 @@ const meta: Meta<JpCopyButton> = {
   title: 'Primitives/Controls/Copy Button',
   component: JpCopyButton,
   parameters: { layout: 'padded' },
-  args: { text: 'Rays 7, Guardians 3', label: 'Copy score' },
+  args: {
+    text: 'Discovery Day · October 19, 2026',
+    label: 'Copy event details',
+  },
 };
 export default meta;
 type Story = StoryObj<JpCopyButton>;

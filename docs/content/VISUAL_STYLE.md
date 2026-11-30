@@ -63,7 +63,7 @@ Keep example settings in a separate disclosure or Storybook controls.
 Do not show token values as product content.
 Align the application name with the main toolbar.
 For narrow calendar lanes, use event rows to keep titles and times readable.
-Use the [baseball examples](BASEBALL_EXAMPLES.md) for consistent names and product text.
+Use the [science museum examples](SCIENCE_MUSEUM_EXAMPLES.md) for consistent names and product text.
 
 Connect example actions to visible state changes.
 A Remove action must remove its item from the example collection.

@@ -13,12 +13,12 @@ Use `--jp-motion-duration-fast` for hover changes. Use `--jp-motion-duration-nor
 Use `prefers-reduced-motion` to remove nonessential movement. Keep each resulting state visible when the movement stops.
 
 ```css
-.game-notes {
+.visit-notes {
   transition: opacity var(--jp-motion-duration-normal);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .game-notes {
+  .visit-notes {
     transition: none;
   }
 }
@@ -34,11 +34,11 @@ The icon variants are `outline`, `soft-outline`, `solid`, and `two-tone`. Use `a
 Name an icon-only action on its button. Leave the icon's `label` empty when the button supplies the name. Give a standalone meaningful icon its own label.
 
 ```html
-<jp-icon-button ariaLabel="Search players">
+<jp-icon-button ariaLabel="Search educators">
   <jp-icon name="search" />
 </jp-icon-button>
 
-<jp-icon name="calendar" variant="two-tone" label="Game date" />
+<jp-icon name="calendar" variant="two-tone" label="Visit date" />
 ```
 
 - [Search the icon catalog](?path=/story/primitives-foundations-icon--catalog)

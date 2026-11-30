@@ -40,7 +40,7 @@ const meta: Meta<JpInput> = {
     disabled: false,
     readonly: false,
     invalid: false,
-    placeholder: 'fan@rays.example',
+    placeholder: 'visitor@riverbend.example',
   },
   render: (args) => ({
     props: args,
@@ -96,7 +96,7 @@ export const Disabled: Story = {
 export const Readonly: Story = {
   render: (args) => ({
     props: args,
-    template: `<jp-input [label]="label" [hint]="hint" [readonly]="true" [ngModel]="'fan@rays.example'" />`,
+    template: `<jp-input [label]="label" [hint]="hint" [readonly]="true" [ngModel]="'visitor@riverbend.example'" />`,
   }),
   args: {
     readonly: true,
@@ -113,9 +113,9 @@ export const Sizes: Story = {
     props: args,
     template: `
       <div style="display:flex; flex-direction:column; gap:1rem;">
-        <jp-input label="Your email (small)" size="sm" placeholder="fan@rays.example" [hint]="''" />
-        <jp-input label="Your email (medium)" size="md" placeholder="fan@rays.example" [hint]="''" />
-        <jp-input label="Your email (large)" size="lg" placeholder="fan@rays.example" [hint]="''" />
+        <jp-input label="Your email (small)" size="sm" placeholder="visitor@riverbend.example" [hint]="''" />
+        <jp-input label="Your email (medium)" size="md" placeholder="visitor@riverbend.example" [hint]="''" />
+        <jp-input label="Your email (large)" size="lg" placeholder="visitor@riverbend.example" [hint]="''" />
       </div>
     `,
   }),

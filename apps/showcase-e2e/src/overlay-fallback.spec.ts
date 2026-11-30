@@ -105,7 +105,7 @@ for (const failure of ['missing', 'throws'] as const) {
       const panel = page.locator('[jppopovercontent]');
       await expect(panel).toBeVisible();
       await expect(panel).not.toHaveAttribute('popover');
-      await page.getByRole('heading', { name: 'Club alerts' }).click();
+      await page.getByRole('heading', { name: 'Museum alerts' }).click();
       await expect(panel).toBeHidden();
       await opener.click();
       await expect(panel).toBeVisible();

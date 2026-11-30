@@ -20,8 +20,8 @@ import {
 } from './file-upload';
 
 const file = new File(
-  ['Rays lineup: Freddy Peralta, Yandy Díaz, Taylor Walls.'],
-  'lineup.txt',
+  ['Discovery Day educators: Maya Chen, Samira Reed, and Eli Torres.'],
+  'schedule.txt',
   { type: 'text/plain' },
 );
 interface UploadExampleOptions {
@@ -40,9 +40,9 @@ interface UploadExampleOptions {
   imports: [JpButton, JpCard, JpFileUpload],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <jp-card title="Lineup attachments">
+    <jp-card title="Program attachments">
       <jp-file-upload
-        [label]="options().label ?? 'Lineup files'"
+        [label]="options().label ?? 'Schedule files'"
         [hint]="options().hint ?? ''"
         [error]="options().error ?? ''"
         [accept]="options().accept ?? ''"
@@ -140,7 +140,7 @@ const meta: Meta<JpFileUpload> = {
   component: JpFileUpload,
   parameters: { layout: 'padded' },
   args: {
-    label: 'Lineup files',
+    label: 'Schedule files',
     accept: '.txt,.md',
     hint: 'Up to three text files, 1 KB each.',
     maxFiles: 3,
@@ -168,7 +168,7 @@ export const Failed: Story = {
         id: 'one',
         file,
         status: 'error',
-        error: 'Could not upload the lineup.',
+        error: 'Could not upload the schedule.',
       },
     ],
   },
@@ -184,8 +184,10 @@ export const QueueRecovery: Story = {
       {
         id: 'pending',
         file: new File(
-          ['Rays 7, Guardians 3. ALCS Game 6, October 19, 2026.'],
-          'game-6-notes.txt',
+          [
+            'Discovery Day · October 19, 2026. Discovery Day Discovery Day, October 19, 2026.',
+          ],
+          'discovery-day-notes.txt',
           {
             type: 'text/plain',
           },
@@ -195,52 +197,58 @@ export const QueueRecovery: Story = {
       },
       {
         id: 'failed',
-        file: new File(['Rays 7, Guardians 3.'], 'score.txt', {
-          type: 'text/plain',
-        }),
+        file: new File(
+          ['Discovery Day · October 19, 2026.'],
+          'program-notes.txt',
+          {
+            type: 'text/plain',
+          },
+        ),
         status: 'error',
-        error: 'Could not upload the score.',
+        error: 'Could not upload the program notes.',
       },
     ],
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Remove: lineup.txt' }),
+      canvas.getByRole('button', { name: 'Remove: schedule.txt' }),
     );
-    await expect(canvas.queryByText('lineup.txt')).not.toBeInTheDocument();
+    await expect(canvas.queryByText('schedule.txt')).not.toBeInTheDocument();
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Cancel upload: game-6-notes.txt' }),
+      canvas.getByRole('button', {
+        name: 'Cancel upload: discovery-day-notes.txt',
+      }),
     );
     await expect(
-      canvas.queryByText('game-6-notes.txt'),
+      canvas.queryByText('discovery-day-notes.txt'),
     ).not.toBeInTheDocument();
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Retry upload: score.txt' }),
+      canvas.getByRole('button', { name: 'Retry upload: program-notes.txt' }),
     );
     await expect(
-      canvas.getByRole('button', { name: 'Cancel upload: score.txt' }),
+      canvas.getByRole('button', { name: 'Cancel upload: program-notes.txt' }),
     ).toBeVisible();
     await expect(
-      await canvas.findByRole('button', { name: 'Remove: score.txt' }),
+      await canvas.findByRole('button', { name: 'Remove: program-notes.txt' }),
     ).toBeVisible();
     await expect(
-      canvas.queryByText('Could not upload the score.'),
+      canvas.queryByText('Could not upload the program notes.'),
     ).not.toBeInTheDocument();
-    await userEvent.upload(canvas.getByLabelText('Lineup files'), file);
-    await expect(canvas.getByText('lineup.txt')).toBeVisible();
+    await userEvent.upload(canvas.getByLabelText('Schedule files'), file);
+    await expect(canvas.getByText('schedule.txt')).toBeVisible();
     await userEvent.click(canvas.getByRole('button', { name: 'Upload files' }));
     await expect(
-      canvas.getByRole('button', { name: 'Cancel upload: lineup.txt' }),
+      canvas.getByRole('button', { name: 'Cancel upload: schedule.txt' }),
     ).toBeVisible();
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Cancel upload: lineup.txt' }),
+      canvas.getByRole('button', { name: 'Cancel upload: schedule.txt' }),
     );
-    await expect(canvas.queryByText('lineup.txt')).not.toBeInTheDocument();
-    await userEvent.upload(canvas.getByLabelText('Lineup files'), file);
+    await expect(canvas.queryByText('schedule.txt')).not.toBeInTheDocument();
+    await userEvent.upload(canvas.getByLabelText('Schedule files'), file);
     await userEvent.click(canvas.getByRole('button', { name: 'Upload files' }));
     await expect(
-      await canvas.findByRole('button', { name: 'Remove: lineup.txt' }),
+      await canvas.findByRole('button', { name: 'Remove: schedule.txt' }),
     ).toBeVisible();
     await expect(canvas.getAllByText('Uploaded')).toHaveLength(2);
     (canvasElement.ownerDocument.activeElement as HTMLElement | null)?.blur();

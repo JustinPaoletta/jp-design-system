@@ -9,7 +9,7 @@ const meta: Meta<JpRating> = {
   decorators: [moduleMetadata({ imports: [FormsModule] })],
   parameters: { layout: 'padded' },
   args: {
-    label: 'Ballpark experience',
+    label: 'Museum visit',
     hint: 'Select a score for your visit.',
     max: 5,
     clearable: false,
@@ -61,9 +61,9 @@ export const Clearable: Story = {
 };
 export const ReadOnly: Story = {
   args: {
-    label: 'Batting practice',
+    label: 'Light Lab workshop',
     readonly: true,
-    hint: 'Recorded by the scorekeeper.',
+    hint: 'Collected at the Light Lab exit.',
   },
   render: (args) => ({
     props: { ...args, rating: 4 },
@@ -73,8 +73,8 @@ export const ReadOnly: Story = {
   }),
 };
 export const Disabled: Story = {
-  args: { disabled: true, hint: 'Ratings open after the game.' },
+  args: { disabled: true, hint: 'Ratings open after your visit.' },
 };
 export const RequiredWithError: Story = {
-  args: { required: true, error: 'Select a ballpark rating to continue.' },
+  args: { required: true, error: 'Select a visit rating to continue.' },
 };

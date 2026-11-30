@@ -1,4 +1,4 @@
-import { GAME_SIX_ILLUSTRATIONS } from '../game-six.example';
+import { MUSEUM_ARTWORK } from '../science-museum.example';
 import {
   componentWrapperDecorator,
   type Meta,
@@ -10,7 +10,7 @@ import { JpAvatarGroup } from './avatar-group';
 
 const illustrationCaption = componentWrapperDecorator(
   (story) =>
-    `<div style="max-width:40rem">${story}<p style="font-size:var(--jp-font-size-caption);color:var(--jp-color-text-muted)">AI-generated player illustrations.</p></div>`,
+    `<div style="max-width:40rem">${story}<p style="font-size:var(--jp-font-size-caption);color:var(--jp-color-text-muted)">AI-generated staff illustrations.</p></div>`,
 );
 
 const meta: Meta<JpAvatarGroup> = {
@@ -18,11 +18,11 @@ const meta: Meta<JpAvatarGroup> = {
   component: JpAvatarGroup,
   parameters: { layout: 'padded' },
   args: {
-    label: 'Players',
+    label: 'Educators',
     people: [
-      { id: 'a', name: 'Freddy Peralta' },
-      { id: 'g', name: 'Yandy Díaz' },
-      { id: 'l', name: 'Taylor Walls' },
+      { id: 'a', name: 'Maya Chen' },
+      { id: 'g', name: 'Samira Reed' },
+      { id: 'l', name: 'Nora Patel' },
     ],
     max: 2,
   },
@@ -37,21 +37,21 @@ export const IllustratedMembers: Story = {
     people: [
       {
         id: 'a',
-        name: 'Freddy Peralta',
-        src: GAME_SIX_ILLUSTRATIONS.peralta.src,
+        name: 'Maya Chen',
+        src: MUSEUM_ARTWORK.maya.src,
       },
       {
         id: 'g',
-        name: 'Yandy Díaz',
-        src: GAME_SIX_ILLUSTRATIONS.diaz.src,
+        name: 'Samira Reed',
+        src: MUSEUM_ARTWORK.samira.src,
       },
-      { id: 'l', name: 'Taylor Walls' },
+      { id: 'l', name: 'Nora Patel' },
       {
         id: 's',
-        name: 'Junior Caminero',
-        src: GAME_SIX_ILLUSTRATIONS.caminero.src,
+        name: 'Eli Torres',
+        src: MUSEUM_ARTWORK.eli.src,
       },
-      { id: 'r', name: 'Richie Palacios' },
+      { id: 'r', name: 'Sofia Alvarez' },
     ],
     max: 2,
   },
@@ -59,10 +59,12 @@ export const IllustratedMembers: Story = {
     const canvas = within(canvasElement);
     const trigger = canvas.getByRole('button', { name: 'Show 3 more items' });
     await userEvent.click(trigger);
-    await expect(canvas.getByRole('region', { name: 'Players' })).toHaveFocus();
-    await expect(canvas.getByText('Taylor Walls')).toBeVisible();
-    await expect(canvas.getByText('Junior Caminero')).toBeVisible();
-    await expect(canvas.getByText('Richie Palacios')).toBeVisible();
+    await expect(
+      canvas.getByRole('region', { name: 'Educators' }),
+    ).toHaveFocus();
+    await expect(canvas.getByText('Nora Patel')).toBeVisible();
+    await expect(canvas.getByText('Eli Torres')).toBeVisible();
+    await expect(canvas.getByText('Sofia Alvarez')).toBeVisible();
     await userEvent.keyboard('{Escape}');
     await expect(trigger).toHaveFocus();
     await expect(trigger).toHaveAttribute('aria-expanded', 'false');

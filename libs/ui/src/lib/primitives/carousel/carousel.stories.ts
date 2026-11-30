@@ -1,5 +1,4 @@
-import { JpLink } from '../link/link';
-import { GAME_SIX, GAME_SIX_ILLUSTRATIONS } from '../game-six.example';
+import { MUSEUM_ARTWORK } from '../science-museum.example';
 import { JpMedia } from '../media/media';
 import {
   componentWrapperDecorator,
@@ -16,13 +15,13 @@ const meta: Meta<JpCarousel> = {
   component: JpCarousel,
   decorators: [
     moduleMetadata({
-      imports: [JpCarouselSlide, JpButton, JpInput, JpMedia, JpLink],
+      imports: [JpCarouselSlide, JpButton, JpInput, JpMedia],
     }),
   ],
   parameters: { layout: 'padded' },
   args: {
     id: 'story-guide',
-    label: 'A pennant to remember',
+    label: 'Discover Riverbend',
     loop: true,
     autoRotate: false,
     disabled: false,
@@ -30,36 +29,36 @@ const meta: Meta<JpCarousel> = {
   render: (args) => ({
     props: {
       ...args,
-      invitationsOpen: false,
-      artwork: GAME_SIX_ILLUSTRATIONS,
-      game: GAME_SIX,
+      detailsOpen: false,
+      artwork: MUSEUM_ARTWORK,
     },
     template: `
       <jp-carousel style="max-width:40rem" [id]="id" [label]="label" [autoRotate]="autoRotate" [disabled]="disabled" [loop]="loop">
-        <ng-template jpCarouselSlide="access" label="The night Tampa Bay clinched">
-          <h2>The night Tampa Bay clinched</h2>
-          <jp-media [src]="artwork.celebration.src" [alt]="artwork.celebration.alt" [caption]="artwork.celebration.caption" [aspectRatio]="3 / 2" loading="eager" />
-          <p>October 19, 2026. Rays 7, Guardians 3. The American League pennant belongs to Tampa Bay.</p>
-          <jp-button (click)="invitationsOpen=!invitationsOpen">{{ invitationsOpen ? 'Close game details' : 'Read game details' }}</jp-button>
-          @if (invitationsOpen) {
-            <section aria-label="Game details">
-              <h3>A home-field celebration</h3>
-              <p>40,230 fans filled Tropicana Field. Tampa Bay won the series four games to two.</p>
-              <a jpLink [href]="game.recapUrl" target="_blank" rel="noopener noreferrer">Read the MLB recap</a>
+        <ng-template jpCarouselSlide="access" label="Inside the Planetarium">
+          <h2>Inside the Planetarium</h2>
+          <jp-media [src]="artwork.planetarium.src" [alt]="artwork.planetarium.alt" [caption]="artwork.planetarium.caption" [aspectRatio]="3 / 2" loading="eager" />
+          <p>Take a seat beneath the dome and explore the rings of Saturn.</p>
+          <jp-button (click)="detailsOpen=!detailsOpen">{{ detailsOpen ? 'Close show details' : 'Show times' }}</jp-button>
+          @if (detailsOpen) {
+            <section aria-label="Show times">
+              <h3>Saturn and its rings</h3>
+              <p>Monday, October 19 at 10:30 a.m. and 3 p.m. The show lasts 35 minutes.</p>
             </section>
           }
         </ng-template>
-        <ng-template jpCarouselSlide="priorities" label="The final out">
-          <h2>The final out</h2>
-          <jp-media [src]="artwork.finalOut.src" [alt]="artwork.finalOut.alt" [caption]="artwork.finalOut.caption" [aspectRatio]="3 / 2" loading="eager" />
-          <p>With two outs in the ninth, Chase DeLauter lifted a foul pop. Liam Hicks made the catch, and the Rays had their third American League pennant.</p>
-          <jp-input label="Your Game 6 memory" hint="Add a personal note about this night." />
+        <ng-template jpCarouselSlide="priorities" label="Inside the River Lab">
+          <h2>Inside the River Lab</h2>
+          <jp-media [src]="artwork.riverLab.src" [alt]="artwork.riverLab.alt" [caption]="artwork.riverLab.caption" [aspectRatio]="3 / 2" loading="eager" />
+          <p>Guide water around a bend and see where it leaves sand behind.</p>
+          <jp-input label="Your visit notes" hint="Record something you observed at the stream table." />
         </ng-template>
-        <ng-template jpCarouselSlide="review" label="American League champions">
-          <h2>American League champions</h2>
-          <jp-media style="max-width:20rem;display:block" [src]="artwork.peralta.src" [alt]="artwork.peralta.alt" [caption]="artwork.peralta.caption" [aspectRatio]="1" fit="contain" loading="eager" />
-          <p>Freddy Peralta earned ALCS MVP honors. In Game 6, he allowed one earned run in 5⅓ innings.</p>
-          <a jpLink [href]="game.recapUrl" target="_blank" rel="noopener noreferrer">Read the Game 6 report</a>
+        <ng-template jpCarouselSlide="review" label="Meet Maya Chen">
+          <h2>Meet Maya Chen</h2>
+          <figure style="margin:0;display:grid;gap:var(--jp-space-xs);max-inline-size:20rem">
+            <jp-media style="display:block;clip-path:circle(49%)" [src]="artwork.maya.src" [alt]="artwork.maya.alt" [aspectRatio]="1" fit="contain" loading="eager" />
+            <figcaption style="font-size:var(--jp-font-size-caption);color:var(--jp-color-text-secondary)">{{ artwork.maya.caption }}</figcaption>
+          </figure>
+          <p>Maya Chen leads the planetarium shows. Ask at the welcome desk for a step-free route or accessible seat.</p>
         </ng-template>
       </jp-carousel>`,
   }),
@@ -105,33 +104,31 @@ export const Keyboard: Story = {
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
     await expect(
-      c.getByRole('heading', { name: 'The night Tampa Bay clinched' }),
+      c.getByRole('heading', { name: 'Inside the Planetarium' }),
     ).toBeVisible();
     await expect(
-      c.queryByRole('button', { name: 'Read game details', hidden: false }),
+      c.queryByRole('button', { name: 'Show times', hidden: false }),
     ).toBeVisible();
-    await userEvent.click(c.getByRole('button', { name: 'Read game details' }));
-    await expect(c.getByRole('region', { name: 'Game details' })).toBeVisible();
+    await userEvent.click(c.getByRole('button', { name: 'Show times' }));
+    await expect(c.getByRole('region', { name: 'Show times' })).toBeVisible();
     await userEvent.click(
-      c.getByRole('button', { name: 'Close game details' }),
+      c.getByRole('button', { name: 'Close show details' }),
     );
-    await expect(c.queryByRole('region', { name: 'Game details' })).toBeNull();
+    await expect(c.queryByRole('region', { name: 'Show times' })).toBeNull();
     await userEvent.click(c.getByRole('button', { name: 'Next slide' }));
     await expect(
-      c.getByRole('heading', { name: 'The final out' }),
+      c.getByRole('heading', { name: 'Inside the River Lab' }),
     ).toBeVisible();
-    await expect(
-      c.queryByRole('button', { name: 'Read game details' }),
-    ).toBeNull();
+    await expect(c.queryByRole('button', { name: 'Show times' })).toBeNull();
     const viewport = canvasElement.querySelector<HTMLElement>('.viewport');
     viewport?.focus();
     await userEvent.keyboard('{End}');
     await expect(
-      c.getByRole('heading', { name: 'American League champions' }),
+      c.getByRole('heading', { name: 'Meet Maya Chen' }),
     ).toBeVisible();
     await userEvent.keyboard('{Home}');
     await expect(
-      c.getByRole('heading', { name: 'The night Tampa Bay clinched' }),
+      c.getByRole('heading', { name: 'Inside the Planetarium' }),
     ).toBeVisible();
   },
 };

@@ -9,7 +9,7 @@ const meta: Meta<JpLink> = {
   args: {},
   render: () => ({
     template:
-      '<a jpLink href="https://www.mlb.com/news/rays-win-alcs-2026" target="_blank" rel="noopener noreferrer">Read the Game 6 recap</a>',
+      '<a jpLink href="https://science.nasa.gov/saturn/" target="_blank" rel="noopener noreferrer">Learn about Saturn at NASA</a>',
   }),
 };
 export default meta;

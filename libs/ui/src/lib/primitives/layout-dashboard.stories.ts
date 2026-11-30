@@ -63,51 +63,51 @@ const meta: Meta = {
         <jp-stack gap="lg">
           <jp-stack gap="sm" class="jp-layout-dashboard-story__header">
             <jp-inline align="center" gap="sm">
-              <jp-heading as="h1">Game overview</jp-heading>
+              <jp-heading as="h1">Discovery Day overview</jp-heading>
             </jp-inline>
-            <jp-text tone="secondary">Tampa Bay Rays 7, Cleveland Guardians 3 · October 19, 2026</jp-text>
+            <jp-text tone="secondary">Riverbend Science Museum · October 19, 2026</jp-text>
 
           </jp-stack>
 
           <jp-grid mode="auto-fit" minColumn="sm" gap="md">
             <jp-surface padding="lg" tone="subtle" border="subtle" elevation="none">
               <jp-stack gap="xs">
-                <jp-text as="small" size="caption" tone="muted">Runs scored</jp-text>
-                <span class="jp-layout-dashboard-story__metric">7</span>
+                <jp-text as="small" size="caption" tone="muted">Check-ins</jp-text>
+                <span class="jp-layout-dashboard-story__metric">784</span>
               </jp-stack>
             </jp-surface>
             <jp-surface padding="lg" tone="subtle" border="subtle" elevation="none">
               <jp-stack gap="xs">
-                <jp-text as="small" size="caption" tone="muted">Hits</jp-text>
-                <span class="jp-layout-dashboard-story__metric">7</span>
+                <jp-text as="small" size="caption" tone="muted">Programs</jp-text>
+                <span class="jp-layout-dashboard-story__metric">9</span>
               </jp-stack>
             </jp-surface>
             <jp-surface padding="lg" tone="subtle" border="subtle" elevation="none">
               <jp-stack gap="xs">
-                <jp-text as="small" size="caption" tone="muted">Errors</jp-text>
-                <span class="jp-layout-dashboard-story__metric">0</span>
+                <jp-text as="small" size="caption" tone="muted">Booked out</jp-text>
+                <span class="jp-layout-dashboard-story__metric">2</span>
               </jp-stack>
             </jp-surface>
           </jp-grid>
 
           <jp-grid mode="auto-fit" minColumn="sm" gap="md">
-            <jp-card title="The pennant is ours">
+            <jp-card title="Discovery Day highlights">
               <ul class="jp-layout-dashboard-story__events">
-                <li>Rays win the ALCS, four games to two</li>
-                <li>Freddy Peralta named ALCS MVP</li>
-                <li>Third American League pennant in club history</li>
+                <li>The afternoon Saturn show reached capacity</li>
+                <li>Maya Chen welcomed visitors to the Planetarium</li>
+                <li>Nine programs ran across three rooms</li>
               </ul>
             </jp-card>
-            <jp-card title="The final line">
-              <p>The Rays scored seven runs on seven hits with no errors.</p>
+            <jp-card title="Visitor activity">
+              <p>Check-ins peaked in the early afternoon.</p>
             </jp-card>
           </jp-grid>
 
-          <jp-card title="Game 6 at a glance">
+          <jp-card title="Discovery Day at a glance">
             <ul class="jp-layout-dashboard-story__events">
-              <li><span>Freddy Peralta starts</span><time datetime="2026-10-19T20:08:00-04:00">8:08 p.m.</time></li>
-              <li><span>Yandy Díaz drives in two runs</span><time datetime="2026-10-19">8th inning</time></li>
-              <li><span>Final at Tropicana Field</span><time datetime="2026-10-19">Final</time></li>
+              <li><span>Maya Chen leads the first Saturn show</span><time datetime="2026-10-19T10:30:00-04:00">10:30 a.m.</time></li>
+              <li><span>Samira Reed opens the River Lab</span><time datetime="2026-10-19">11 a.m.</time></li>
+              <li><span>The museum closes</span><time datetime="2026-10-19">Final</time></li>
             </ul>
           </jp-card>
         </jp-stack>

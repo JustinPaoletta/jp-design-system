@@ -24,11 +24,10 @@ test('press feedback is immediate without activating early or moving the button'
     ),
   ).toBe('0s');
   expect(await save.boundingBox()).toEqual(before);
-  await expect(page.getByRole('status')).toHaveCount(0);
+  const feedback = page.locator('.schedule-editor__feedback');
+  await expect(feedback).toHaveText('');
   await page.mouse.up();
-  await expect(page.getByRole('status')).toHaveText(
-    'Game notes saved in this preview.',
-  );
+  await expect(feedback).toHaveText('Visit notes saved in this preview.');
 
   await page.keyboard.press('Tab');
   await save.focus();
@@ -55,15 +54,15 @@ test('press feedback is immediate without activating early or moving the button'
   ).toBe(true);
 });
 
-test('refresh preserves button dimensions and roster position until recovery', async ({
+test('refresh preserves button dimensions and schedule position until recovery', async ({
   page,
 }) => {
   await page.goto('/product-recipes');
   const refresh = page
     .locator('jp-button')
-    .filter({ hasText: 'Refresh roster' })
+    .filter({ hasText: 'Refresh schedule' })
     .locator('button');
-  const results = page.getByRole('region', { name: 'Roster results' });
+  const results = page.getByRole('region', { name: 'Schedule results' });
   const table = results.getByRole('table');
   await expect(table).toBeVisible();
   await page.clock.install();
@@ -77,7 +76,7 @@ test('refresh preserves button dimensions and roster position until recovery', a
   await expect(refresh).toBeDisabled();
   await expect(results).toHaveAttribute('aria-busy', 'true');
   await expect(
-    results.getByRole('progressbar', { name: 'Refreshing roster' }),
+    results.getByRole('progressbar', { name: 'Refreshing schedule' }),
   ).toBeVisible();
   expect(await refresh.boundingBox()).toEqual(buttonBefore);
   expect(await table.boundingBox()).toEqual(tableBefore);
@@ -102,11 +101,11 @@ test('refresh preserves button dimensions and roster position until recovery', a
   await page.clock.runFor(32);
   await expect(
     page.getByText(
-      'The roster could not be refreshed. Existing players remain available.',
+      'The schedule could not be refreshed. Existing rows remain available.',
     ),
   ).toBeVisible();
   await expect(refresh).toBeEnabled();
-  await expect(refresh).toHaveAccessibleName('Refresh roster');
+  await expect(refresh).toHaveAccessibleName('Refresh schedule');
   expect(await refresh.boundingBox()).toEqual(buttonBefore);
   await page
     .getByRole('button', { name: 'Retry refresh', exact: true })
@@ -207,7 +206,7 @@ test('reduced motion removes hover, switch, drawer and loading animation', async
   }
   await page.goto('/component-expansion');
   await page.getByRole('button', { name: 'Open details' }).click();
-  const drawer = page.getByRole('dialog', { name: 'Game 6 details' });
+  const drawer = page.getByRole('dialog', { name: 'Discovery Day details' });
   expect(
     await drawer.evaluate((element) => getComputedStyle(element).animationName),
   ).toBe('none');
@@ -218,12 +217,12 @@ test('reduced motion removes hover, switch, drawer and loading animation', async
   await expect(drawer).toHaveCount(0);
   await page.goto('/product-recipes');
   await expect(
-    page.getByRole('button', { name: 'Refresh roster', exact: true }),
+    page.getByRole('button', { name: 'Refresh schedule', exact: true }),
   ).toBeVisible();
   await page.clock.install();
   await page.clock.pauseAt(new Date());
   await page
-    .getByRole('button', { name: 'Refresh roster', exact: true })
+    .getByRole('button', { name: 'Refresh schedule', exact: true })
     .click();
   await page.clock.runFor(32);
   for (const selector of ['.jp-button__spinner', '.jp-progress__fill']) {

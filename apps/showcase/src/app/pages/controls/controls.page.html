@@ -1,22 +1,22 @@
-<div class="lineup-editor">
-  <header class="lineup-editor__header">
+<div class="schedule-editor">
+  <header class="schedule-editor__header">
     <jp-heading as="h1">Controls</jp-heading>
-    <p>Update the lineup and manager contact details.</p>
+    <p>Update the schedule and manager contact details.</p>
   </header>
 
   <form
-    #lineupForm="ngForm"
-    (ngSubmit)="save(lineupForm)"
+    #scheduleForm="ngForm"
+    (ngSubmit)="save(scheduleForm)"
     [attr.data-jp-density]="compact ? 'compact' : null"
   >
     <jp-card title="Manager contact">
-      <div class="lineup-editor__fields">
-        <p>The contact for this lineup.</p>
-        <div class="lineup-editor__contact">
+      <div class="schedule-editor__fields">
+        <p>The contact for this schedule.</p>
+        <div class="schedule-editor__contact">
           <jp-input
             label="Email"
             type="email"
-            placeholder="fan@rays.example"
+            placeholder="visitor@riverbend.example"
             hint="Your archive account uses this address."
             [(ngModel)]="email"
             name="email"
@@ -29,58 +29,58 @@
           />
         </div>
         <jp-textarea
-          label="Your game notes"
-          placeholder="Add lineup changes or reminders for the coaching staff."
+          label="Your visit notes"
+          placeholder="Add program changes or reminders for the museum team."
           rows="3"
           [(ngModel)]="notes"
           name="notes"
         />
-        <div class="lineup-editor__messages">
+        <div class="schedule-editor__messages">
           <jp-checkbox [(ngModel)]="subscribe" name="subscribe">
-            Get Game 6 updates
+            Get Discovery Day updates
           </jp-checkbox>
-          <p>Updates about your Game 6 collection.</p>
+          <p>Updates about your Museum collection.</p>
         </div>
       </div>
-      <div jpCardActions class="lineup-editor__footer">
+      <div jpCardActions class="schedule-editor__footer">
         <jp-button variant="primary" type="submit">Save</jp-button>
-        <jp-button variant="ghost" type="button" (click)="cancel(lineupForm)"
+        <jp-button variant="ghost" type="button" (click)="cancel(scheduleForm)"
           >Cancel</jp-button
         >
         <jp-button
-          class="lineup-editor__reset"
+          class="schedule-editor__reset"
           variant="ghost"
           type="button"
-          (click)="reset(lineupForm)"
+          (click)="reset(scheduleForm)"
           >Reset</jp-button
         >
-        <p class="lineup-editor__feedback" role="status">{{ feedback }}</p>
+        <p class="schedule-editor__feedback" role="status">{{ feedback }}</p>
       </div>
     </jp-card>
   </form>
 
   <section
-    class="lineup-editor__danger"
-    aria-labelledby="delete-lineup-heading"
+    class="schedule-editor__danger"
+    aria-labelledby="delete-schedule-heading"
   >
     <div>
-      <h2 id="delete-lineup-heading">Delete lineup</h2>
+      <h2 id="delete-schedule-heading">Delete schedule</h2>
       <p>
-        Remove this game's saved lineup. Player profiles stay in the club
-        roster.
+        Remove this program's saved schedule. Educator profiles stay in the
+        museum schedule.
       </p>
     </div>
     <jp-button
-      class="lineup-editor__delete"
+      class="schedule-editor__delete"
       variant="ghost"
       type="button"
       [disabled]="!saved"
-      (click)="deleteLineup(lineupForm)"
-      >Delete lineup</jp-button
+      (click)="deleteSchedule(scheduleForm)"
+      >Delete schedule</jp-button
     >
   </section>
 
-  <jp-disclosure class="lineup-editor__preview" title="Preview settings">
+  <jp-disclosure class="schedule-editor__preview" title="Preview settings">
     <jp-stack gap="xs">
       <jp-switch [(ngModel)]="compact" name="compact"
         >Compact density</jp-switch

@@ -50,7 +50,7 @@ const meta: Meta<JpHeading> = {
         </div>
         <div class="jp-heading-story__sample">
           <jp-heading [as]="asTag" [size]="size" [tone]="tone" [weight]="weight">
-            Game 6 archive
+            Discovery Day
           </jp-heading>
         </div>
       </div>
@@ -131,27 +131,27 @@ export const Scale: Story = {
       <div class="jp-heading-story__scale">
         <div class="jp-heading-story__row">
           <div class="jp-heading-story__eyebrow">h1</div>
-          <jp-heading as="h1">Tampa Bay Rays game day</jp-heading>
+          <jp-heading as="h1">Discovery Day</jp-heading>
         </div>
         <div class="jp-heading-story__row">
           <div class="jp-heading-story__eyebrow">h2</div>
-          <jp-heading as="h2">Tampa Bay Rays game day</jp-heading>
+          <jp-heading as="h2">Discovery Day</jp-heading>
         </div>
         <div class="jp-heading-story__row">
           <div class="jp-heading-story__eyebrow">h3</div>
-          <jp-heading as="h3">Tampa Bay Rays game day</jp-heading>
+          <jp-heading as="h3">Discovery Day</jp-heading>
         </div>
         <div class="jp-heading-story__row">
           <div class="jp-heading-story__eyebrow">h4</div>
-          <jp-heading as="h4">Tampa Bay Rays game day</jp-heading>
+          <jp-heading as="h4">Discovery Day</jp-heading>
         </div>
         <div class="jp-heading-story__row">
           <div class="jp-heading-story__eyebrow">h5</div>
-          <jp-heading as="h5">Tampa Bay Rays game day</jp-heading>
+          <jp-heading as="h5">Discovery Day</jp-heading>
         </div>
         <div class="jp-heading-story__row">
           <div class="jp-heading-story__eyebrow">h6</div>
-          <jp-heading as="h6">Tampa Bay Rays game day</jp-heading>
+          <jp-heading as="h6">Discovery Day</jp-heading>
         </div>
       </div>
     `,
@@ -182,10 +182,10 @@ export const Tones: Story = {
       </style>
 
       <div class="jp-heading-story__tones">
-        <jp-heading as="h3" tone="primary">Rays game day</jp-heading>
-        <jp-heading as="h3" tone="secondary">Starting lineup</jp-heading>
-        <jp-heading as="h3" tone="muted">Game notes</jp-heading>
-        <jp-heading as="h3" tone="disabled">Previous season</jp-heading>
+        <jp-heading as="h3" tone="primary">Riverbend museum opening</jp-heading>
+        <jp-heading as="h3" tone="secondary">Scheduled programs</jp-heading>
+        <jp-heading as="h3" tone="muted">Visit notes</jp-heading>
+        <jp-heading as="h3" tone="disabled">Previous events</jp-heading>
       </div>
     `,
   }),

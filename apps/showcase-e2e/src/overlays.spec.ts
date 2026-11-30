@@ -9,7 +9,7 @@ test.describe('feedback overlays', () => {
 
     const shell = page.locator('jp-app-shell');
     await expect(shell).toBeVisible();
-    await expect(page.locator('h1')).toContainText('Club alerts');
+    await expect(page.locator('h1')).toContainText('Museum alerts');
 
     await page.getByRole('button', { name: 'Remove from collection' }).click();
     const dialog = page.getByRole('dialog', {
@@ -27,6 +27,6 @@ test.describe('feedback overlays', () => {
     await page.goto('/overlays');
 
     await page.getByRole('button', { name: 'Success', exact: true }).click();
-    await expect(page.locator('jp-toast')).toContainText('Game notes saved');
+    await expect(page.locator('jp-toast')).toContainText('Visit notes saved');
   });
 });

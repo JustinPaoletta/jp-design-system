@@ -1,7 +1,7 @@
 <div class="page">
   <jp-page-header
-    title="Game 6 collection"
-    description="Organize your Game 6 notes and revisit the highlights."
+    title="Museum collection"
+    description="Organize your visit notes and revisit the highlights."
   />
   <jp-card title="Collection priorities">
     <div class="toolbar">
@@ -18,23 +18,20 @@
       (orderChange)="save($event)"
     />
   </jp-card>
-  <jp-card title="Remembering Game 6">
+  <jp-card title="Remembering Discovery Day">
     <p>
-      Revisit the score, the final out and the celebration. Navigation keeps
-      your place and does not rotate automatically.
+      Explore exhibits and save visit notes. The carousel keeps your place until
+      you move to another slide.
     </p>
     <jp-carousel
       id="workspace-guide"
-      label="Game 6 highlights"
+      label="museum events"
       [index]="slide()"
       (indexChange)="slide.set($event)"
     >
-      <ng-template jpCarouselSlide="team" label="Share this game">
-        <h2>Share this game</h2>
-        <p>
-          Keep the score, photographs and highlights together in your Game 6
-          collection.
-        </p>
+      <ng-template jpCarouselSlide="team" label="Share your visit plan">
+        <h2>Share your visit plan</h2>
+        <p>Share the exhibits and programs you plan to visit.</p>
         <jp-button
           variant="secondary"
           (click)="action.set('Sharing details opened')"
@@ -44,10 +41,10 @@
       <ng-template jpCarouselSlide="priorities" label="Set priorities">
         <h2>Set priorities</h2>
         <p>
-          Richie Palacios opened the scoring. Junior Caminero and Yandy Díaz
-          added two-run home runs. Write down the moment you want to remember.
+          A stream table shows how moving water changes a riverbed. Record what
+          you noticed.
         </p>
-        <label for="workspace-note">Your game note</label
+        <label for="workspace-note">Your visit note</label
         ><input
           id="workspace-note"
           [value]="note()"
@@ -56,10 +53,7 @@
       </ng-template>
       <ng-template jpCarouselSlide="review" label="Review progress">
         <h2>Review progress</h2>
-        <p>
-          Liam Hicks caught the final out. Tampa Bay won 7–3 and claimed the
-          American League pennant, four games to two.
-        </p>
+        <p>Check the program times and save your notes before you leave.</p>
         <jp-button
           variant="secondary"
           (click)="action.set('Collection note saved for this session')"

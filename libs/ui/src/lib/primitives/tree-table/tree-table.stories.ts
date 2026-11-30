@@ -6,25 +6,25 @@ import { JpTreeTable, type JpTreeTableRow } from './tree-table';
 const rows: readonly JpTreeTableRow[] = [
   {
     key: 'website',
-    label: '2026 Rays',
-    cells: { owner: 'Kevin Cash', hours: 26 },
+    label: 'Riverbend Science Museum',
+    cells: { owner: 'Devon Brooks', hours: 26 },
     children: [
       {
         key: 'design',
-        label: 'Position players',
-        cells: { owner: 'Yandy Díaz', hours: 14 },
+        label: 'Gallery team',
+        cells: { owner: 'Samira Reed', hours: 14 },
         children: [
           {
             key: 'landing',
-            label: 'Infield',
-            cells: { owner: 'Yandy Díaz', hours: 6 },
+            label: 'River Lab',
+            cells: { owner: 'Samira Reed', hours: 6 },
           },
         ],
       },
       {
         key: 'engineering',
-        label: 'Pitchers',
-        cells: { owner: 'Freddy Peralta', hours: 12 },
+        label: 'Planetarium team',
+        cells: { owner: 'Maya Chen', hours: 12 },
       },
     ],
   },
@@ -36,8 +36,8 @@ const rows: readonly JpTreeTableRow[] = [
   },
 ];
 const columns = [
-  { key: 'owner', header: 'Featured player' },
-  { key: 'hours', header: 'Players', align: 'end' as const },
+  { key: 'owner', header: 'Program lead' },
+  { key: 'hours', header: 'Educators', align: 'end' as const },
 ];
 @Component({
   selector: 'jp-tree-table-story',
@@ -46,7 +46,7 @@ const columns = [
   template: `
     <jp-tree-table
       id="story-projects"
-      caption="2026 Rays roster"
+      caption="Museum collection"
       nameHeader="Group"
       [rows]="rows"
       [columns]="columns"
@@ -72,7 +72,7 @@ const meta: Meta<JpTreeTable> = {
   parameters: { layout: 'padded' },
   args: {
     id: 'tree-table-states',
-    caption: '2026 Rays roster',
+    caption: 'Museum collection',
     nameHeader: 'Group',
     rows,
     columns,
@@ -85,30 +85,30 @@ export const ProjectBreakdown: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Expand 2026 Rays' }),
+      canvas.getByRole('button', { name: 'Expand Riverbend Science Museum' }),
     );
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Expand Position players' }),
+      canvas.getByRole('button', { name: 'Expand Gallery team' }),
     );
     await expect(
       canvas.getByRole('rowheader', {
-        name: '2026 Rays / Position players / Infield',
+        name: 'Riverbend Science Museum / Gallery team / River Lab',
       }),
     ).toBeVisible();
     await userEvent.click(
-      canvas.getByRole('checkbox', { name: 'Select Infield' }),
+      canvas.getByRole('checkbox', { name: 'Select River Lab' }),
     );
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Collapse 2026 Rays' }),
+      canvas.getByRole('button', { name: 'Collapse Riverbend Science Museum' }),
     );
     await expect(canvas.getByRole('status')).toHaveTextContent(
       'Selected groups: 1',
     );
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Expand 2026 Rays' }),
+      canvas.getByRole('button', { name: 'Expand Riverbend Science Museum' }),
     );
     await expect(
-      canvas.getByRole('checkbox', { name: 'Select Infield' }),
+      canvas.getByRole('checkbox', { name: 'Select River Lab' }),
     ).toBeChecked();
   },
 };

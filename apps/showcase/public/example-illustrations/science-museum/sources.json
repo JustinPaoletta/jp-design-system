@@ -1,0 +1,36 @@
+{
+  "generator": "OpenAI image generation",
+  "subject": "Fictional Riverbend Science Museum",
+  "assets": [
+    {
+      "file": "planetarium.webp",
+      "prompt": "Create a premium editorial illustration for the fictional Riverbend Science Museum. Style across a coordinated set: elegant painterly graphic-novel rendering, clean shapes, finely grained ink and paper texture, mature science-publication art direction, rich ink navy shadows, teal, cobalt and amber highlights, high legibility at card size. No visible text, letters, logos, signature, watermark, border, typography, or fake UI. Deliver one polished image, no collage. Wide 3:2 illustration. Inside a full-dome planetarium, a projection of Saturn and a star field arcs over silhouettes of a small seated audience. Saturn is centered above the frame midpoint and comfortably inside the middle two-thirds. Fine rings, softly lit navy seating, amber aisle lights. Striking and believable, with a clear value hierarchy. No real-world building reference.",
+      "sha256": "d6af3eb395345cdcae7d392d388cfadf72441b7d9fa41fe820fd291deff1c92c",
+      "originalSha256": "1c47ff7c1e5c26b32cdc2ace101ab28202407a72c67b20d4b4673685b9632182"
+    },
+    {
+      "file": "river-lab.webp",
+      "prompt": "Create a premium editorial illustration for the fictional Riverbend Science Museum. Style across a coordinated set: elegant painterly graphic-novel rendering, clean shapes, finely grained ink and paper texture, mature science-publication art direction, rich ink navy shadows, teal, cobalt and amber highlights, high legibility at card size. No visible text, letters, logos, signature, watermark, border, typography, or fake UI. Deliver one polished image, no collage. Wide 3:2 illustration. An indoor river science exhibit with a dynamic clear-sided shallow stream table, visible rocks and miniature river bends, one educator showing two visitors how sediment moves. A reflective teal current is the focal point, with the people smaller and warm museum lighting. Hands readable and natural. No signs or labels.",
+      "sha256": "fdb1dd3ece79f13151020c1e1aad33f9c24f4e993acc81c7db4e47c516eee734",
+      "originalSha256": "fdca03055604d64a9443be557cd03130d146fcee929951c27f1547a01bfda538"
+    },
+    {
+      "file": "maya-chen.webp",
+      "prompt": "Create a premium editorial illustration for the fictional Riverbend Science Museum. Style across a coordinated set: elegant painterly graphic-novel rendering, clean shapes, finely grained ink and paper texture, mature science-publication art direction, rich ink navy shadows, teal, cobalt and amber highlights, high legibility at card size. No visible text, letters, logos, signature, watermark, border, typography, or fake UI. Deliver one polished image, no collage. Square 1:1 illustrated staff headshot. A fictional East Asian woman around 40 with a straight black bob, round amber glasses and a welcoming, closed-mouth smile, wearing a teal overshirt. Rich slate-blue background. Shoulders visible, face centered, clean and clearly identifiable in a circular avatar crop. Give her distinct strong features and a generous margin around her hair.",
+      "sha256": "eafdccd0c79496b3347ff9575588588e838d0748316a1712e17254df43fc4f16",
+      "originalSha256": "ce11419a40a7266ce8974dad829f68d705f2154b5ad1bfa27aa937d200c005aa"
+    },
+    {
+      "file": "samira-reed.webp",
+      "prompt": "Create a premium editorial illustration for the fictional Riverbend Science Museum. Style across a coordinated set: elegant painterly graphic-novel rendering, clean shapes, finely grained ink and paper texture, mature science-publication art direction, rich ink navy shadows, teal, cobalt and amber highlights, high legibility at card size. No visible text, letters, logos, signature, watermark, border, typography, or fake UI. Deliver one polished image, no collage. Square 1:1 illustrated staff headshot. A fictional dark-skinned Black woman around 30 with high natural textured hair, warm brown eyes, and a broad smile, in a cobalt blazer. Muted warm ochre background. Shoulders visible, face centered, clean and clearly identifiable in a circular avatar crop. Give her distinct features and ample space above her hair.",
+      "sha256": "94fb2369251eeeb84c10357383e7036b766b6b84a426b046cc4610668ebff8f8",
+      "originalSha256": "48f1b306ebdcd40303b609ea3ebffcaba43e6e65bf4d4dc83cc9f97653bf244e"
+    },
+    {
+      "file": "eli-torres.webp",
+      "prompt": "Create a premium editorial illustration for the fictional Riverbend Science Museum. Style across a coordinated set: elegant painterly graphic-novel rendering, clean shapes, finely grained ink and paper texture, mature science-publication art direction, rich ink navy shadows, teal, cobalt and amber highlights, high legibility at card size. No visible text, letters, logos, signature, watermark, border, typography, or fake UI. Deliver one polished image, no collage. Square 1:1 illustrated staff headshot. A fictional Latino man around 45 with salt-and-pepper swept-back hair, stubble, a long face and a subtle half smile, in a burgundy work shirt. Muted indigo-gray background. Shoulders visible, face centered, clean and clearly identifiable in a circular avatar crop. Distinct angular features.",
+      "sha256": "0582f3d8a8fb78b4cd690695f1857d751b78715a2a69f2ce38bf67deb8491a47",
+      "originalSha256": "fd7b62ccffd27a477d110da122a3551fed7e20a33ef1f54f52866e96e99a84b4"
+    }
+  ]
+}

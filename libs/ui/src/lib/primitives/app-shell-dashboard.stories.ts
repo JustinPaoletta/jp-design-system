@@ -1,4 +1,4 @@
-import { GAME_SIX_INNINGS, GAME_SIX_SCORE_SERIES } from './game-six.example';
+import { MUSEUM_HOURS, MUSEUM_VISIT_SERIES } from './science-museum.example';
 import { signal } from '@angular/core';
 import type { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
@@ -43,8 +43,8 @@ const meta: Meta<AppShellDashboardArgs> = {
     const mobileNavOpen = signal(Boolean(args.mobileNavOpen));
     return {
       props: {
-        sessionLabels: GAME_SIX_INNINGS,
-        sessionSeries: GAME_SIX_SCORE_SERIES,
+        sessionLabels: MUSEUM_HOURS,
+        sessionSeries: MUSEUM_VISIT_SERIES,
         sidebarCollapsed,
         mobileNavOpen,
         onSidebarCollapsedChange(next: boolean) {
@@ -94,7 +94,7 @@ const meta: Meta<AppShellDashboardArgs> = {
         (sidebarCollapsedChange)="onSidebarCollapsedChange($event)"
         (mobileNavOpenChange)="onMobileNavOpenChange($event)"
       >
-        <span jpAppShellBrand>Tampa Bay Rays</span>
+        <span jpAppShellBrand>Riverbend Science Museum</span>
         <nav jpAppShellSidebar aria-label="Primary">
           <jp-stack gap="2xs">
             <jp-app-shell-nav-item
@@ -134,21 +134,21 @@ const meta: Meta<AppShellDashboardArgs> = {
         </nav>
 
         <main jpAppShellMain>
-<div class="dashboard-topbar"><span>Rays / 2026 ALCS</span><span class="dashboard-avatar" aria-label="Yandy Díaz">YD</span></div>
+<div class="dashboard-topbar"><span>Riverbend / Discovery Day</span><span class="dashboard-avatar" aria-label="Samira Reed">SR</span></div>
 <section class="dashboard" aria-labelledby="overview-title">
-  <header class="dashboard-heading"><div><h1 id="overview-title">American League champions</h1><p>Tampa Bay Rays vs. Cleveland Guardians.</p></div><span class="dashboard-period">Final · 9 innings</span></header>
-  <dl class="dashboard-metrics"><div><dt>Runs scored</dt><dd>7</dd></div><div><dt>Hits</dt><dd>7</dd></div><div><dt>Errors</dt><dd>0</dd></div></dl>
+  <header class="dashboard-heading"><div><h1 id="overview-title">Discovery Day</h1><p>Check-ins and program activity at Riverbend Science Museum.</p></div><span class="dashboard-period">10 a.m. to 6 p.m.</span></header>
+  <dl class="dashboard-metrics"><div><dt>Check-ins</dt><dd>784</dd></div><div><dt>Programs</dt><dd>9</dd></div><div><dt>Booked out</dt><dd>2</dd></div></dl>
   <div class="dashboard-panels">
-    <section class="dashboard-panel"><jp-chart id="overview-sessions" label="Game 6 · Cumulative runs" description="Rays 7 (solid) · Guardians 3 (dashed)" type="line" [controlsCollapsed]="true" [labels]="sessionLabels" [series]="sessionSeries" [activeIndex]="8" [formatOptions]="{ maximumFractionDigits: 0 }" style="--jp-chart-plot-height:13rem"></jp-chart></section>
-    <section class="dashboard-panel"><h2>The turning points</h2><ol class="dashboard-activity">
-      <li><span class="dashboard-dot" aria-hidden="true"></span><time datetime="2026-10-19">9th</time><span>Hicks catches the final out. Tampa Bay wins the pennant.</span></li>
-      <li><span class="dashboard-dot" aria-hidden="true"></span><time datetime="2026-10-19">8th</time><span>Díaz hits a two-run home run. Rays lead 7–3.</span></li>
-      <li><span class="dashboard-dot" aria-hidden="true"></span><time datetime="2026-10-19">8th</time><span>Kelly strikes out Rocchio with the bases loaded.</span></li>
-      <li><span class="dashboard-dot dashboard-dot-neutral" aria-hidden="true"></span><time datetime="2026-10-19">7th</time><span>Caminero hits a two-run home run. Rays lead 5–1.</span></li>
-      <li><span class="dashboard-dot dashboard-dot-warning" aria-hidden="true"></span><time datetime="2026-10-19">2nd</time><span>Palacios doubles home two runs.</span></li>
+    <section class="dashboard-panel"><jp-chart id="overview-sessions" label="Check-ins throughout the day" description="Galleries 470. Labs 314." type="line" [controlsCollapsed]="true" [labels]="sessionLabels" [series]="sessionSeries" [activeIndex]="8" [formatOptions]="{ maximumFractionDigits: 0 }" style="--jp-chart-plot-height:13rem"></jp-chart></section>
+    <section class="dashboard-panel"><h2>Activity</h2><ol class="dashboard-activity">
+      <li><span class="dashboard-dot" aria-hidden="true"></span><time datetime="2026-10-19T18:00:00-04:00">18:00</time><span>Discovery Day closes with 784 check-ins.</span></li>
+      <li><span class="dashboard-dot" aria-hidden="true"></span><time datetime="2026-10-19T16:00:00-04:00">16:00</time><span>Visitors gather at the River Lab stream table.</span></li>
+      <li><span class="dashboard-dot" aria-hidden="true"></span><time datetime="2026-10-19T15:00:00-04:00">15:00</time><span>The afternoon Saturn show fills.</span></li>
+      <li><span class="dashboard-dot dashboard-dot-neutral" aria-hidden="true"></span><time datetime="2026-10-19T11:30:00-04:00">11:30</time><span>The first Light Lab session fills.</span></li>
+      <li><span class="dashboard-dot dashboard-dot-warning" aria-hidden="true"></span><time datetime="2026-10-19T10:30:00-04:00">10:30</time><span>The first planetarium show starts.</span></li>
     </ol></section>
   </div>
-  <section class="dashboard-summary"><h2>Game notes</h2><div class="dashboard-insights"><div><h3>The Rays win 7–3.</h3><p>The Rays scored seven runs on seven hits with no errors.</p></div><div><h3>ALCS: 4 games to 2.</h3><p>Tampa Bay clinched its third American League pennant at home.</p></div><small class="dashboard-updated">Final<br>Oct 19, 2026</small></div></section>
+  <section class="dashboard-summary"><h2>Visit notes</h2><div class="dashboard-insights"><div><h3>The galleries saw 470 check-ins.</h3><p>Check-ins were highest between noon and 2 p.m.</p></div><div><h3>Two programs filled.</h3><p>The afternoon Saturn show and the first Light Lab session reached capacity.</p></div><small class="dashboard-updated">Updated<br>Oct 19, 2026</small></div></section>
 </section>
         </main>
       </jp-app-shell>

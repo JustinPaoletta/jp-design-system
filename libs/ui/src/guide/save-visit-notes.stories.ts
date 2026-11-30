@@ -28,7 +28,7 @@ import {
 } from '../index';
 
 @Component({
-  selector: 'jp-guide-save-game-notes',
+  selector: 'jp-guide-save-visit-notes',
   imports: [
     ReactiveFormsModule,
     JpButton,
@@ -41,10 +41,10 @@ import {
     JpText,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './save-game-notes.html',
+  templateUrl: './save-visit-notes.html',
   styles: ':host { display: block; max-inline-size: 36rem; }',
 })
-class SaveGameNotes {
+class SaveVisitNotes {
   private readonly injector = inject(Injector);
   private readonly destroyRef = inject(DestroyRef);
   private readonly summary = viewChild(JpErrorSummary);
@@ -86,12 +86,12 @@ class SaveGameNotes {
 }
 
 const meta = {
-  title: 'Compositions/Save Game Notes',
-  component: SaveGameNotes,
-} satisfies Meta<SaveGameNotes>;
+  title: 'Compositions/Save Visit Notes',
+  component: SaveVisitNotes,
+} satisfies Meta<SaveVisitNotes>;
 
 export default meta;
-type Story = StoryObj<SaveGameNotes>;
+type Story = StoryObj<SaveVisitNotes>;
 
 export const Default: Story = {};
 
@@ -105,7 +105,7 @@ export const SaveAndRetry: Story = {
       await canvas.findByRole('link', { name: 'Enter a note title.' }),
     );
     await expect(title).toHaveFocus();
-    await userEvent.type(title, 'Game 6 lineup');
+    await userEvent.type(title, 'Discovery Day schedule');
     await userEvent.click(save);
     await expect(
       canvas.getByRole('button', { name: 'Saving notes' }),
@@ -113,7 +113,7 @@ export const SaveAndRetry: Story = {
     await expect(
       await canvas.findByText('Notes could not be saved.'),
     ).toBeVisible();
-    await expect(title).toHaveValue('Game 6 lineup');
+    await expect(title).toHaveValue('Discovery Day schedule');
     await userEvent.click(canvas.getByRole('button', { name: 'Retry save' }));
     await expect(await canvas.findByText('Notes saved.')).toBeVisible();
   },

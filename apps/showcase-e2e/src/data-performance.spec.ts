@@ -21,20 +21,20 @@ test('chart renders real pixels, legend controls, category inspection and equiva
       return painted;
     }),
   ).toBeGreaterThan(1000);
-  await page.getByRole('button', { name: 'Rays' }).click();
-  await expect(page.getByRole('button', { name: 'Rays' })).toHaveAttribute(
+  await page.getByRole('button', { name: 'Galleries' }).click();
+  await expect(page.getByRole('button', { name: 'Galleries' })).toHaveAttribute(
     'aria-pressed',
     'false',
   );
   await page.getByRole('combobox', { name: 'Inspect category' }).click();
-  await page.getByRole('option', { name: '9th', exact: true }).click();
+  await page.getByRole('option', { name: '6 p.m.', exact: true }).click();
   await expect(
     page.getByRole('combobox', { name: 'Inspect category' }),
-  ).toHaveText('9th');
-  await expect(page.locator('jp-chart dl')).toContainText('3');
+  ).toHaveText('6 p.m.');
+  await expect(page.locator('jp-chart dl')).toContainText('314');
   await page.getByText('View chart data', { selector: 'summary' }).click();
   await expect(
-    page.getByRole('table', { name: 'Game 6 · Cumulative runs' }),
+    page.getByRole('table', { name: 'Check-ins throughout the day' }),
   ).toBeVisible();
   await page.getByRole('button', { name: 'Show line chart' }).click();
   await expect(
@@ -49,14 +49,17 @@ test('10,000-row table bounds DOM, reaches final rows and retains cross-window s
   page,
 }) => {
   const table = page.locator('jp-virtual-table');
-  const frame = table.getByRole('region', { name: '2026 Rays roster' });
+  const frame = table.getByRole('region', { name: 'Museum collection' });
   expect(await table.locator('tr[data-row-index]').count()).toBeLessThan(30);
   await expect(table.getByRole('table')).toHaveAttribute(
     'aria-rowcount',
     '10001',
   );
   await table
-    .getByRole('checkbox', { name: 'Select Ben Williamson 00001', exact: true })
+    .getByRole('checkbox', {
+      name: 'Select Brass refractor 00001',
+      exact: true,
+    })
     .check();
   const geometry = await table
     .locator('tr[data-row-index]')
@@ -67,18 +70,18 @@ test('10,000-row table bounds DOM, reaches final rows and retains cross-window s
     e.scrollTop = e.scrollHeight;
   });
   await expect(
-    table.getByRole('cell', { name: 'Kevin Kelly 10000', exact: true }),
+    table.getByRole('cell', { name: 'Lunar map 10000', exact: true }),
   ).toBeVisible();
   await table
-    .getByRole('checkbox', { name: 'Select Kevin Kelly 10000', exact: true })
+    .getByRole('checkbox', { name: 'Select Lunar map 10000', exact: true })
     .check();
-  await expect(page.getByRole('status')).toContainText('2 players selected');
+  await expect(page.getByRole('status')).toContainText('2 objects selected');
   await frame.evaluate((e) => {
     e.scrollTop = 0;
   });
   await expect(
     table.getByRole('checkbox', {
-      name: 'Select Ben Williamson 00001',
+      name: 'Select Brass refractor 00001',
       exact: true,
     }),
   ).toBeChecked();
@@ -104,13 +107,13 @@ test('paginated alternative exposes every row and controlled sorting', async ({
   );
   await table.getByRole('button', { name: 'Last page', exact: true }).click();
   await expect(
-    table.getByRole('cell', { name: 'Kevin Kelly 10000', exact: true }),
+    table.getByRole('cell', { name: 'Lunar map 10000', exact: true }),
   ).toBeVisible();
   await table.getByRole('button', { name: 'Row', exact: true }).click();
   await table.getByRole('button', { name: 'Row', exact: true }).click();
   await table.getByRole('button', { name: 'First page', exact: true }).click();
   await expect(table.locator('jp-table tbody tr').first()).toContainText(
-    'Kevin Kelly 10000',
+    'Lunar map 10000',
   );
 });
 test('zero overscan covers the full viewport across sticky-header and partial-row boundaries', async ({
@@ -189,10 +192,10 @@ test('choosing an active table mode preserves its scrolled window and native pag
     .getByRole('button', { name: 'Paginated rows', exact: true })
     .click();
   await expect(
-    table.getByRole('cell', { name: 'Kevin Kelly 10000', exact: true }),
+    table.getByRole('cell', { name: 'Lunar map 10000', exact: true }),
   ).toBeVisible();
   await expect(table.locator('jp-table tbody tr').first()).toContainText(
-    'Nick Martinez 09951',
+    'Saturn model 09951',
   );
 });
 test('consumer sorting recovers focused checkbox before its row is recycled', async ({
@@ -201,7 +204,7 @@ test('consumer sorting recovers focused checkbox before its row is recycled', as
   const table = page.locator('jp-virtual-table');
   const frame = table.locator('.frame');
   const checkbox = table.getByRole('checkbox', {
-    name: 'Select Ben Williamson 00001',
+    name: 'Select Brass refractor 00001',
     exact: true,
   });
   const requests = table.getByRole('columnheader', {
@@ -235,7 +238,11 @@ test('virtualization measurement records native full-table baseline and bounded 
     table.append(body);
     for (let i = 0; i < 10000; i++) {
       const row = document.createElement('tr');
-      for (const text of ['Player ' + i, 'Pitcher', String(i * 17)]) {
+      for (const text of [
+        'Educator ' + i,
+        'Planetarium educator',
+        String(i * 17),
+      ]) {
         const cell = document.createElement('td');
         cell.textContent = text;
         row.append(cell);
@@ -307,8 +314,8 @@ test('mobile RTL analytics remain readable and scroll without page overflow', as
   if (!choiceBounds) throw new Error('Expected category choices');
   expect(choiceBounds.x).toBeGreaterThanOrEqual(0);
   expect(choiceBounds.x + choiceBounds.width).toBeLessThanOrEqual(390);
-  await page.getByRole('option', { name: '9th', exact: true }).click();
-  await expect(page.locator('jp-chart dl')).toContainText('9th');
+  await page.getByRole('option', { name: '6 p.m.', exact: true }).click();
+  await expect(page.locator('jp-chart dl')).toContainText('6 p.m.');
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
@@ -320,5 +327,5 @@ test('mobile RTL analytics remain readable and scroll without page overflow', as
   });
   await expect(
     page.locator('jp-virtual-table tr[data-row-index]').last(),
-  ).toContainText('Kevin Kelly 10000');
+  ).toContainText('Lunar map 10000');
 });

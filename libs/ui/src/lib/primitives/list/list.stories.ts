@@ -26,21 +26,21 @@ const meta: Meta<JpList> = {
     items: [
       {
         id: 'a',
-        title: 'Freddy Peralta',
-        description: 'Pitcher · Active roster',
-        meta: 'Starter',
+        title: 'Maya Chen',
+        description: 'Planetarium educator · Active schedule',
+        meta: 'Scheduled',
       },
       {
         id: 'b',
-        title: 'Yandy Díaz',
-        description: 'Designated hitter · Game 6 starter',
-        meta: 'Home run',
+        title: 'Samira Reed',
+        description: 'River Lab educator · On duty',
+        meta: 'Confirmed',
       },
       {
         id: 'c',
-        title: 'Taylor Walls',
-        description: 'Shortstop · Active roster',
-        meta: 'Starter',
+        title: 'Nora Patel',
+        description: 'Program coordinator · Active schedule',
+        meta: 'Scheduled',
       },
     ],
   },
@@ -50,7 +50,7 @@ type Story = StoryObj<JpList>;
 export const Default: Story = {
   render: (args) => ({
     props: args,
-    template: `<jp-card title="Game 6 players">
+    template: `<jp-card title="Discovery Day educators">
       <jp-list [items]="items">
         <ng-template jpListItem let-player>
           <div style="display:flex;align-items:center;gap:var(--jp-space-sm);min-inline-size:0;flex:1 1 9rem">
@@ -60,7 +60,7 @@ export const Default: Story = {
               <p style="margin:var(--jp-space-2xs) 0 0;color:var(--jp-color-text-secondary);font-size:var(--jp-font-size-caption)">{{player.description}}</p>
             </div>
           </div>
-          <jp-badge [tone]="player.meta === 'Starter' ? 'success' : 'warning'" size="sm">{{player.meta}}</jp-badge>
+          <jp-badge [tone]="player.meta === 'Scheduled' ? 'success' : 'warning'" size="sm">{{player.meta}}</jp-badge>
         </ng-template>
       </jp-list>
     </jp-card>`,

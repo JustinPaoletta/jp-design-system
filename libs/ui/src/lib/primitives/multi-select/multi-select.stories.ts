@@ -17,10 +17,10 @@ const meta: Meta<JpMultiSelect> = {
   component: JpMultiSelect,
   parameters: { layout: 'padded' },
   args: {
-    label: 'Players',
+    label: 'Educators',
     options: [
-      { value: 'ada', label: 'Freddy Peralta' },
-      { value: 'grace', label: 'Yandy Díaz' },
+      { value: 'ada', label: 'Maya Chen' },
+      { value: 'grace', label: 'Samira Reed' },
       { value: 'blocked', label: 'Unavailable', disabled: true },
     ],
   },
@@ -30,7 +30,7 @@ type Story = StoryObj<JpMultiSelect>;
 export const Default: Story = {};
 export const Disabled: Story = { args: { disabled: true } };
 export const Invalid: Story = {
-  args: { error: 'Select at least one player for the drill.' },
+  args: { error: 'Select at least one educator for the program.' },
 };
 export const Loading: Story = { args: { loading: true } };
 
@@ -43,10 +43,10 @@ export const Selected: Story = {
 export const OpenOptions: Story = {
   play: async ({ canvasElement }) => {
     await userEvent.click(
-      within(canvasElement).getByRole('combobox', { name: 'Players' }),
+      within(canvasElement).getByRole('combobox', { name: 'Educators' }),
     );
     await expect(
-      within(document.body).getByRole('listbox', { name: 'Players' }),
+      within(document.body).getByRole('listbox', { name: 'Educators' }),
     ).toBeVisible();
   },
 };

@@ -71,21 +71,21 @@ export class ProductRecipesPage {
   private readonly timers = new Set<ReturnType<typeof setTimeout>>();
   readonly tab = signal('services');
   readonly tabs = [
-    { value: 'services', label: 'Players' },
+    { value: 'services', label: 'Educators' },
     { value: 'settings', label: 'Settings' },
   ];
   readonly breadcrumbs = [
     { label: 'Dashboard', href: '/layout-dashboard' },
-    { label: 'Club workflows' },
+    { label: 'Museum workflows' },
   ];
   readonly regions = [
-    { value: 'us', label: 'Pitcher' },
-    { value: 'eu', label: 'Catcher' },
-    { value: 'ap', label: 'Shortstop' },
+    { value: 'us', label: 'Planetarium educator' },
+    { value: 'eu', label: 'Visitor services' },
+    { value: 'ap', label: 'Program coordinator' },
   ];
   readonly plans = [
-    { value: 'standard', label: 'Club member' },
-    { value: 'priority', label: 'Season pass' },
+    { value: 'standard', label: 'Museum member' },
+    { value: 'priority', label: 'Annual pass' },
   ];
   readonly form = new FormGroup({
     email: new FormControl('', {
@@ -130,15 +130,15 @@ export class ProductRecipesPage {
   readonly selected = signal<readonly JpTableRowKey[]>([]);
   readonly sort = signal<JpTableSort | null>(null);
   readonly columns = [
-    { key: 'name', header: 'Player', sortable: true },
+    { key: 'name', header: 'Educator', sortable: true },
     { key: 'status', header: 'Status', sortable: true },
   ];
   readonly records = signal<Record<string, JpTableCellValue>[]>([
-    { id: 'payments', name: 'Freddy Peralta', status: 'Starter' },
-    { id: 'search', name: 'Yandy Díaz', status: 'Home run' },
-    { id: 'billing', name: 'Taylor Walls', status: 'Starter' },
-    { id: 'events', name: 'Junior Caminero', status: 'Starter' },
-    { id: 'media', name: 'Bryan Baker', status: 'Relief' },
+    { id: 'payments', name: 'Maya Chen', status: 'Scheduled' },
+    { id: 'search', name: 'Samira Reed', status: 'Confirmed' },
+    { id: 'billing', name: 'Nora Patel', status: 'Scheduled' },
+    { id: 'events', name: 'Eli Torres', status: 'Scheduled' },
+    { id: 'media', name: 'Theo Price', status: 'On call' },
   ]);
   readonly filtered = computed(() => {
     const query = this.search().trim().toLowerCase();
@@ -222,7 +222,7 @@ export class ProductRecipesPage {
       this.loading.set(false);
       this.loadError.set(
         failed
-          ? 'The roster could not be refreshed. Existing players remain available.'
+          ? 'The schedule could not be refreshed. Existing rows remain available.'
           : '',
       );
     });
@@ -235,7 +235,7 @@ export class ProductRecipesPage {
       this.deleting.set(false);
       if (failed) {
         this.deleteError.set(
-          'The selected players could not be removed. Try again.',
+          'The selected educators could not be removed. Try again.',
         );
         return;
       }

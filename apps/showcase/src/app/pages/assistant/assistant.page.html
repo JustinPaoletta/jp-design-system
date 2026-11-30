@@ -1,25 +1,25 @@
 <div class="example-page">
   <header class="example-page__header">
-    <jp-heading as="h1">Game 6 companion</jp-heading>
-    <p>Answers come from the verified Game 6 record.</p>
+    <jp-heading as="h1">Discovery Day companion</jp-heading>
+    <p>Answers come from the sample museum schedule.</p>
   </header>
   <div class="example-page__cards">
-    <jp-card title="Explore Game 6">
-      <p>Ask about the final score, lineup, home runs or final out.</p>
+    <jp-card title="Explore Discovery Day">
+      <p>Ask about museum hours, program times, or accessibility.</p>
       <jp-inline jpCardActions gap="sm" wrap="true">
         <jp-button
           type="button"
           variant="primary"
           jpAssistantTrigger
           [jpAssistantContext]="deploymentContext"
-          >Ask about the game</jp-button
+          >Ask about your visit</jp-button
         >
         <jp-button
           type="button"
           variant="secondary"
           jpAssistantTrigger
           [jpAssistantContext]="tableRowContext"
-          >Ask about Freddy Peralta</jp-button
+          >Ask about Maya Chen</jp-button
         >
         <jp-button
           type="button"
@@ -27,15 +27,15 @@
           jpAssistantTrigger
           [jpAssistantContext]="filterContext"
           [jpAssistantClearMessages]="true"
-          >Ask about the roster</jp-button
+          >Ask about program times</jp-button
         >
       </jp-inline>
     </jp-card>
-    <jp-card title="Game summary">
-      <p>Read a summary of the Rays 7–3 win over the Guardians.</p>
+    <jp-card title="Visit summary">
+      <p>Review the programs and attendance for Discovery Day.</p>
       <jp-inline jpCardActions gap="sm" wrap="true" align="center">
         <jp-button type="button" variant="secondary" (click)="seedToneDemo()"
-          >Load game summary</jp-button
+          >Load visit summary</jp-button
         >
         <p class="example-page__status" role="status">
           Last question: {{ lastReply }}
@@ -46,8 +46,8 @@
 </div>
 
 <jp-assistant-panel
-  title="Game 6 companion"
-  emptyTitle="Ask about the lineup"
-  emptyDescription="Ask about players, the final score or the ALCS."
+  title="Discovery Day companion"
+  emptyTitle="Ask about your visit"
+  emptyDescription="Ask about museum hours, program times, or accessibility."
   (messageSubmit)="onMessageSubmit($event)"
 />

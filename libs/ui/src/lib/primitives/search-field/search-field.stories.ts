@@ -15,19 +15,19 @@ const meta: Meta<JpSearchField> = {
   ],
   component: JpSearchField,
   parameters: { layout: 'padded' },
-  args: { label: 'Search game collections', placeholder: 'Search by name' },
+  args: { label: 'Search museum collection', placeholder: 'Search by name' },
 };
 export default meta;
 type Story = StoryObj<JpSearchField>;
 export const Default: Story = {};
 export const Disabled: Story = { args: { disabled: true } };
 export const Invalid: Story = {
-  args: { error: 'Enter at least two letters from the club name.' },
+  args: { error: 'Enter at least two letters from the museum name.' },
 };
 
 export const Populated: Story = {
   render: (args) => ({
     props: args,
-    template: `<jp-search-field [label]="label" [ngModel]="'Rays'" />`,
+    template: `<jp-search-field [label]="label" [ngModel]="'Riverbend'" />`,
   }),
 };

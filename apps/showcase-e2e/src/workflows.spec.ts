@@ -12,7 +12,7 @@ test('workflows: commands filter metadata, skip disabled options, run, and resto
   const search = page.getByRole('combobox', { name: 'Search commands' });
   await expect(search).toBeFocused();
   await expect(
-    page.getByRole('option', { name: 'Archive club' }),
+    page.getByRole('option', { name: 'Archive program' }),
   ).toBeDisabled();
   await search.fill('dashboard');
   await expect(
@@ -45,7 +45,7 @@ test('workflows: commands filter metadata, skip disabled options, run, and resto
 test('workflows: context actions support pointer, keyboard and visible alternatives', async ({
   page,
 }) => {
-  const region = page.getByRole('group', { name: 'Game 6 notes', exact: true });
+  const region = page.getByRole('group', { name: 'visit notes', exact: true });
   await region.click({ button: 'right' });
   const rename = page.getByRole('menuitem', { name: 'Rename' });
   await expect(rename).toBeFocused();
@@ -60,9 +60,7 @@ test('workflows: context actions support pointer, keyboard and visible alternati
     page.getByRole('status').filter({ hasText: 'Last action: rename' }),
   ).toBeVisible();
   await expect(region).toBeFocused();
-  await page
-    .getByRole('button', { name: 'More actions: Game 6 notes' })
-    .click();
+  await page.getByRole('button', { name: 'More actions: visit notes' }).click();
   await expect(rename).toBeFocused();
   await page.getByRole('button', { name: 'Open commands' }).click();
   await expect(
@@ -78,12 +76,14 @@ test('workflows: split actions and toggle use native keyboard controls', async (
   await expect(favorite).toHaveAttribute('aria-pressed', 'true');
   await favorite.press('Enter');
   await expect(favorite).toHaveAttribute('aria-pressed', 'false');
-  await page.getByRole('button', { name: 'Create club', exact: true }).click();
+  await page
+    .getByRole('button', { name: 'Create program', exact: true })
+    .click();
   await expect(
     page.getByRole('status').filter({ hasText: 'Last action: create' }),
   ).toBeVisible();
   const alternatives = page.getByRole('button', {
-    name: 'More actions: Create club',
+    name: 'More actions: Create program',
   });
   await alternatives.click();
   await page.getByRole('menuitem', { name: 'Rename' }).press('ArrowDown');
@@ -127,7 +127,7 @@ test('workflows: inline saves preserve failed drafts, retry and abort without co
 test('workflows: themed date/time form validates ordered local values and focuses errors', async ({
   page,
 }) => {
-  await page.getByLabel('Game date', { exact: true }).fill('2026-09-30');
+  await page.getByLabel('Visit date', { exact: true }).fill('2026-09-30');
   await page.getByLabel('Start date', { exact: true }).fill('2026-10-19');
   await page.getByLabel('End date', { exact: true }).fill('2026-10-12');
   await page.getByLabel('Replay reminder', { exact: true }).fill('09:10');
@@ -141,7 +141,7 @@ test('workflows: themed date/time form validates ordered local values and focuse
     })
     .click();
   await expect(page.getByLabel('Start date', { exact: true })).toBeFocused();
-  await page.getByLabel('Game date', { exact: true }).fill('2026-10-19');
+  await page.getByLabel('Visit date', { exact: true }).fill('2026-10-19');
   await page.getByLabel('Start date', { exact: true }).fill('2026-10-12');
   await page.getByLabel('End date', { exact: true }).fill('2026-10-19');
   await page.getByLabel('Replay reminder', { exact: true }).fill('09:15');
@@ -153,7 +153,7 @@ test('workflows: themed date/time form validates ordered local values and focuse
 test('workflows: file constraints, progress, cancellation, retry and removal remain consumer-controlled', async ({
   page,
 }) => {
-  const field = page.getByLabel('Lineup files', { exact: true });
+  const field = page.getByLabel('Schedule files', { exact: true });
   await field.setInputFiles([
     { name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('notes') },
     {
@@ -174,7 +174,7 @@ test('workflows: file constraints, progress, cancellation, retry and removal rem
   ).toBeVisible();
   await page.getByRole('button', { name: 'Start demo upload' }).click();
   await expect(
-    page.getByRole('progressbar', { name: 'Lineup files: notes.txt' }),
+    page.getByRole('progressbar', { name: 'Schedule files: notes.txt' }),
   ).toHaveAttribute('aria-valuenow', '40');
   await page.getByRole('button', { name: 'Cancel upload: notes.txt' }).click();
   await expect(
@@ -183,7 +183,7 @@ test('workflows: file constraints, progress, cancellation, retry and removal rem
   await page.getByRole('button', { name: 'Fail demo upload' }).click();
   await page.getByRole('button', { name: 'Retry upload: notes.txt' }).click();
   await expect(
-    page.getByRole('progressbar', { name: 'Lineup files: notes.txt' }),
+    page.getByRole('progressbar', { name: 'Schedule files: notes.txt' }),
   ).toHaveAttribute('aria-valuenow', '25');
   await page.getByRole('button', { name: 'Complete demo upload' }).click();
   await expect(page.locator('jp-file-upload')).toContainText('Uploaded');
@@ -196,33 +196,37 @@ test('workflows: inbox filters unread, recovers focus on dismissal, and retains 
   page,
 }) => {
   const inbox = page.getByRole('region', {
-    name: 'Game 6 updates',
+    name: 'Discovery Day updates',
     exact: true,
   });
   await inbox.getByRole('button', { name: 'Unread 2', exact: true }).click();
-  await expect(inbox).not.toContainText('Peralta named ALCS MVP');
+  await expect(inbox).not.toContainText('Light Lab materials are ready');
   await inbox
-    .getByRole('button', { name: 'Mark as read: Freddy Peralta starts Game 6' })
+    .getByRole('button', {
+      name: 'Mark as read: Maya Chen leads the first Saturn show Discovery Day',
+    })
     .press('Enter');
   await expect(
     inbox.getByRole('button', {
-      name: 'Mark as read: Tampa Bay wins the pennant',
+      name: 'Mark as read: Afternoon Saturn show fills',
     }),
   ).toBeFocused();
-  await expect(inbox).not.toContainText('Freddy Peralta starts Game 6');
+  await expect(inbox).not.toContainText(
+    'Maya Chen leads the first Saturn show Discovery Day',
+  );
   await inbox
     .getByRole('button', { name: 'Mark all as read', exact: true })
     .click();
   await expect(inbox.getByRole('status')).toHaveText('No unread notifications');
   await inbox.getByRole('button', { name: 'All', exact: true }).click();
-  await expect(inbox).toContainText('Peralta named ALCS MVP');
+  await expect(inbox).toContainText('Light Lab materials are ready');
   await inbox
-    .getByRole('button', { name: 'Dismiss: Tampa Bay wins the pennant' })
+    .getByRole('button', { name: 'Dismiss: Afternoon Saturn show fills' })
     .click();
   await expect(
     page.locator('[aria-label="Notification updates"]'),
   ).toBeFocused();
-  await expect(inbox).not.toContainText('Tampa Bay wins the pennant');
+  await expect(inbox).not.toContainText('Afternoon Saturn show fills');
 });
 test('workflows: skip link moves native focus and mobile RTL reflows without overflow', async ({
   page,
@@ -266,7 +270,7 @@ for (const accent of ['neon', 'cobalt'])
       ).toEqual([]);
       await page.keyboard.press('Escape');
       await page
-        .getByRole('button', { name: 'More actions: Game 6 notes' })
+        .getByRole('button', { name: 'More actions: visit notes' })
         .click();
       expect(
         (

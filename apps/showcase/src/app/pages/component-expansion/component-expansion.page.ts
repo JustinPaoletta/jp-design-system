@@ -112,37 +112,37 @@ export class ComponentExpansionPage {
     { value: 'push', label: 'Push', disabled: true },
   ];
   readonly reviewers = [
-    { value: 'ada', label: 'Freddy Peralta' },
-    { value: 'grace', label: 'Yandy Díaz' },
-    { value: 'linus', label: 'Taylor Walls' },
-    { value: 'unavailable', label: 'Relief player', disabled: true },
+    { value: 'ada', label: 'Maya Chen' },
+    { value: 'grace', label: 'Samira Reed' },
+    { value: 'linus', label: 'Nora Patel' },
+    { value: 'unavailable', label: 'Educator on call', disabled: true },
   ];
   readonly views = [
     { value: 'active', label: 'Active' },
     { value: 'archived', label: 'Archived' },
   ];
   readonly people = [
-    { id: 'ada', name: 'Freddy Peralta' },
-    { id: 'grace', name: 'Yandy Díaz' },
-    { id: 'linus', name: 'Taylor Walls' },
+    { id: 'ada', name: 'Maya Chen' },
+    { id: 'grace', name: 'Samira Reed' },
+    { id: 'linus', name: 'Nora Patel' },
   ];
   readonly details = [
-    { term: 'Squad', description: 'Active roster' },
-    { term: 'Position', description: 'Pitcher' },
-    { term: 'Peralta’s Game 6 strikeouts', description: 3 },
+    { term: 'Team', description: 'Active schedule' },
+    { term: 'Role', description: 'Planetarium educator' },
+    { term: 'Saturn shows led by Maya Chen', description: 3 },
   ];
   readonly services = [
     {
       id: 'gateway',
-      title: 'Freddy Peralta',
-      description: 'Active roster',
-      meta: 'Starter',
+      title: 'Maya Chen',
+      description: 'Active schedule',
+      meta: 'Scheduled',
     },
     {
       id: 'worker',
-      title: 'Yandy Díaz',
-      description: 'Active roster',
-      meta: 'Home run',
+      title: 'Samira Reed',
+      description: 'Active schedule',
+      meta: 'Confirmed',
     },
   ];
   emailError(): string {

@@ -1,22 +1,24 @@
 <form [formGroup]="form" (ngSubmit)="save()">
   <jp-stack gap="xl">
-    <jp-heading as="h2">Save game notes</jp-heading>
-    <jp-text tone="secondary">Add a title for the coaching staff.</jp-text>
+    <jp-heading as="h2">Save visit notes</jp-heading>
+    <jp-text tone="secondary">Add a title for your visit notes.</jp-text>
     @if (submitted() && titleError()) {
     <jp-error-summary
-      [errors]="[{ controlId: 'game-note-title', message: titleError() }]"
+      [errors]="[{ controlId: 'visit-note-title', message: titleError() }]"
     />
     }
     <jp-input
-      id="game-note-title"
+      id="visit-note-title"
       label="Note title"
-      hint="Use the game or inning name."
+      hint="Use the exhibit or program name."
       formControlName="title"
       [error]="titleError()"
       [readonly]="state() === 'pending'"
       required
     />
-    <jp-checkbox formControlName="share">Share with the team</jp-checkbox>
+    <jp-checkbox formControlName="share"
+      >Share with the museum team</jp-checkbox
+    >
     @if (state() === 'failed') {
     <jp-inline-alert
       tone="error"
