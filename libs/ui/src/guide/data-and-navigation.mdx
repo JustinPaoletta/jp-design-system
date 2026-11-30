@@ -1,0 +1,60 @@
+import { Meta, Story } from '@storybook/addon-docs/blocks';
+import * as Lineup from './refresh-lineup.stories';
+
+<Meta title="Guide/Data and navigation" />
+
+# Data and navigation
+
+Choose a layout for the user's data, then add the controls that move between records, sections, and pages.
+
+## Show the right data
+
+- Use `JpTable` for regular rows and columns. Give the table a caption and use stable row keys.
+- Use `JpTreeTable` for hierarchical rows with columns. Use `JpTreeView` when there are no columns.
+- Use `JpVirtualTable` only when the row count makes a regular table too costly. Inspect the virtual row behavior with assistive technology.
+- Use a chart for a trend, a share, or a relationship. Give it a title and keep its data table available.
+- Use `JpSchedulingCalendar` for events in day, week, or agenda views. Supply the locale and time zone used to display events.
+
+## Keep state in the application
+
+`JpTable` emits changes to sort, selection, visible columns, widths, and expansion. Bind the states that your screen supports.
+
+```html
+<jp-table
+  id="batting-results"
+  caption="Game 6 batting results"
+  [columns]="columns"
+  [rows]="rows()"
+  [sort]="sort()"
+  (sortChange)="applySort($event)"
+/>
+```
+
+For a server-backed list, apply the selected sort and page to the request. Preserve saved views and table preferences where the product requires them.
+
+## Show the query result
+
+Show progress while the initial request runs. If a refresh starts, keep useful rows visible when possible.
+
+If a query returns no rows, explain which collection or filter is empty. If the request fails, show an error with a retry action. Keep the current query for the retry.
+
+## Connect the screen
+
+Use the app shell for the main sections. Use breadcrumbs for levels within a section. Use pagination to move through a result set.
+
+Use a command palette for cross-screen commands. Give common actions a visible control in the screen as well.
+
+## Try the refresh flow
+
+Select **Bench** to see the empty state. Select **All players** to see the rows again.
+Select **Refresh lineup**. The first request fails on purpose and the table keeps its rows.
+Select **Retry refresh** to update the lineup.
+
+<Story of={Lineup.Default} meta={Lineup} inline={false} height="530px" />
+
+- [Open the refresh flow in Canvas](?path=/story/compositions-refresh-lineup--default)
+- [App shell dashboard](?path=/story/compositions-app-shell-dashboard--dashboard)
+- [Table controls](?path=/story/primitives-data-display-table--advanced-controls)
+- [Data display composition](?path=/story/compositions-data-display--default)
+- [Chart data and plot](?path=/story/primitives-data-display-scatter-chart--batted-balls)
+- [Table and chart contracts](https://github.com/JustinPaoletta/jp-design-system/blob/main/docs/DATA_PERFORMANCE_COMPONENTS.md)

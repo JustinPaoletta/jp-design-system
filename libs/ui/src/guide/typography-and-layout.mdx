@@ -1,0 +1,41 @@
+import { Meta, Story } from '@storybook/addon-docs/blocks';
+import * as Foundations from './foundations.stories';
+
+<Meta title="Guide/Typography and layout" />
+
+# Typography and layout
+
+Use `JpHeading` for headings and `JpText` for text. Use layout components and tokens to set the spacing between them.
+
+## Set the reading order
+
+Give each page a main heading. Keep the heading levels in order when you add sections. Set `as` for the HTML level and `size` for the visual size.
+
+```html
+<jp-heading as="h1">Game notes</jp-heading>
+<jp-text size="body">Review the lineup before the game.</jp-text>
+<jp-heading as="h2" size="h3">Starting lineup</jp-heading>
+```
+
+Use `caption` for short supporting text and `body-lg` for an introduction. Use `mono` for values that need a monospace face.
+
+<Story
+  of={Foundations.TypographyAndSpacing}
+  meta={Foundations}
+  inline={false}
+  height="450px"
+/>
+
+## Choose a layout
+
+- Use `JpStack` for blocks in reading order.
+- Use `JpInline` for controls that can wrap as width decreases.
+- Use `JpGrid` for cards or other content that shares columns.
+- Use `JpAppShell` for navigation and main page regions.
+- Use `JpSplitPane` when a user needs to resize two related regions.
+
+Start with a semantic gap such as `gap="md"`. Increase the gap between sections and decrease it between related controls. Check at narrow widths and with enlarged text.
+
+- [Heading scale](?path=/story/primitives-typography-heading--scale)
+- [Responsive layout example](?path=/story/compositions-layout-dashboard--dashboard)
+- [Layout reference](https://github.com/JustinPaoletta/jp-design-system/blob/main/docs/consumers/LAYOUT.md)

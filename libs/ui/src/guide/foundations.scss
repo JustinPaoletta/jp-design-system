@@ -1,0 +1,61 @@
+:host {
+  display: block;
+}
+
+.specimen {
+  padding: var(--jp-space-xl);
+  background: var(--jp-color-surface-canvas);
+  color: var(--jp-color-text-primary);
+  border: 1px solid var(--jp-color-border-default);
+  border-radius: var(--jp-radius-md);
+}
+
+.swatches,
+.spacing {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: var(--jp-space-lg);
+}
+
+.swatches li {
+  display: grid;
+  gap: var(--jp-space-xs);
+}
+
+.swatch {
+  display: block;
+  min-block-size: 1.75rem;
+  border: 1px solid var(--jp-color-border-default);
+  border-radius: var(--jp-radius-sm);
+}
+
+code {
+  color: var(--jp-color-text-secondary);
+  font-size: var(--jp-font-size-caption);
+  overflow-wrap: anywhere;
+}
+
+.spacing li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--jp-space-md);
+  min-block-size: var(--jp-size-control-sm);
+}
+
+.spacing code {
+  min-inline-size: 9rem;
+}
+
+.spacing span {
+  block-size: var(--jp-space-md);
+  background-color: var(--jp-color-accent-solid);
+  border: 1px solid var(--jp-color-border-interactive);
+  box-sizing: border-box;
+}

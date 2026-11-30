@@ -160,6 +160,7 @@ test('finds maintained documentation without vendor, source or managed tool file
     'apps/showcase/README.md',
     'libs/ui/README.md',
     'libs/ui/README.package.md',
+    'libs/ui/src/guide/start-here.mdx',
   ];
   const excluded = [
     'AGENTS.md',
@@ -184,4 +185,22 @@ test('finds maintained documentation without vendor, source or managed tool file
   } finally {
     rmSync(base, { recursive: true, force: true });
   }
+});
+
+test('checks Storybook guide prose without JSX properties', () => {
+  const mdx = [
+    "import { Meta } from '@storybook/addon-docs/blocks';",
+    '',
+    '<Meta title="Guide/Start here" />',
+    '',
+    '<Story',
+    '  title="This can be a long technical string with more than the maximum prose length"',
+    '/>',
+    '',
+    'Do not use <a href="./?path=/docs/example--docs">this control</a>.',
+    "Don't use it.",
+  ].join('\n');
+  const findings = inspectWriting(mdx, { mdx: true });
+  assert.equal(findings.length, 1);
+  assert.match(findings[0].message, /contractions/);
 });

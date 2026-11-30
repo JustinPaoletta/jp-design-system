@@ -1,0 +1,80 @@
+import { Meta, Story } from '@storybook/addon-docs/blocks';
+import * as Foundations from './foundations.stories';
+
+<Meta title="Guide/Themes and tokens" />
+
+# Themes and tokens
+
+A semantic token gives a value a purpose. Its value can change when the theme changes. Use `--jp-color-text-primary` for main text and `--jp-color-surface-canvas` for the page background.
+
+## Set the appearance
+
+Set the theme on `<html>`. Set the accent and density on `<html>` or on an application container. Their values propagate to child elements.
+
+```html
+<html lang="en" data-jp-theme="light" data-jp-accent="cobalt">
+  <body>
+    <main data-jp-density="compact"></main>
+  </body>
+</html>
+```
+
+- Theme values are `dark` and `light`. The default is `dark`.
+- Accent values are `gold`, `neon`, and `cobalt`. The default is `gold`.
+- Set `data-jp-density="compact"` for smaller gaps and controls. Omit the attribute for default density.
+
+## Compare themes
+
+Both examples use the gold accent and default density. Each preview has its own document, so the theme of one preview does not affect the other.
+
+<div
+  style={{
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 20rem), 1fr))',
+    columnGap: 'var(--jp-space-xl)',
+  }}
+>
+  <section style={{ minInlineSize: 0 }}>
+    <h3>Dark</h3>
+    <Story
+      of={Foundations.DarkTheme}
+      meta={Foundations}
+      inline={false}
+      height="460px"
+    />
+  </section>
+  <section style={{ minInlineSize: 0 }}>
+    <h3>Light</h3>
+    <Story
+      of={Foundations.LightTheme}
+      meta={Foundations}
+      inline={false}
+      height="460px"
+    />
+  </section>
+</div>
+
+[Open the color specimen](?path=/story/compositions-foundation-specimens--color-tokens)
+to try the other accents and compact density.
+
+## Style an application surface
+
+Use purpose-based variables for the background, text, border, and focus outline. Keep the token CSS imports in the application global stylesheet.
+
+```css
+.game-panel {
+  background: var(--jp-color-surface-raised);
+  color: var(--jp-color-text-primary);
+  border: 1px solid var(--jp-color-border-default);
+  padding: var(--jp-space-xl);
+}
+
+.game-panel a:focus-visible {
+  outline: 2px solid var(--jp-color-focus-ring);
+  outline-offset: 2px;
+}
+```
+
+Check the final text and background together in both themes. Supply a label or an icon with an accessible name when color shows a state.
+
+- [Token reference](https://github.com/JustinPaoletta/jp-design-system/tree/main/libs/tokens#tokens)
