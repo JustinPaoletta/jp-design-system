@@ -247,6 +247,29 @@ const preview: Preview = {
   ],
   parameters: {
     layout: 'fullscreen',
+    options: {
+      storySort: {
+        order: [
+          'Guide',
+          [
+            'Start here',
+            'Install and set up',
+            'Themes and tokens',
+            'Typography and layout',
+            'Motion and icons',
+            'Choose a component',
+            'Forms and validation',
+            'Data and navigation',
+            'Feedback and overlays',
+            'Accessibility',
+            'Server rendering and localization',
+            'Testing and releases',
+          ],
+          'Primitives',
+          'Compositions',
+        ],
+      },
+    },
     controls: {
       matchers: {
         color: /(background|color)$/i,

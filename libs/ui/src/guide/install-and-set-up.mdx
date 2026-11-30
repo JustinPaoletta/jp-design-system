@@ -1,0 +1,67 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guide/Install and set up" />
+
+# Install and set up
+
+Use the two JP package archives in an Angular application. UI and tokens use the same version.
+
+## Get the package archives
+
+The UI package supports Angular `^22.2.1` and RxJS `^7.8.0`. Keep the Angular packages on the same version.
+
+Download the `package-archives` artifact from the Build job for the commit you want to use. To build the archives yourself, run this command in the repository after you install its dependencies.
+
+```sh
+npm exec -- nx run packages:pack
+```
+
+The command writes two `.tgz` files and `manifest.json` to `dist/packages/archives/<version>/`. Use both archives from the same directory.
+
+Run this command in the application root. Replace `/absolute/path/to` and `X.Y.Z` with the archive directory and version.
+
+```sh
+npm install /absolute/path/to/jp-design-system-tokens-X.Y.Z.tgz /absolute/path/to/jp-design-system-ui-X.Y.Z.tgz
+```
+
+## Load the global styles
+
+Add these imports to the global stylesheet that Angular lists in `styles`.
+
+```css
+@import '@jp-design-system/tokens/fonts.css';
+@import '@jp-design-system/tokens/tokens.css';
+```
+
+The optional font stylesheet loads Inter. Omit that import if the application supplies its own font.
+
+The main stylesheet includes the light theme, accent families, and compact density. Load it once.
+
+## Render a component
+
+Import standalone components from `@jp-design-system/ui`. Add each component to the Angular `imports` array.
+
+```ts
+import { Component, signal } from '@angular/core';
+import { JpButton } from '@jp-design-system/ui';
+
+@Component({
+  selector: 'app-first-screen',
+  imports: [JpButton],
+  template: `
+    <h1>Game notes</h1>
+    <jp-button type="button" (click)="saved.set(true)">Save notes</jp-button>
+    <p role="status">{{ saved() ? 'Notes saved.' : '' }}</p>
+  `,
+})
+export class FirstScreen {
+  readonly saved = signal(false);
+}
+```
+
+Mount `FirstScreen` in your application. Select **Save notes**. The status shows **Notes saved.**
+
+If the element has no JP styles, check the global CSS imports. If Angular cannot find the element, check the component import and the installed package version.
+
+- [Open the button example](?path=/story/primitives-controls-button--primary)
+- [Package distribution reference](https://github.com/JustinPaoletta/jp-design-system/blob/main/docs/DISTRIBUTION.md)

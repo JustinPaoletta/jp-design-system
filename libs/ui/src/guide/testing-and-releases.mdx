@@ -1,0 +1,51 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guide/Testing and releases" />
+
+# Testing and releases
+
+Use the component examples to check state and appearance. Use Angular tests to check application behavior, and verify the installed packages before release.
+
+## Test with Angular CDK
+
+The 24 preview test harnesses are available through `@jp-design-system/ui/testing`. Install Angular CDK as a development dependency in the application that runs its tests. Match its version to the supported Angular version.
+
+```sh
+npm install --save-dev @angular/cdk@22.2.1
+```
+
+Load the harness from an Angular TestBed fixture. After each action, check the result in your application.
+
+```ts
+import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
+import { JpButtonHarness } from '@jp-design-system/ui/testing';
+
+const loader = TestbedHarnessEnvironment.loader(fixture);
+const save = await loader.getHarness(
+  JpButtonHarness.with({ selector: '#save' }),
+);
+await save.click();
+```
+
+Give the example button `id="save"` in the fixture. Angular CDK is optional for applications that use the UI entry point only.
+
+## Verify the package
+
+From the repository checkout, install the Playwright Chromium binary if it is absent. Then run the package checks.
+
+```sh
+npm exec -- playwright install chromium
+npm exec -- nx run packages:smoke
+npm exec -- nx run packages:ssr-smoke
+```
+
+The checks install the archives in a separate application. They verify package imports, browser behavior, and server rendering in their fixtures.
+
+## Select a release
+
+Read the maturity level for each API you use. Preview APIs still need consumer inspection and acceptance. See the release notes for changed inputs and migration steps.
+
+Keep the UI and token archives on the same version. Retain the previous pair so you can restore it if an application check fails.
+
+- [Harness inventory and API maturity](https://github.com/JustinPaoletta/jp-design-system/blob/main/docs/governance/MATURITY.md#testing-entry-point)
+- [Release procedure](https://github.com/JustinPaoletta/jp-design-system/blob/main/RELEASE.md)

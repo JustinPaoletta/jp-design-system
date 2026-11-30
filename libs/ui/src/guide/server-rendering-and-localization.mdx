@@ -1,0 +1,49 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guide/Server rendering and localization" />
+
+# Server rendering and localization
+
+Server-side rendering, or SSR, creates the first HTML on the server. Hydration connects Angular browser behavior to that HTML.
+
+## Configure hydration
+
+Add `provideClientHydration()` to the Angular providers shared by the server and browser.
+
+```ts
+import { type ApplicationConfig } from '@angular/core';
+import { provideClientHydration } from '@angular/platform-browser';
+
+export const appConfig: ApplicationConfig = {
+  providers: [provideClientHydration()],
+};
+```
+
+Supply the same initial data, theme, locale, direction, and messages on both sides. If a page has several Angular applications, give each application a different `APP_ID`.
+
+Use explicit IDs when a link or a script must refer to a specific control. JP components reuse server-generated IDs during hydration.
+
+The dialog top layer, viewport measurements, and chart canvas start in the browser. Keep the rendered content and chart data available before those browser features start.
+
+## Set language and direction
+
+Set `lang` and `dir` on the page or the application container. Supply the locale and time zone to components that format dates or numbers.
+
+Use `provideJpMessages` for built-in JP labels. Translate your own labels, errors, and product content in the application.
+
+```ts
+import { provideJpMessages } from '@jp-design-system/ui';
+
+export const providers = [
+  provideJpMessages({
+    button: { loading: 'Enregistrement en cours' },
+  }),
+];
+```
+
+The provider merges overrides when its injector is created. Keep message setup consistent when you create a server or browser injector.
+
+Date picker values use `YYYY-MM-DD`. Time picker values use local 24-hour time. Convert time zones in application code when a workflow requires a time zone.
+
+- [Runtime support and hydration](https://github.com/JustinPaoletta/jp-design-system/blob/main/docs/localization/SUPPORT.md)
+- [Message contract](https://github.com/JustinPaoletta/jp-design-system/blob/main/docs/localization/CONTRACT.md)

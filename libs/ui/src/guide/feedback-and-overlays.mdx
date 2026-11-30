@@ -1,0 +1,34 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guide/Feedback and overlays" />
+
+# Feedback and overlays
+
+Place feedback where the user can connect it to the action. Use an overlay only when a separate surface helps the user complete the task.
+
+## Choose the feedback
+
+- Show field errors next to their fields. Use an error summary when a submit reveals several issues.
+- Use `JpInlineAlert` for a recoverable problem within a section. Give it an action if the user can correct the problem there.
+- Use `JpBanner` when a condition applies to the page.
+- Use a toast for confirmation after an action. Keep essential instructions in the page.
+- Use a progress bar when the application knows the amount completed. Use a spinner or skeleton when the duration is unknown.
+- Use an empty state when the collection has no content. State how to add content or change the filter.
+
+## Open and close an overlay
+
+Name the trigger and panel. Keep inputs bound to the state that the application owns. Handle the component's close output so the visible state agrees with that state.
+
+Use a dialog for a focused decision. Use a drawer for a longer task that needs more space. Use a menu for actions and a tooltip for a short hint.
+
+Check that Escape closes the top overlay. Check that focus returns to the trigger if it remains available. Test what happens when an action removes the trigger.
+
+## Guide the user
+
+Use a teaching callout next to a visible target. Give the target an explicit ID.
+
+Use the tour input to supply ordered steps. Keep progress and dismissal state in the application. Test a step whose target is missing or offscreen.
+
+- [Open the overlay composition](?path=/story/compositions-feedback-overlays--default)
+- [Try anchored and modal tour steps](?path=/story/primitives-feedback-onboarding-tour--anchored-and-modal-steps)
+- [Overlay and workflow contracts](https://github.com/JustinPaoletta/jp-design-system/blob/main/docs/WORKFLOW_COMPONENTS.md)

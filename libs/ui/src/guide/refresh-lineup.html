@@ -1,0 +1,46 @@
+<jp-stack gap="xl">
+  <jp-heading as="h2">Lineup</jp-heading>
+  <jp-text tone="secondary"
+    >This example uses sample players and a simulated data request.</jp-text
+  >
+  <jp-inline gap="lg" align="end">
+    <jp-select
+      label="Lineup group"
+      [options]="filters"
+      [ngModel]="group()"
+      (ngModelChange)="group.set($event)"
+    />
+    <jp-button
+      [loading]="state() === 'pending'"
+      loadingLabel="Refreshing lineup"
+      (click)="refresh()"
+      >Refresh lineup</jp-button
+    >
+  </jp-inline>
+  @if (state() === 'failed') {
+  <jp-inline-alert
+    tone="error"
+    title="The lineup could not be refreshed."
+    message="The table still shows the last available data."
+    actionLabel="Retry refresh"
+    (action)="refresh()"
+  />
+  }
+  <p role="status">
+    {{ state() === 'updated' ? 'Lineup updated.' : state() === 'pending' ?
+    'Refreshing lineup.' : '' }}
+  </p>
+  <div [attr.aria-busy]="state() === 'pending' ? true : null">
+    <jp-table
+      id="guide-lineup"
+      rowKey="id"
+      caption="Player lineup"
+      [columns]="columns"
+      [rows]="visibleRows()"
+      [sort]="sort()"
+      (sortChange)="sort.set($event)"
+      emptyTitle="No players in this group"
+      emptyDescription="Select All players to see the full lineup."
+    />
+  </div>
+</jp-stack>

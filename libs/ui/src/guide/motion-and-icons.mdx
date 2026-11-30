@@ -1,0 +1,46 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guide/Motion and icons" />
+
+# Motion and icons
+
+Use motion to show a change of state or position. Use icons to identify actions and content.
+
+## Apply motion
+
+Use `--jp-motion-duration-fast` for hover changes. Use `--jp-motion-duration-normal` for short state transitions. Show focus and pressed states immediately.
+
+Use `prefers-reduced-motion` to remove nonessential movement. Keep each resulting state visible when the movement stops.
+
+```css
+.game-notes {
+  transition: opacity var(--jp-motion-duration-normal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-notes {
+    transition: none;
+  }
+}
+```
+
+[Open the carousel example](?path=/docs/primitives-content-carousel--docs)
+to inspect its controls and rotation behavior.
+
+## Choose an icon style
+
+The icon variants are `outline`, `soft-outline`, `solid`, and `two-tone`. Use `accentColor` on a two-tone icon to set its second color. Omit it to use the theme accent.
+
+Name an icon-only action on its button. Leave the icon's `label` empty when the button supplies the name. Give a standalone meaningful icon its own label.
+
+```html
+<jp-icon-button ariaLabel="Search players">
+  <jp-icon name="search" />
+</jp-icon-button>
+
+<jp-icon name="calendar" variant="two-tone" label="Game date" />
+```
+
+- [Search the icon catalog](?path=/story/primitives-foundations-icon--catalog)
+- [Try the icon variants](?path=/story/primitives-foundations-icon--playground)
+- [Icon usage and direction](https://github.com/JustinPaoletta/jp-design-system/blob/main/docs/content/ICONS.md)

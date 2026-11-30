@@ -1,0 +1,37 @@
+<form [formGroup]="form" (ngSubmit)="save()">
+  <jp-stack gap="xl">
+    <jp-heading as="h2">Save game notes</jp-heading>
+    <jp-text tone="secondary">Add a title for the coaching staff.</jp-text>
+    @if (submitted() && titleError()) {
+    <jp-error-summary
+      [errors]="[{ controlId: 'game-note-title', message: titleError() }]"
+    />
+    }
+    <jp-input
+      id="game-note-title"
+      label="Note title"
+      hint="Use the game or inning name."
+      formControlName="title"
+      [error]="titleError()"
+      [readonly]="state() === 'pending'"
+      required
+    />
+    <jp-checkbox formControlName="share">Share with the team</jp-checkbox>
+    @if (state() === 'failed') {
+    <jp-inline-alert
+      tone="error"
+      title="Notes could not be saved."
+      message="Your entries are still here."
+      actionLabel="Retry save"
+      (action)="save()"
+    />
+    }
+    <jp-button
+      type="submit"
+      [loading]="state() === 'pending'"
+      loadingLabel="Saving notes"
+      >Save notes</jp-button
+    >
+    <p role="status">{{ state() === 'saved' ? 'Notes saved.' : '' }}</p>
+  </jp-stack>
+</form>

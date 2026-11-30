@@ -7,6 +7,12 @@ import { CircleIcon, GridIcon, PhotoIcon } from '@storybook/icons';
 import { Select, ToggleButton } from 'storybook/internal/components';
 import { addons, types, useGlobals } from 'storybook/manager-api';
 
+const GUIDE_HOME = '?path=/docs/guide-start-here--docs';
+
+if (!window.location.search && !window.location.hash) {
+  window.history.replaceState(window.history.state, '', GUIDE_HOME);
+}
+
 /**
  * Canvas-only stage toolbar. Stock Backgrounds also mounts on Docs; we disable
  * that feature in main.ts and register this story-only replacement instead.
@@ -94,6 +100,8 @@ addons.setConfig({
   theme: create({
     base: 'dark',
     brandTitle: 'JP Design System',
+    brandUrl: GUIDE_HOME,
+    brandTarget: '_self',
     colorPrimary: tokens.semantic.accent.gold.color.accent.solid,
     colorSecondary: tokens.semantic.accent.gold.color.accent.muted,
     appBg: tokens.semantic.base.color.surface.canvas,

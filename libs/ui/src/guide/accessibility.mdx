@@ -1,0 +1,36 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guide/Accessibility" />
+
+# Accessibility
+
+Check accessibility in the complete application screen. The component examples provide a starting point for this inspection.
+
+## Name controls and regions
+
+Use visible labels where possible. For an icon-only control, supply an accessible name on the control. Name a table with a caption and a dialog with a title.
+
+Give validation and progress states text. Keep that text understandable when the theme or the system color palette changes.
+
+## Check keyboard and focus
+
+1. Start before the first control and press Tab through the task.
+2. Check that the focus outline stays visible.
+3. Use Enter or Space to activate an action.
+4. Check arrow keys in menus, tabs, and selection groups.
+5. Use Escape to close an overlay.
+6. Check the next focus position when the overlay or its trigger disappears.
+
+Provide a skip link before repeated navigation. Give its target a stable ID in the main content.
+
+## Check layout and announcements
+
+Inspect the screen at narrow widths and with increased text size. Keep text, controls, and error recovery actions available. Allow wide data tables to scroll within their region.
+
+Inspect the screen with reduced motion and forced colors. Use a screen reader to check the control names, state changes, and reading order.
+
+The automated accessibility checks cover selected WCAG 2.1 A and AA rules. Manual device, screen reader, and system palette checks are part of acceptance.
+
+- [Try the skip link](?path=/story/primitives-accessibility-skip-link--default)
+- [Try the error summary](?path=/story/primitives-feedback-error-summary--default)
+- [Accessibility inspection and support limits](https://github.com/JustinPaoletta/jp-design-system/blob/main/docs/consumers/ACCESSIBILITY.md)

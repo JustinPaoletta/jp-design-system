@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
+import { dirname, extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -92,7 +92,14 @@ export function textUnits(markdown) {
   return units;
 }
 
-export function inspectWriting(markdown) {
+export function inspectWriting(markdown, { mdx = false } = {}) {
+  // MDX uses imports and JSX for previews. Inspect the text between those tags.
+  if (mdx) {
+    const blank = (syntax) => syntax.replace(/[^\r\n]/g, ' ');
+    markdown = markdown
+      .replace(/^[ \t]*import .*;[ \t]*$/gm, blank)
+      .replace(/<\/?[A-Za-z][\w.-]*(?=[\s/>])[^<>]*>/g, blank);
+  }
   const findings = [];
   for (const unit of textUnits(markdown)) {
     const text = textOnly(unit.text);
@@ -139,11 +146,11 @@ export function inspectWriting(markdown) {
 
 export function documentationFiles(base = root) {
   const files = [];
-  const addTree = (directory) => {
+  const addTree = (directory, extension = '.md') => {
     for (const entry of readdirSync(directory, { withFileTypes: true })) {
       const path = join(directory, entry.name);
-      if (entry.isDirectory()) addTree(path);
-      else if (entry.name.endsWith('.md')) files.push(path);
+      if (entry.isDirectory()) addTree(path, extension);
+      else if (entry.name.endsWith(extension)) files.push(path);
     }
   };
   for (const name of [
@@ -155,6 +162,7 @@ export function documentationFiles(base = root) {
   ])
     files.push(join(base, name));
   addTree(join(base, 'docs'));
+  addTree(join(base, 'libs', 'ui', 'src', 'guide'), '.mdx');
   for (const group of ['apps', 'libs']) {
     for (const entry of readdirSync(join(base, group), {
       withFileTypes: true,
@@ -176,7 +184,9 @@ if (
 ) {
   const files = documentationFiles();
   const findings = files.flatMap((path) =>
-    inspectWriting(readFileSync(path, 'utf8')).map((finding) => ({
+    inspectWriting(readFileSync(path, 'utf8'), {
+      mdx: extname(path) === '.mdx',
+    }).map((finding) => ({
       path: relative(root, path),
       ...finding,
     })),
