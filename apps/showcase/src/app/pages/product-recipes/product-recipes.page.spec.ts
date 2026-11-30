@@ -111,9 +111,9 @@ describe('Riverbend recipe request recovery', () => {
     expect(page.filters()).toHaveLength(1);
     page.setSearch('');
     page.setSort({ key: 'name', direction: 'desc' });
-    expect(page.filtered()[0]['name']).toBe('Samira Reed');
-    page.setSort({ key: 'name', direction: 'asc' });
     expect(page.filtered()[0]['name']).toBe('Theo Price');
+    page.setSort({ key: 'name', direction: 'asc' });
+    expect(page.filtered()[0]['name']).toBe('Eli Torres');
     page.setSort(null);
     expect(page.filtered()).toEqual(page.records());
     expect(page.filters()).toEqual([]);
