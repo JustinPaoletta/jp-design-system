@@ -14,7 +14,40 @@ function isDefinePlugin(
   );
 }
 
+// Run before Storybook reads the URL, including when Canvas is embedded directly.
+function addLegacyRecipeLinks(head: string): string {
+  return `${head}
+    <script>
+      (() => {
+        const aliases = new Map([
+          ['compositions-save-game-notes--default', 'compositions-save-visit-notes--default'],
+          ['compositions-save-game-notes--save-and-retry', 'compositions-save-visit-notes--save-and-retry'],
+          ['compositions-save-game-notes--docs', 'compositions-save-visit-notes--docs'],
+          ['compositions-refresh-lineup--default', 'compositions-refresh-program-schedule--default'],
+          ['compositions-refresh-lineup--refresh-and-retry', 'compositions-refresh-program-schedule--refresh-and-retry'],
+          ['compositions-refresh-lineup--docs', 'compositions-refresh-program-schedule--docs'],
+        ]);
+        const url = new URL(window.location.href);
+        let changed = false;
+        const path = url.searchParams.get('path');
+        const route = path?.match(/^\\/(story|docs)\\/([^/]+)$/);
+        if (route && aliases.has(route[2])) {
+          url.searchParams.set('path', '/' + route[1] + '/' + aliases.get(route[2]));
+          changed = true;
+        }
+        const id = url.searchParams.get('id');
+        if (aliases.has(id)) {
+          url.searchParams.set('id', aliases.get(id));
+          changed = true;
+        }
+        if (changed) window.history.replaceState(window.history.state, '', url);
+      })();
+    </script>`;
+}
+
 const config: StorybookConfig = {
+  managerHead: addLegacyRecipeLinks,
+  previewHead: addLegacyRecipeLinks,
   staticDirs: [
     {
       from: '../../../apps/showcase/public/example-illustrations',
