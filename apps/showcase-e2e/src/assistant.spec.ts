@@ -28,6 +28,25 @@ test.describe('assistant system', () => {
     ).toHaveAttribute('aria-hidden', 'true');
   });
 
+  test('answers the person question advertised by the context trigger', async ({
+    page,
+  }) => {
+    await page.goto('/assistant');
+    await page.getByRole('button', { name: 'Ask about Maya Chen' }).click();
+    const panel = page.getByRole('complementary', {
+      name: 'Discovery Day companion',
+    });
+    const composer = panel.getByRole('textbox', {
+      name: 'Message the assistant',
+    });
+    await composer.fill('Who is Maya Chen?');
+    await composer.press('Enter');
+    await expect(panel).toContainText(
+      'Maya Chen leads Discovery Day programs in the Planetarium',
+    );
+    await expect(panel).toContainText('Saturn and its rings at 10:30 a.m.');
+  });
+
   test('seeds tone demo messages in the assistant panel', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/assistant');

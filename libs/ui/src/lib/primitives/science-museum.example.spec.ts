@@ -33,6 +33,8 @@ describe('Science museum examples', () => {
 
   it.each([
     ['When do you open?', MUSEUM.hours],
+    ['Who is Maya Chen?', 'Saturn and its rings at 10:30 a.m.'],
+    ['When is Maya on the schedule?', 'A tour of the night sky at 4:30 p.m.'],
     ['What happens in the Planetarium?', '10:30 a.m. and 3 p.m.'],
     ['When can I see the River Lab?', '11 a.m. and 4 p.m.'],
     ['Is the museum wheelchair accessible?', 'Step-free routes'],

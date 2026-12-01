@@ -226,6 +226,12 @@ export const MUSEUM_ACTIVITY = [
 ];
 
 export function museumAnswer(question: string): string {
+  if (/\bMaya(?:\s+Chen)?\b/i.test(question)) {
+    const sessions = MUSEUM_PROGRAMS.filter(({ lead }) => lead === 'Maya Chen');
+    return `Maya Chen leads Discovery Day programs in the Planetarium: ${sessions
+      .map(({ name, time }) => `${name} at ${time}`)
+      .join('; ')}`;
+  }
   if (/\b(hours|open|close|closing|opening)\b/i.test(question))
     return `On Discovery Day, Riverbend Science Museum is open from ${MUSEUM.hours} Eastern time.`;
   if (

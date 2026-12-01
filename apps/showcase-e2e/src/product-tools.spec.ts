@@ -16,7 +16,7 @@ test('product tools: wizard validates, focuses recovery, and preserves values on
   const email = page.getByRole('textbox', { name: 'Your email' });
   await expect(email).toBeFocused();
   await email.fill('schedule@riverbend.example');
-  const seats = page.getByRole('spinbutton', { name: 'Educators' });
+  const seats = page.getByRole('spinbutton', { name: 'Visitors' });
   await seats.fill('11');
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await expect(summary).toBeFocused();
@@ -29,6 +29,7 @@ test('product tools: wizard validates, focuses recovery, and preserves values on
   await expect(
     page.getByRole('heading', { name: 'Review the visit', exact: true }),
   ).toBeFocused();
+  await expect(page.getByText('Visitors: 3', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Back', exact: true }).click();
   await expect(email).toHaveValue('schedule@riverbend.example');
   await expect(seats).toHaveValue('3');
@@ -95,13 +96,13 @@ test('product tools: numeric stepping and range keyboard/exact entry stay bounde
     'aria-valuemin',
     '25',
   );
-  const seats = page.getByRole('spinbutton', { name: 'Educators' });
+  const seats = page.getByRole('spinbutton', { name: 'Visitors' });
   await seats.fill('10');
   await expect(
-    page.getByRole('button', { name: 'Increase Educators' }),
+    page.getByRole('button', { name: 'Increase Visitors' }),
   ).toBeDisabled();
   await seats.fill('');
-  await page.getByRole('button', { name: 'Increase Educators' }).click();
+  await page.getByRole('button', { name: 'Increase Visitors' }).click();
   await expect(seats).toHaveValue('1');
 });
 test('product tools: overflow content is reachable by keyboard and restores focus on escape', async ({
@@ -147,10 +148,10 @@ test('product tools: code copy announces denial then recovery against a controll
   );
   await expect(page.locator('html')).toHaveAttribute(
     'data-copied-text',
-    '<jp-number-stepper label="Educators" [min]="1" [max]="10" [formControl]="seats" />',
+    '<jp-number-stepper label="Visitors" [min]="1" [max]="10" [formControl]="seats" />',
   );
   await expect(page.locator('jp-code-block code')).toHaveText(
-    '<jp-number-stepper label="Educators" [min]="1" [max]="10" [formControl]="seats" />',
+    '<jp-number-stepper label="Visitors" [min]="1" [max]="10" [formControl]="seats" />',
   );
 });
 test('product tools: default, overflow, and invalid states pass WCAG AA across themes', async ({

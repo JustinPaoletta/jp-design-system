@@ -30,7 +30,7 @@
         />
         <jp-number-stepper
           id="wizard-seats"
-          label="Educators"
+          label="Visitors"
           [min]="1"
           [max]="10"
           [formControl]="seats"
@@ -40,7 +40,7 @@
         } @else {
         <h3 #stepHeading tabindex="-1">Review the visit</h3>
         <p>Your email: {{ email.value }}</p>
-        <p>Educators: {{ seats.value }}</p>
+        <p>Visitors: {{ seats.value }}</p>
         <div class="actions">
           <jp-button variant="secondary" (click)="back()">Back</jp-button
           ><jp-button type="submit">Save the visit</jp-button>
