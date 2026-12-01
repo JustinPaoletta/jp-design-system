@@ -120,7 +120,7 @@ export class ProductToolsPage {
     { id: 'linus', label: 'Nora Patel' },
   ];
   readonly example =
-    '<jp-number-stepper label="Educators" [min]="1" [max]="10" [formControl]="seats" />';
+    '<jp-number-stepper label="Visitors" [min]="1" [max]="10" [formControl]="seats" />';
   errors() {
     if (!this.submitted()) return [];
     return [

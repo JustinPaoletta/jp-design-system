@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { spawn } from 'node:child_process';
+import { assertStorybookRecipeLinks } from './storybook-recipe-links-check.mjs';
 import { assertStorybookRuntime } from './storybook-runtime-check.mjs';
 
 const DEVELOPMENT_SERVER = process.argv.includes('--development');
@@ -100,6 +101,8 @@ async function main() {
 
   try {
     await waitForStorybook(STORYBOOK_URL, READY_TIMEOUT_MS, storybook);
+    await assertStorybookRecipeLinks(STORYBOOK_URL);
+    console.log('Storybook legacy recipe links passed.');
     if (DEVELOPMENT_SERVER) {
       await assertStorybookRuntime(STORYBOOK_URL);
       if (referencePreview) await assertStorybookRuntime(referenceUrl);

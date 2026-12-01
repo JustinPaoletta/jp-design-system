@@ -21,6 +21,22 @@ test.describe('controls', () => {
     await expect(emailInput).toHaveValue('notes@riverbend.example');
   });
 
+  test('lays out contact fields in two columns on desktop and one on mobile', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/controls');
+    const editor = page.locator('.schedule-editor');
+    const contact = editor.locator('.schedule-editor__contact');
+    await expect(editor).toHaveCSS('max-inline-size', '768px');
+    await expect(contact).toHaveCSS('display', 'grid');
+    await expect(contact).toHaveCSS('grid-template-columns', /^\S+ \S+$/);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(editor).toHaveCSS('padding-inline-start', '16px');
+    await expect(contact).toHaveCSS('grid-template-columns', /^\S+$/);
+  });
+
   test('preview density preserves schedule form values', async ({ page }) => {
     await page.goto('/controls');
     const email = page.getByRole('textbox', { name: 'Email', exact: true });

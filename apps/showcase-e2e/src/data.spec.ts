@@ -12,6 +12,14 @@ test.describe('data display', () => {
     await expect(shell).toBeVisible();
     await expect(page.locator('h1')).toContainText('program schedule');
     await expect(table).toBeVisible();
+    await expect(page.locator('.schedule-page')).toHaveCSS(
+      'max-inline-size',
+      '960px',
+    );
+    await expect(page.locator('.schedule-page__detail').first()).toHaveCSS(
+      'display',
+      'block',
+    );
     await expect(page.locator('caption')).toContainText('Riverbend schedule');
     await expect(badge).toBeVisible();
     await expect(badge).toContainText('Scheduled');
@@ -24,6 +32,10 @@ test.describe('data display', () => {
     await page.goto('/data');
     const table = page.getByRole('table', { name: 'Riverbend schedule' });
     await expect(table.getByRole('row')).toHaveCount(5);
+    await expect(page.locator('.schedule-page')).toHaveCSS(
+      'padding-inline-start',
+      /^(?!0px$).+px$/,
+    );
     await page
       .getByRole('button', { name: 'Show scheduled staff', exact: true })
       .click();
