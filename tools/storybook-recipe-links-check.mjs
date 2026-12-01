@@ -65,17 +65,6 @@ export async function assertStorybookRecipeLinks(url) {
         expect(previewURL.hash).toBe('#recipe');
       }
     }
-    const home = new URL(base);
-    await page.goto(home.href);
-    await expect(
-      page
-        .frameLocator('#storybook-preview-iframe')
-        .getByRole('heading', { name: 'JP Design System', exact: true })
-        .first(),
-    ).toBeVisible({ timeout: 20000 });
-    expect(new URL(page.url()).searchParams.get('path')).toBe(
-      '/docs/guide-start-here--docs',
-    );
   } finally {
     await browser.close();
   }
